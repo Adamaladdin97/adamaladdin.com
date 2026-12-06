@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piaggio — Aline Design · Adam Aladdin</title>
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* This project's palette, taken from its photos: black steel, red brick, concrete */
+:root{--bg:#121212;--bg2:#1c1b1a;--light:#ededeb;--accent:#c4643e;--mute:#97928d;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--light);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,56px);line-height:1.05;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--light);color:var(--bg);font-weight:500;font-size:15px;padding:12px 14px 12px 20px;border-radius:99px}
+.pill i{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--light);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .35s}
+.pill:hover i{transform:rotate(-45deg)}
+
+.nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center;transition:transform .5s}
+.nav.hide{transform:translateY(-90px)}
+.back{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(18,18,18,.4);border:1px solid rgba(237,237,235,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{background:var(--light);color:var(--bg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+
+/* cover */
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.cover .ph{position:absolute;inset:0;will-change:transform;animation:settle 2.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes settle{from{scale:1.15}to{scale:1}}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.35),rgba(18,18,18,0) 35%,rgba(18,18,18,.92))}
+.cover .in{position:relative;z-index:1;padding:0 22px 9svh;width:100%;max-width:1200px;margin:0 auto}
+.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(48px,13vw,120px);line-height:.98;letter-spacing:-.03em}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--light);font-weight:500}
+.up{animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.up2{animation-delay:.25s}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+
+/* films */
+.films{padding:80px 0 40px}
+.films .hd{display:flex;justify-content:space-between;align-items:end;padding:0 22px;max-width:1200px;margin:0 auto 24px}
+.films .hd span{font-size:14px;color:var(--mute)}
+.reels{justify-content:center;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 10px;scrollbar-width:none;max-width:1244px;margin:0 auto}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:none;width:min(62vw,300px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#000;scroll-snap-align:center;cursor:pointer}
+.reel .pb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,18,18,.15);transition:opacity .35s;border:0;color:#fff;cursor:pointer}
+.reel .pb span{width:58px;height:58px;border-radius:50%;background:rgba(237,237,235,.18);border:1px solid rgba(237,237,235,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+.reel .pb span:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.reel.on .pb{opacity:0}
+.reel .bar{position:absolute;left:12px;right:12px;bottom:12px;height:2px;background:rgba(255,255,255,.25);border-radius:2px;opacity:0;transition:opacity .3s}
+.reel.on .bar{opacity:1}
+.reel .bar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.reel .n{position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(18,18,18,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* photos */
+.photos{padding:60px 12px 40px;max-width:1220px;margin:0 auto}
+.photos h2{padding:0 10px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-flow:dense}
+.grid .g{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2);clip-path:inset(6% 6% 6% 6% round 26px);opacity:.3;transition:clip-path 1.2s cubic-bezier(.16,1,.3,1),opacity 1s}
+.grid .g.in{clip-path:inset(0 round 14px);opacity:1}
+.grid .g.b{grid-column:span 2;aspect-ratio:4/5}
+.grid img{transition:scale 1s cubic-bezier(.16,1,.3,1)}
+.grid .g:hover img{scale:1.04}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .g.b{grid-row:span 2;aspect-ratio:auto}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(18,18,18,.97);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{width:auto;height:auto;max-width:94vw;max-height:84svh;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;border:0;background:rgba(237,237,235,.12);color:var(--light);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%;translate:0 -50%}.lb .nx{right:14px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:620px){.lb .pv,.lb .nx{display:none}}
+
+/* end */
+.end{text-align:center;padding:90px 22px 70px}
+.end h2{margin-bottom:26px}
+.end .all{display:block;margin-top:26px;font-size:14px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.up,.cover .ph{opacity:1;transform:none;animation:none;transition:none}.grid .g{clip-path:none;opacity:1;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="back" href="../../index.html">← Adam Aladdin</a>
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="cover">
+  <div class="ph" id="cph"><img src="img/01.webp" alt="Piaggio"></div>
+  <div class="in">
+    <h1 class="up"><em>Piaggio</em></h1>
+    <div class="facts up up2">
+      <span>Interior design <b>Aline Design</b></span>
+      <span>Photo &amp; film <b>Adam Aladdin</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="films">
+  <div class="hd"><h2 class="rv">Film</h2><span class="rv">Tap to play</span></div>
+  <div class="reels" id="reels"></div>
+</section>
+
+<section class="photos">
+  <h2 class="rv">Photos</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="end">
+  <h2 class="rv">Let’s work together.</h2>
+  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  <a class="all" href="../../index.html">← All projects</a>
+</section>
+<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <button class="pv" id="lbP" aria-label="Previous">←</button>
+  <button class="nx" id="lbN" aria-label="Next">→</button>
+  <div class="ct" id="lbC"></div>
+</div>
+
+<script>
+{
+const WA="96566534771", MSG="Hi, I saw the Piaggio project and I'd like to talk about a project.";
+document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// films
+const reels=document.getElementById('reels');
+reels.innerHTML=[1].map(n=>`<div class="reel"><video playsinline preload="none" poster="film/reel${n}.jpg" src="film/reel${n}.mp4"></video><span class="n">0${n}</span><button class="pb" aria-label="Play film ${n}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
+const all=[...reels.querySelectorAll('.reel')];
+all.forEach(r=>{
+  const v=r.querySelector('video'),bar=r.querySelector('.bar i');
+  const toggle=()=>{if(v.paused){all.forEach(o=>{if(o!==r){o.querySelector('video').pause()}});v.muted=false;v.play().catch(()=>{})}else v.pause()};
+  r.addEventListener('click',toggle);
+  v.addEventListener('play',()=>r.classList.add('on'));
+  v.addEventListener('pause',()=>r.classList.remove('on'));
+  v.addEventListener('ended',()=>{r.classList.remove('on');v.currentTime=0});
+  v.addEventListener('timeupdate',()=>bar.style.width=(v.currentTime/(v.duration||1)*100)+'%');
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()},{threshold:.3}).observe(r);
+});
+
+// photos: small, small, big ...
+const N=16,M=N-1,isBig=i=>i%3==2||(i==M-1&&i%3==0);
+const grid=document.getElementById('grid');
+grid.innerHTML=Array.from({length:N-1},(_,i)=>i+2).map((n,i)=>`<div class="g${isBig(i)?' b':''}" data-i="${n}"><img src="img/${String(n).padStart(2,'0')}.webp" alt="Piaggio, photo ${n}" loading="lazy"></div>`).join('');
+const list=Array.from({length:N},(_,i)=>`img/${String(i+1).padStart(2,'0')}.webp`);
+
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv,.g').forEach(el=>rio.observe(el));
+
+// lightbox
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbC=document.getElementById('lbC');let cur=0;
+const show=i=>{cur=(i+N)%N;lbImg.src=list[cur];lbC.textContent=(cur+1)+' / '+N};
+const open=i=>{show(i);lb.classList.add('on');document.body.style.overflow='hidden'};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+grid.addEventListener('click',e=>{const g=e.target.closest('.g');if(g)open(+g.dataset.i-1)});
+document.getElementById('cph').addEventListener('click',()=>open(0));
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbP').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbN').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=null;lb.addEventListener('pointerdown',e=>sx=e.clientX);
+lb.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+
+// cover drift + nav hide
+const nav=document.getElementById('nav'),cph=document.getElementById('cph');let lastY=scrollY;
+function tick(){const y=scrollY,h=innerHeight;
+  nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  if(!reduce&&y<h)cph.style.transform=`translate3d(0,${y*.3}px,0)`;
+  requestAnimationFrame(tick)}
+tick();
+}
+</script>
+</body>
+</html>

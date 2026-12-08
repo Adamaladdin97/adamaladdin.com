@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
 <style>
 :root{--dark:var(--obsidian);--light:var(--ink);--grey:var(--muted);--r:var(--radius)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -43,6 +44,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .work h2{text-align:center;margin-bottom:34px}
 .plist{display:grid;gap:46px;max-width:1100px;margin:0 auto}
 @media(min-width:760px){.plist{grid-template-columns:1fr 1fr;gap:56px 22px}}
+@media(min-width:1100px){.plist{grid-template-columns:repeat(3,1fr);gap:48px 20px;max-width:1240px}.proj h3{font-size:clamp(26px,2.6vw,36px)}.proj .by{font-size:14px}.proj .go{width:42px;height:42px}}
 .proj{display:block}
 .proj .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--charcoal);border:1px solid var(--line);}
 .proj .ph img{position:absolute;top:0;left:0;height:118%;will-change:transform;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
@@ -72,7 +74,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </nav>
 
 <header class="hero" id="top">
-  <div class="media" id="heroMedia"><video autoplay muted loop playsinline preload="auto" poster="assets/interiors.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+  <div class="media" id="heroMedia"><video autoplay muted loop playsinline preload="auto" data-hero="assets/hero" poster="assets/hero-m.jpg"><source media="(min-aspect-ratio: 1/1)" src="assets/hero-d.mp4" type="video/mp4"><source src="assets/hero-m.mp4" type="video/mp4"></video><script>siteHeroVideo(document.currentScript.previousElementSibling)</script></div>
   <div class="vignette"></div>
   <div class="in">
     <h1 id="h1">You design it.<br><em>I show it.</em></h1>
@@ -174,7 +176,6 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </section>
 <footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
 
-<script src="../assets/site.js"></script>
 <script>
 {
 const WA="96566534771", MSG="Hi, I saw your work and I'd like to talk about a project.";

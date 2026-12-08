@@ -26,6 +26,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 
 /* cover */
 .cover{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.cover .ph picture{display:block;width:100%;height:100%}
 .cover .ph{position:absolute;inset:0;will-change:transform;animation:settle 2.2s cubic-bezier(.16,1,.3,1) both}
 @keyframes settle{from{scale:1.15}to{scale:1}}
 .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,13,13,.35),rgba(25,13,13,0) 35%,rgba(25,13,13,.92))}
@@ -43,6 +44,18 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .films .hd span{font-size:14px;color:var(--mute)}
 .reels{justify-content:center;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 10px;scrollbar-width:none;max-width:1244px;margin:0 auto}
 .reels::-webkit-scrollbar{display:none}
+/* sideways-scroll hint: edge fades + arrows (desktop) / peeking next card (phone) */
+.rail{position:relative;max-width:1244px;margin:0 auto}
+.rail::before,.rail::after{content:"";position:absolute;top:0;bottom:10px;width:64px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s}
+.rail::before{left:0;background:linear-gradient(90deg,var(--bg),rgba(0,0,0,0))}
+.rail::after{right:0;background:linear-gradient(270deg,var(--bg),rgba(0,0,0,0))}
+.rail.more-l::before,.rail.more-r::after{opacity:1}
+.hd-r{display:flex;align-items:center;gap:16px}
+.arrows{display:none;gap:8px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(246,239,230,.3);background:transparent;color:var(--light);font-size:16px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.arrows button:hover{border-color:var(--light)}.arrows button:disabled{opacity:.25;cursor:default}
+@media(hover:hover) and (pointer:fine){.films.scrolls .arrows{display:flex}}
+@media(max-width:620px){.films.scrolls .reels{padding-right:16vw}}
 .reel{position:relative;flex:none;width:min(62vw,300px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#000;scroll-snap-align:center;cursor:pointer}
 .reel .pb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(25,13,13,.15);transition:opacity .35s;border:0;color:#fff;cursor:pointer}
 .reel .pb span{width:58px;height:58px;border-radius:50%;background:rgba(246,239,230,.18);border:1px solid rgba(246,239,230,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
@@ -92,7 +105,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </nav>
 
 <header class="cover">
-  <div class="ph" id="cph"><img src="img/01.webp" alt="Mila’s"></div>
+  <div class="ph" id="cph"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/cover-d.webp"><img src="img/cover-m.webp" alt="Mila’s"></picture></div>
   <div class="in">
     <h1 class="up"><em>Mila’s</em></h1>
     <div class="facts up up2">
@@ -103,8 +116,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </header>
 
 <section class="films">
-  <div class="hd"><h2 class="rv">Film</h2><span class="rv">Tap to play</span></div>
-  <div class="reels" id="reels"></div>
+  <div class="hd"><h2 class="rv">Film</h2><div class="hd-r"><span class="rv">Tap to play</span><div class="arrows"><button id="ral" aria-label="Previous films">←</button><button id="rar" aria-label="Next films">→</button></div></div></div>
+  <div class="rail" id="rail"><div class="reels" id="reels"></div></div>
 </section>
 
 <section class="photos">
@@ -148,6 +161,13 @@ all.forEach(r=>{
   v.addEventListener('timeupdate',()=>bar.style.width=(v.currentTime/(v.duration||1)*100)+'%');
   new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()},{threshold:.3}).observe(r);
 });
+
+// film rail: show scroll hints only when it actually scrolls
+const rail=document.getElementById('rail'),films=rail.parentElement,ral=document.getElementById('ral'),rar=document.getElementById('rar');
+const upd=()=>{const max=reels.scrollWidth-reels.clientWidth,x=reels.scrollLeft;films.classList.toggle('scrolls',max>4);rail.classList.toggle('more-l',x>4);rail.classList.toggle('more-r',x<max-4);ral.disabled=x<=4;rar.disabled=x>=max-4};
+reels.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ral.onclick=()=>reels.scrollBy({left:-reels.clientWidth*.8,behavior:'smooth'});
+rar.onclick=()=>reels.scrollBy({left:reels.clientWidth*.8,behavior:'smooth'});
 
 // photos: small, small, big ...
 const N=20,M=N-1,isBig=i=>i%3==2||(i==M-1&&i%3==0);

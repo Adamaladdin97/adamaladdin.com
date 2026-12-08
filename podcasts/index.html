@@ -34,7 +34,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .logo{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.5);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .wa{background:var(--text);color:var(--bg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
 
-/* hero: title + a slowly drifting row of vertical clips (seamless loop: the set is doubled, track moves -50%) */
+/* hero: title + a drifting row of landscape episode clips (seamless loop: the set is doubled, track moves -50%) */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 48px;text-align:center}
 .hero h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(48px,12vw,104px);line-height:1;letter-spacing:-.03em;margin-bottom:12px}
 .hero .sub{font-size:clamp(16px,4vw,19px);color:rgba(244,244,246,.78);margin-bottom:34px;padding:0 20px}
@@ -43,12 +43,11 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .ready .w>span{transform:none}
 .clips{overflow:hidden;width:100%;margin:0 0 34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);opacity:0;transition:opacity .7s .15s}
 .ready .clips{opacity:1}
-.track{display:flex;width:max-content;list-style:none;animation:drift 50s linear infinite;will-change:transform}
-.clips:hover .track,.clips.hold .track{animation-play-state:paused}
+.track{display:flex;width:max-content;list-style:none;animation:drift 28s linear infinite;will-change:transform}
 @keyframes drift{to{transform:translate3d(-50%,0,0)}}
-.clip{flex:none;width:min(40vw,220px);padding-right:12px;text-align:left}
+.clip{flex:none;width:min(72vw,380px);padding-right:12px;text-align:left}
 .clip a{display:block}
-.clip .v{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.clip .v{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .clip .v:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,7,9,.7))}
 .clip .nm{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;font-size:13px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
 .clip .nm i{font-style:normal;transition:transform .35s}
@@ -57,20 +56,19 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .fade{animation:fadeUp .8s .2s cubic-bezier(.16,1,.3,1) both}
 @keyframes fadeUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 
-/* how it's built */
-.how{padding:70px 0 80px}
-.how h2{text-align:center;margin-bottom:34px;padding:0 20px}
-.steps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 8px;scrollbar-width:none;max-width:1240px;margin:0 auto;list-style:none}
-.steps::-webkit-scrollbar{display:none}
-.step{flex:none;width:min(64vw,260px);scroll-snap-align:center}
-.step .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.step .ph img{transition:scale 1s cubic-bezier(.16,1,.3,1)}
-.step:hover .ph img{scale:1.04}
-.step .ph.id{display:grid;place-items:center}.step .ph.id img{width:72%;height:auto;object-fit:contain}
-.step .lb{display:flex;gap:10px;align-items:baseline;margin-top:12px;padding:0 4px}
-.step .lb span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.step .lb b{font-family:Fraunces,serif;font-weight:300;font-size:24px;letter-spacing:-.01em}
-@media(min-width:900px){.steps{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;padding:0 22px}.step{width:auto}}
+/* how it's built: vertical timeline; the line draws with scroll (scaleY), steps use the repeating reveal */
+.how{padding:80px 20px 90px}
+.how h2{text-align:center;margin-bottom:44px}
+.tl{position:relative;max-width:480px;margin:0 auto}.tl ol{list-style:none}
+.tl:before,.tl .fill{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1px;background:rgba(255,255,255,.18)}
+.tl .fill{background:var(--text);transform-origin:top;transform:scaleY(0);will-change:transform}
+.tl li{position:relative;padding:0 0 44px 62px}
+.tl li:last-child{padding-bottom:0}
+.tl .n{position:absolute;left:0;top:0;width:35px;height:35px;border-radius:50%;background:var(--card);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;transition:background .6s,color .6s,border-color .6s}
+.tl li.in .n{background:var(--text);color:var(--bg);border-color:var(--text)}
+.tl h3{font-family:Fraunces,serif;font-weight:300;font-size:28px;letter-spacing:-.01em;line-height:1.1;padding-top:2px}
+.tl p{color:var(--mute);margin-top:6px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.tl .fill{transform:none}}
 
 /* shows */
 .work{padding:60px 16px 40px}
@@ -106,14 +104,14 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 <div class="atmo" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 
 <nav class="nav" id="nav">
-  <a class="logo" href="/">Adam Aladdin</a>
+  <a class="logo" href="../">Adam Aladdin</a>
   <a class="wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 
 <header class="hero" id="top">
   <h1 id="h1">Podcasts</h1>
   <p class="sub fade">From the name to the final episode.</p>
-  <!-- PLACEHOLDER: all 5 clips are from Qissa w Qanoon EP02 until other shows' clips arrive -->
+  <!-- PLACEHOLDER: all 5 landscape clips are from Qissa w Qanoon EP02 until Adam sends episode clips -->
   <div class="clips" id="clips"><ul class="track">
     <li class="clip"><a href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" poster="assets/h1.jpg" data-src="assets/h1.mp4"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
     <li class="clip"><a href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" poster="assets/h2.jpg" data-src="assets/h2.mp4"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
@@ -126,19 +124,18 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
     <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" poster="assets/h4.jpg" data-src="assets/h4.mp4"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
     <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" poster="assets/h5.jpg" data-src="assets/h5.mp4"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
   </ul></div>
-  <div class="fade"><a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a></div>
 </header>
 
 <section class="how" aria-labelledby="howT">
   <h2 class="rv" id="howT">How a podcast is built</h2>
-  <!-- PLACEHOLDER photos: swap for real BTS photos per step when Adam sends them -->
-  <ol class="steps">
-    <li class="step rv"><div class="ph id"><img src="shows/qissa-w-qanoon/img/logo.png" alt="Podcast logo" loading="lazy"></div><div class="lb"><span>01</span><b>Identity</b></div></li>
-    <li class="step rv"><div class="ph"><img src="shows/qissa-w-qanoon/img/02.webp" alt="Podcast set" loading="lazy"></div><div class="lb"><span>02</span><b>Set</b></div></li>
-    <li class="step rv"><div class="ph"><img src="shows/qissa-w-qanoon/bts/01.webp" alt="Filming" loading="lazy"></div><div class="lb"><span>03</span><b>Filming</b></div></li>
-    <li class="step rv"><div class="ph"><img src="shows/qissa-w-qanoon/img/04.webp" alt="Edit" loading="lazy"></div><div class="lb"><span>04</span><b>Edit</b></div></li>
-    <li class="step rv"><div class="ph"><img src="shows/qissa-w-qanoon/film/reel2.jpg" alt="Clips" loading="lazy"></div><div class="lb"><span>05</span><b>Clips</b></div></li>
-  </ol>
+  <div class="tl" id="tl"><span class="fill" id="tlFill" aria-hidden="true"></span>
+  <ol>
+    <li class="rv"><span class="n">1</span><h3>Identity</h3><p>The name, logo, colours and cover art.</p></li>
+    <li class="rv"><span class="n">2</span><h3>Set</h3><p>Table, chairs, background and light, built for the show.</p></li>
+    <li class="rv"><span class="n">3</span><h3>Filming</h3><p>Several cameras, clear sound, and guests who feel at ease.</p></li>
+    <li class="rv"><span class="n">4</span><h3>Edit</h3><p>The full episode, with colour and sound finished.</p></li>
+    <li class="rv"><span class="n">5</span><h3>Clips</h3><p>Short vertical clips from every episode, ready for Instagram and TikTok.</p></li>
+  </ol></div>
 </section>
 
 <section class="work" id="work">
@@ -169,7 +166,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <a class="show" href="shows/atheer/index.html">
     <div class="ph" style="background:#0e1014"><div class="art"><span lang="ar">أثير</span></div></div>
     <div class="meta">
-      <div><h3>Atheer</h3><p class="by">Host name · Camera, part of a larger crew</p></div>
+      <div><h3>Atheer</h3><p class="by">Host name · Camera operator, as part of a larger production crew</p></div>
       <span class="go">→</span>
     </div>
   </a>
@@ -195,10 +192,7 @@ h1.innerHTML=h1.innerHTML.replace(/([^\s<]+)/g,m=>`<span class="w"><span>${m}</s
 h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.05+i*.06)+'s');
 requestAnimationFrame(()=>document.body.classList.add('ready'));
 
-// touch: hold the drift while a finger is on the row
-const cl=document.getElementById('clips');let ht;
-cl.addEventListener('touchstart',()=>{clearTimeout(ht);cl.classList.add('hold')},{passive:true});
-cl.addEventListener('touchend',()=>{ht=setTimeout(()=>cl.classList.remove('hold'),1200)},{passive:true});
+
 
 // clips: load + play only while on screen
 if(!reduce){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.1});
@@ -207,10 +201,11 @@ document.querySelectorAll('.clip video').forEach(v=>vio.observe(v));}
 // reveal repeats: in when entering, out when leaving
 const rio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.12});
 document.querySelectorAll('.rv,.show .ph').forEach(el=>rio.observe(el));
-document.querySelectorAll('.step').forEach((s,i)=>s.style.transitionDelay=(i*.08)+'s');
 
 let lastY=scrollY;const nav=document.getElementById('nav');
+const tl=document.getElementById('tl'),tlf=document.getElementById('tlFill');
 function tick(){const y=scrollY,h=innerHeight;
+  if(!reduce){const r=tl.getBoundingClientRect();tlf.style.transform=`scaleY(${Math.max(0,Math.min(1,(h*.7-r.top)/r.height)).toFixed(3)})`}
   nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
   requestAnimationFrame(tick)}
 tick();

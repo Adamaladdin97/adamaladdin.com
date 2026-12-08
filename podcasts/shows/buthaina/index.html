@@ -53,20 +53,21 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 
 /* identity */
 .idgrid{display:grid;gap:10px}
-.idgrid .logo{background:var(--bg2);border-radius:var(--r);display:grid;place-items:center;padding:12% 10%;aspect-ratio:4/3}
-.idgrid .logo img{height:auto;object-fit:contain}
-.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.sw div{border-radius:var(--r);aspect-ratio:3/2;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;border:1px solid rgba(var(--lr),.12)}
-.sw b{font-weight:500;font-size:15px}
-@media(min-width:860px){.idgrid{grid-template-columns:3fr 2fr}.idgrid .logo{aspect-ratio:auto}}
+.idgrid figure{position:relative;background:var(--bg2);border:1px solid rgba(var(--lr),.1);border-radius:var(--r);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.idgrid .logo img{width:76%;height:auto;object-fit:contain}
+.idgrid .cov{padding:12%}.idgrid .cov img{border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.idgrid figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mute)}
+@media(min-width:700px){.idgrid{grid-template-columns:1fr 1fr;gap:12px}}
 
 /* episode */
 .ep{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
 .ep .ph{position:absolute;inset:0}
 .ep .ph:after{content:"";position:absolute;inset:0;background:rgba(var(--bgr),.35)}
-.ep .links{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap;z-index:1}
-.ep .links a{background:var(--light);color:var(--bg);font-size:14px;font-weight:500;padding:9px 16px;border-radius:99px}
-.ep .links a.off{opacity:.45;pointer-events:none}
+.ytl{display:inline-block;margin-top:14px;font-size:14px;color:var(--mute);border-bottom:1px solid rgba(var(--lr),.25);padding-bottom:2px}
+.ytl:hover{color:var(--light)}
+.ep .soon{position:absolute;left:18px;bottom:16px;z-index:1;font-size:13px;color:var(--mute)}
+.did{padding:48px 22px 0;max-width:1200px;margin:0 auto}
+.did .note{font-size:15px;color:var(--mute)}
 .ep .play{position:absolute;inset:0;margin:auto;z-index:1;width:72px;height:72px;border-radius:50%;background:rgba(var(--lr),.18);border:1px solid rgba(var(--lr),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;pointer-events:none}
 .ep .play:after{content:"";border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 .ep[data-yt] .ph{cursor:pointer}
@@ -130,10 +131,6 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   </div>
 </header>
 
-<section class="did rv" aria-label="What I did">
-  <p>What I did</p>
-  <ul><li>Details coming</li></ul>
-</section>
 
 
 
@@ -141,15 +138,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 
 
-<section class="sec wrap">
-  <div class="hd"><h2 class="rv">Set</h2></div>
-  <div class="grid" data-dir="img" data-n="0"></div>
-</section>
-
-<section class="sec wrap">
-  <div class="hd"><h2 class="rv">Behind the scenes</h2></div>
-  <div class="grid" data-dir="bts" data-n="0"></div>
-</section>
+<!-- Set + Behind the scenes sections removed for now (2026-12-08, too little material). Grid + lightbox code below still works if a <div class="grid" data-dir=".." data-n=".."> is added back. -->
 
 <section class="end">
   <h2 class="rv">Starting a podcast?</h2>

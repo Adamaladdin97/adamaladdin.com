@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwa — Podcast · Adam Aladdin</title>
+<meta name="theme-color" content="#0e1014">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* This show's palette, taken from its identity: placeholder until identity files arrive */
+:root{--bg:#0e1014;--bg2:#161920;--light:#f4f4f6;--accent:#f4f4f6;--mute:#8d9099;--bgr:14,16,20;--lr:244,244,246;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--light);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video,iframe{display:block;width:100%;height:100%;object-fit:cover;border:0}
+h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,56px);line-height:1.05;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--light);color:var(--bg);font-weight:500;font-size:15px;padding:12px 14px 12px 20px;border-radius:99px}
+.pill i{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--light);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .35s}
+.pill:hover i{transform:rotate(-45deg)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.sec{padding:80px 0 20px}
+.sec .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.sec .hd span{font-size:14px;color:var(--mute)}
+
+.nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center;transition:transform .5s}
+.nav.hide{transform:translateY(-90px)}
+.back{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(var(--bgr),.4);border:1px solid rgba(var(--lr),.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{background:var(--light);color:var(--bg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+
+/* cover */
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.cover .ph{position:absolute;inset:0;will-change:transform;animation:settle 2.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes settle{from{scale:1.15}to{scale:1}}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bgr),.35),rgba(var(--bgr),0) 35%,rgba(var(--bgr),.94))}
+.cover .in{position:relative;z-index:1;padding:0 22px 9svh;width:100%;max-width:1200px;margin:0 auto}
+.cover .mark{width:min(46vw,220px);margin-bottom:22px}
+.cover .mark img{height:auto;object-fit:contain}
+.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,110px);line-height:.98;letter-spacing:-.03em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--light);font-weight:500}
+.up{animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.up2{animation-delay:.2s}.up3{animation-delay:.35s}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+
+/* what I did */
+.did{padding:56px 22px 0;max-width:1200px;margin:0 auto}
+.did p{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.did ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.did .note{margin:14px 0 0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--mute)}
+.cover .ar{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(80px,24vw,220px);font-weight:500;color:rgba(var(--lr),.08);background:var(--bg2)}
+.did li{font-size:15px;padding:7px 14px;border-radius:99px;border:1px solid rgba(var(--lr),.22)}
+
+/* identity */
+.idgrid{display:grid;gap:10px}
+.idgrid .logo{background:var(--bg2);border-radius:var(--r);display:grid;place-items:center;padding:12% 10%;aspect-ratio:4/3}
+.idgrid .logo img{height:auto;object-fit:contain}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sw div{border-radius:var(--r);aspect-ratio:3/2;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;border:1px solid rgba(var(--lr),.12)}
+.sw b{font-weight:500;font-size:15px}
+@media(min-width:860px){.idgrid{grid-template-columns:3fr 2fr}.idgrid .logo{aspect-ratio:auto}}
+
+/* episode */
+.ep{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.ep .ph{position:absolute;inset:0}
+.ep .ph:after{content:"";position:absolute;inset:0;background:rgba(var(--bgr),.35)}
+.ep .links{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap;z-index:1}
+.ep .links a{background:var(--light);color:var(--bg);font-size:14px;font-weight:500;padding:9px 16px;border-radius:99px}
+.ep .links a.off{opacity:.45;pointer-events:none}
+.ep .play{position:absolute;inset:0;margin:auto;z-index:1;width:72px;height:72px;border-radius:50%;background:rgba(var(--lr),.18);border:1px solid rgba(var(--lr),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;pointer-events:none}
+.ep .play:after{content:"";border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.ep[data-yt] .ph{cursor:pointer}
+
+/* reels */
+.reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 10px;scrollbar-width:none;max-width:1244px;margin:0 auto}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:none;width:min(62vw,300px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#000;scroll-snap-align:center;cursor:pointer}
+.reel .pb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(var(--bgr),.15);transition:opacity .35s;border:0;color:#fff;cursor:pointer}
+.reel .pb span{width:58px;height:58px;border-radius:50%;background:rgba(var(--lr),.18);border:1px solid rgba(var(--lr),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+.reel .pb span:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.reel.on .pb{opacity:0}
+.reel .bar{position:absolute;left:12px;right:12px;bottom:12px;height:2px;background:rgba(255,255,255,.25);border-radius:2px;opacity:0;transition:opacity .3s}
+.reel.on .bar{opacity:1}
+.reel .bar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.reel .n{position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(var(--bgr),.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* photo grids */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-flow:dense}
+.grid .g{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2);opacity:0;transform:scale(.94);transition:opacity .8s,transform 1s cubic-bezier(.16,1,.3,1)}
+.grid .g.in{opacity:1;transform:none}
+.grid .g.b{grid-column:span 2}
+.grid img{transition:scale 1s cubic-bezier(.16,1,.3,1)}
+.grid .g:hover img{scale:1.04}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .g.b{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(var(--bgr),.97);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{width:auto;height:auto;max-width:94vw;max-height:84svh;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;border:0;background:rgba(var(--lr),.12);color:var(--light);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%;translate:0 -50%}.lb .nx{right:14px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:620px){.lb .pv,.lb .nx{display:none}}
+
+.end{text-align:center;padding:100px 22px 70px}
+.end h2{margin-bottom:26px}
+.end .all{display:block;margin-top:26px;font-size:14px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.up,.cover .ph{opacity:1;transform:none;animation:none;transition:none}.grid .g{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="back" href="../../index.html">← Podcasts</a>
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="cover">
+  <div class="ph" id="cph"><div class="ar" lang="ar">جدوى</div></div>
+  <div class="in">
+    
+    <h1 class="up up2">Jadwa</h1>
+    <div class="facts up up3">
+      <span>Host <b>Host name</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="did rv" aria-label="What I did">
+  <p>What I did</p>
+  <ul><li>Details coming</li></ul>
+</section>
+
+
+
+
+
+
+
+<section class="sec wrap">
+  <div class="hd"><h2 class="rv">Set</h2></div>
+  <div class="grid" data-dir="img" data-n="0"></div>
+</section>
+
+<section class="sec wrap">
+  <div class="hd"><h2 class="rv">Behind the scenes</h2></div>
+  <div class="grid" data-dir="bts" data-n="0"></div>
+</section>
+
+<section class="end">
+  <h2 class="rv">Starting a podcast?</h2>
+  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  <a class="all" href="../../index.html">← All podcasts</a>
+</section>
+<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <button class="pv" id="lbP" aria-label="Previous">←</button>
+  <button class="nx" id="lbN" aria-label="Next">→</button>
+  <div class="ct" id="lbC"></div>
+</div>
+
+<script>
+{
+const WA="96566534771", MSG="Hi, I saw Jadwa on your site and I'd like to talk about a podcast.";
+document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// episode: click poster to load the YouTube player
+const ep=document.getElementById('ep'),yt=ep&&ep.dataset.yt;
+if(yt)ep.querySelector('.ph').addEventListener('click',()=>{ep.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Jadwa episode"></iframe>`});
+
+// clips
+const reels=document.getElementById('reels')||document.createElement('div');
+reels.innerHTML=Array.from({length:0},(_,i)=>i+1).map(n=>`<div class="reel"><video playsinline preload="none" poster="film/reel${n}.jpg" src="film/reel${n}.mp4"></video><span class="n">0${n}</span><button class="pb" aria-label="Play clip ${n}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
+if(0<3)reels.style.justifyContent='center';
+const all=[...reels.querySelectorAll('.reel')];
+all.forEach(r=>{
+  const v=r.querySelector('video'),bar=r.querySelector('.bar i');
+  r.addEventListener('click',()=>{if(v.paused){all.forEach(o=>{if(o!==r)o.querySelector('video').pause()});v.muted=false;v.play().catch(()=>{})}else v.pause()});
+  v.addEventListener('play',()=>r.classList.add('on'));
+  v.addEventListener('pause',()=>r.classList.remove('on'));
+  v.addEventListener('ended',()=>{r.classList.remove('on');v.currentTime=0});
+  v.addEventListener('timeupdate',()=>bar.style.width=(v.currentTime/(v.duration||1)*100)+'%');
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()},{threshold:.3}).observe(r);
+});
+
+// photo grids (set + bts) share one lightbox
+let list=[];
+document.querySelectorAll('.grid').forEach(g=>{
+  const dir=g.dataset.dir,n=+g.dataset.n,base=list.length;
+  const files=Array.from({length:n},(_,i)=>`${dir}/${String(i+1).padStart(2,'0')}.webp`);
+  list=list.concat(files);
+  g.innerHTML=files.map((f,i)=>`<div class="g${i==0&&n>2?' b':''}" data-i="${base+i}"><img src="${f}" alt="Jadwa, ${dir=='bts'?'behind the scenes':'set'} ${i+1}" loading="lazy"></div>`).join('');
+  if(!n)g.closest('section').remove();
+});
+
+const rio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.1});
+document.querySelectorAll('.rv,.g').forEach(el=>rio.observe(el));
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbC=document.getElementById('lbC');let cur=0;
+const show=i=>{cur=(i+list.length)%list.length;lbImg.src=list[cur];lbC.textContent=(cur+1)+' / '+list.length};
+const open=i=>{show(i);lb.classList.add('on');document.body.style.overflow='hidden'};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+document.addEventListener('click',e=>{const g=e.target.closest('.g');if(g)open(+g.dataset.i)});
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbP').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbN').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=null;lb.addEventListener('pointerdown',e=>sx=e.clientX);
+lb.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+
+const nav=document.getElementById('nav'),cph=document.getElementById('cph');let lastY=scrollY;
+function tick(){const y=scrollY,h=innerHeight;
+  nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  if(!reduce&&y<h)cph.style.transform=`translate3d(0,${y*.3}px,0)`;
+  requestAnimationFrame(tick)}
+tick();
+}
+</script>
+</body>
+</html>

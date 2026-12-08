@@ -1,0 +1,68 @@
+/* ============================================================
+   adamaladdin.com — shared site tokens (dark "neutral" look)
+   Used by: / (home), /designers, /podcasts, and the chrome
+   (nav / CTA / footer) of per-project pages.
+   Per-project and per-podcast pages keep their OWN palette from
+   the photos; they only borrow --site-* chrome tokens below.
+   ============================================================ */
+:root{
+  --obsidian:#060709;            /* page background */
+  --charcoal:#0E1014;            /* cards / surfaces */
+  --charcoal-2:#14171c;          /* raised surface / hover */
+  --ink:#F4F4F6;                 /* main text */
+  --muted:#8a8d94;               /* secondary text */
+  --line:rgba(255,255,255,.08);  /* hairline borders */
+  --line-2:rgba(255,255,255,.14);
+  --radius:16px;
+  --radius-lg:22px;
+  /* ambient light — use sparingly, never neon */
+  --glow-blue:rgba(72,112,255,.18);
+  --glow-violet:rgba(140,92,255,.18);
+  --glow-amber:rgba(255,168,96,.14);
+  --font-serif:Fraunces,Georgia,serif;
+  --font-sans:"Inter Tight",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ---- base for neutral pages: <body class="site"> ---- */
+body.site{background:var(--obsidian);color:var(--ink);font:16px/1.55 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+
+/* subtle film grain over the whole page */
+.site-grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:site-grain 1s steps(4) infinite}
+@keyframes site-grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+
+/* soft ambient glows: put inside a position:relative section */
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(60px);z-index:0}
+.glow.blue{background:radial-gradient(circle,var(--glow-blue),transparent 70%)}
+.glow.violet{background:radial-gradient(circle,var(--glow-violet),transparent 70%)}
+.glow.amber{background:radial-gradient(circle,var(--glow-amber),transparent 70%)}
+
+/* dark vignette for video / photo heroes */
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 85% 75% at 50% 50%,rgba(6,7,9,.32) 30%,rgba(6,7,9,.75)),
+             linear-gradient(180deg,rgba(6,7,9,.55),rgba(6,7,9,.1) 30%,rgba(6,7,9,.2) 65%,rgba(6,7,9,.95))}
+
+/* card surface */
+.card{background:var(--charcoal);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* white pill button, black text */
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#060709;font-weight:500;font-size:15px;padding:12px 14px 12px 20px;border-radius:99px;transition:transform .3s,box-shadow .3s}
+.pill i{width:28px;height:28px;border-radius:50%;background:#060709;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .35s}
+.pill:hover{box-shadow:0 8px 40px rgba(255,255,255,.08)}.pill:hover i{transform:rotate(-45deg)}.pill:active{transform:scale(.96)}
+.ghost{display:inline-flex;align-items:center;font-size:15px;padding:12px 22px;border-radius:99px;border:1px solid var(--line-2);color:var(--ink);transition:border-color .2s}
+.ghost:hover{border-color:rgba(255,255,255,.4)}.ghost[hidden]{display:none}
+
+/* glass nav chip (works over any photo) */
+.chip{padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.45);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* small caps label */
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){.site-grain{animation:none}}
+
+/* scroll reveal (driven by assets/site.js → siteReveal('.rv')) — opacity + transform only */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}

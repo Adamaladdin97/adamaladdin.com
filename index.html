@@ -1,31 +1,194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b0b">
-<title>Adam Aladdin</title>
-<meta name="description" content="Adam Aladdin — photography & film, Kuwait.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<title>Adam Aladdin — Photography & Video, Kuwait</title>
+<meta name="description" content="Adam Aladdin — photographer and videographer in Kuwait.">
+<meta name="theme-color" content="#060709">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:#0b0b0b;color:#f5f4f1;font-family:"Inter Tight",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:22px}
-h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(40px,9vw,84px);letter-spacing:-.02em;line-height:1;opacity:0;transform:translateY(14px);animation:in 1.2s .2s cubic-bezier(.2,.7,.2,1) forwards}
-h1 em{font-style:italic;color:#8c8c8c}
-p{color:#8c8c8c;font-size:15px;letter-spacing:.04em;opacity:0;animation:in 1.2s .5s ease forwards}
-a{color:#0b0b0b;background:#f5f4f1;text-decoration:none;font-size:14px;padding:13px 26px;border-radius:999px;opacity:0;animation:in 1.2s .8s ease forwards}
-footer{position:fixed;bottom:22px;color:#555;font-size:12px}
-@keyframes in{to{opacity:1;transform:none}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+h2{font-family:var(--font-serif);font-weight:300;font-size:clamp(34px,8.6vw,64px);line-height:1.05;letter-spacing:-.02em}
+section{scroll-margin-top:70px;position:relative}
+
+/* header */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,36px);border-bottom:1px solid transparent;transition:transform .5s,background .4s,border-color .4s}
+.nav.hide{transform:translateY(-100%)}
+.nav.solid{background:rgba(6,7,9,.72);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{font-family:var(--font-serif);font-size:clamp(16px,4.3vw,19px);white-space:nowrap}
+.links{display:flex;gap:clamp(14px,3.4vw,30px);font-size:clamp(13px,3.5vw,14.5px);color:var(--muted)}
+.links a{transition:color .2s}.links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.hero .media{position:absolute;inset:0;will-change:transform}
+.hero .in{position:relative;padding:0 20px}
+.hero h1{font-family:var(--font-serif);font-weight:300;font-size:clamp(46px,12vw,112px);line-height:1;letter-spacing:-.03em;margin-bottom:18px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic}
+.hero .sub{font-size:15px;letter-spacing:.06em;color:rgba(244,244,246,.82);margin-bottom:30px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .22em;margin-bottom:-.22em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.ready .w>span{transform:none}
+.fade{animation:fadeUp 1s .7s var(--ease) both}.fade2{animation-delay:.9s}
+@keyframes fadeUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+
+/* work */
+.work{padding:90px 16px 40px;overflow:hidden}
+.work h2{text-align:center;margin-bottom:38px;position:relative}
+.work .glow.blue{width:620px;height:620px;left:-220px;top:80px}
+.work .glow.violet{width:560px;height:560px;right:-200px;top:40%}
+
+/* doors */
+.doors{position:relative;z-index:1;display:grid;gap:16px;max-width:1160px;margin:0 auto}
+@media(min-width:760px){.doors{grid-template-columns:1fr 1fr;gap:18px}.doors .door{aspect-ratio:5/4}}
+.door{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;color:var(--ink);background:var(--charcoal);border:1px solid var(--line);transition:opacity .9s var(--ease),transform 1s var(--ease),border-color .3s}
+a.door:hover{border-color:var(--line-2)}
+.door img{position:absolute;inset:0;transition:scale 1.2s var(--ease)}
+a.door:hover img{scale:1.04}
+.door::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(255,255,255,.035),transparent 70%)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,9,0) 40%,rgba(6,7,9,.85))}
+.door .cap{position:absolute;left:22px;right:22px;bottom:22px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.door h3{font-family:var(--font-serif);font-weight:300;font-size:clamp(30px,7vw,46px);letter-spacing:-.02em;line-height:1.02}
+.door p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.door .go{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#060709;display:grid;place-items:center;font-size:18px;transition:transform .35s}
+a.door:hover .go{transform:rotate(-45deg)}
+.door .tag{position:absolute;top:18px;left:18px;z-index:1;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted);background:rgba(6,7,9,.4)}
+.door .mark{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-serif);font-style:italic;font-weight:300;font-size:clamp(84px,20vw,170px);color:rgba(244,244,246,.045);letter-spacing:-.04em}
+
+/* clients */
+.clients{max-width:1000px;margin:0 auto;padding:90px 22px 30px;text-align:center}
+.clients .eyebrow{margin-bottom:26px}
+.clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(22px,5vw,48px)}
+.clients li{font-family:var(--font-serif);font-weight:300;font-size:clamp(19px,4.6vw,28px);letter-spacing:-.01em;color:#5d6068;white-space:nowrap;transition:color .3s}
+.clients li:hover{color:var(--ink)}
+
+/* about */
+.about{display:grid;gap:34px;align-items:center;max-width:1000px;margin:0 auto;padding:110px 22px 40px}
+@media(min-width:760px){.about{grid-template-columns:.8fr 1fr;gap:60px}}
+.about .glow.amber{width:520px;height:520px;left:-160px;top:20%}
+.portrait{position:relative;z-index:1;aspect-ratio:4/5;display:grid;place-items:center;color:#4a4d54;font-size:12px;letter-spacing:.16em;text-transform:uppercase;max-width:420px;width:100%;margin:0 auto}
+.about>div:not(.glow){position:relative;z-index:1}
+.about h2{margin-bottom:18px}
+.about p{font-size:clamp(17px,4.2vw,19px);color:var(--muted);max-width:30em}
+
+/* contact */
+.contact{text-align:center;padding:110px 22px 90px;overflow:hidden}
+.contact .glow.violet{width:640px;height:420px;left:50%;top:50%;translate:-50% -50%}
+.contact h2,.contact .row{position:relative;z-index:1}
+.contact h2{margin-bottom:28px}
+.contact .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+@media(prefers-reduced-motion:reduce){.fade,.w>span{opacity:1;transform:none;transition:none;animation:none}}
 </style>
 </head>
-<body>
-<h1>Adam <em>Aladdin</em></h1>
-<p>Photography &amp; film · Kuwait</p>
-<a href="https://wa.me/96566534771">WhatsApp</a>
-<footer>© <span id="y"></span> Adam Aladdin</footer>
-<script>y.textContent=new Date().getFullYear()</script>
+<body class="site">
+<div class="site-grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Adam Aladdin</a>
+  <nav class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="hero" id="top">
+  <div class="media" id="heroMedia"><video autoplay muted loop playsinline preload="auto" poster="designers/assets/interiors.jpg"><source src="designers/assets/hero.mp4" type="video/mp4"></video></div>
+  <div class="vignette"></div>
+  <div class="in">
+    <h1 id="h1">Adam <em>Aladdin</em></h1>
+    <p class="sub fade">Photography &amp; video · Kuwait</p>
+    <a class="pill fade fade2" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  </div>
+</div>
+
+<main id="lightzone">
+  <section class="work" id="work">
+    <div class="glow blue"></div><div class="glow violet"></div>
+    <h2 class="rv">Work</h2>
+    <div class="doors">
+      <div class="door rv" aria-label="Talking head, coming soon">
+        <span class="tag">Coming soon</span>
+        <span class="mark">Talk</span>
+        <div class="cap"><div><h3>Talking head</h3><p>Personal brands, founders, doctors, lawyers</p></div></div>
+      </div>
+      <div class="door rv" aria-label="Lo-fi content, coming soon">
+        <span class="tag">Coming soon</span>
+        <span class="mark">Lo-fi</span>
+        <div class="cap"><div><h3>Lo-fi content</h3><p>Shot on phone. Real, quick, clear sound.</p></div></div>
+      </div>
+      <a class="door rv" href="designers/">
+        <img src="designers/projects/al-adan/img/01.webp" alt="Al Adan House living room" loading="lazy">
+        <div class="cap"><div><h3>Interiors</h3><p>Photo &amp; video for interior designers</p></div><span class="go">→</span></div>
+      </a>
+      <a class="door rv" href="podcasts/">
+        <span class="mark">Pod</span>
+        <div class="cap"><div><h3>Podcasts</h3></div><span class="go">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Clients">
+    <p class="eyebrow rv">Worked with</p>
+    <ul class="rv">
+      <li>Aston Martin</li><li>Volvo</li><li>Piaggio</li><li>House of X</li><li>Maki</li><li>Mila’s</li><li>Apex</li><li>Décaar</li><li>Anuba</li><li>Lulu Gifts</li><li>Aline Design</li>
+    </ul>
+  </section>
+</main>
+
+<section class="about" id="about">
+  <div class="glow amber"></div>
+  <div class="portrait card rv" aria-label="Portrait coming soon">Portrait</div>
+  <div class="rv">
+    <h2>About</h2>
+    <p>I’m Adam, a photographer and videographer based in Kuwait. I work with interior designers, brands and people who need their work shown properly.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="glow violet"></div>
+  <h2 class="rv">Let’s work together.</h2>
+  <div class="row rv">
+    <a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+    <a class="ghost" id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+  </div>
+</section>
+<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const WA="96566534771", MSG="Hi, I saw your work and I'd like to talk about a project.";
+const IG=""; // Instagram handle — add when Adam sends it
+document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
+if(IG){const ig=document.getElementById('ig');ig.href="https://instagram.com/"+IG;ig.hidden=false}
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const h1=document.getElementById('h1');
+h1.innerHTML=h1.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g,m=>`<span class="w"><span>${m}</span></span>`);
+h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.15+i*.12)+'s');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+
+siteReveal('.rv');
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+
+let lastY=scrollY;
+const lz=document.getElementById('lightzone'),nav=document.getElementById('nav'),hm=document.getElementById('heroMedia');
+function tick(){
+  const y=scrollY,h=innerHeight,r=lz.getBoundingClientRect();
+    nav.classList.toggle('solid',y>h*.85);
+  nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  if(!reduce&&y<h)hm.style.transform=`scale(${1.12-.12*Math.min(y/h,1)}) translateY(${y*.3}px)`;
+  requestAnimationFrame(tick);
+}
+tick();
+}
+</script>
 </body>
 </html>

@@ -148,10 +148,12 @@ const WA="96566534771", MSG="Hi, I saw the Volvo project and I'd like to talk ab
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// HI: this project has large files for laptops and -m files for phones (grid always uses -m)
+const HI=false,sm=matchMedia('(max-width:820px)').matches,G=HI?'-m':'',S=HI&&sm?'-m':'';
 
 // films
 const reels=document.getElementById('reels');
-reels.innerHTML=[1].map(n=>`<div class="reel"><video playsinline preload="none" poster="film/reel${n}.jpg" src="film/reel${n}.mp4"></video><span class="n">0${n}</span><button class="pb" aria-label="Play film ${n}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
+reels.innerHTML=[1].map(n=>`<div class="reel"><video playsinline preload="none" poster="film/reel${n}${S}.jpg" src="film/reel${n}${S}.mp4"></video><span class="n">0${n}</span><button class="pb" aria-label="Play film ${n}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
 const all=[...reels.querySelectorAll('.reel')];
 all.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');
@@ -174,8 +176,8 @@ rar.onclick=()=>reels.scrollBy({left:reels.clientWidth*.8,behavior:'smooth'});
 // photos: small, small, big ...
 const N=18,W=new Set([]),B=new Set([2, 5, 8, 11, 14, 17, 18]),R=new Set([5, 11, 17]),E=new Set([18]),isBig=i=>B.has(i+2);
 const grid=document.getElementById('grid');
-grid.innerHTML=Array.from({length:N-1},(_,i)=>i+2).map((n,i)=>`<div class="g${W.has(n)?' w':isBig(i)?(R.has(n)?' b r':E.has(n)?' b e':' b'):''}" data-i="${n}"><img src="img/${String(n).padStart(2,'0')}.webp" alt="Volvo, photo ${n}" loading="lazy"></div>`).join('');
-const list=Array.from({length:N},(_,i)=>`img/${String(i+1).padStart(2,'0')}.webp`);
+grid.innerHTML=Array.from({length:N-1},(_,i)=>i+2).map((n,i)=>`<div class="g${W.has(n)?' w':isBig(i)?(R.has(n)?' b r':E.has(n)?' b e':' b'):''}" data-i="${n}"><img src="img/${String(n).padStart(2,'0')}${G}.webp" alt="Volvo, photo ${n}" loading="lazy"></div>`).join('');
+const list=Array.from({length:N},(_,i)=>`img/${String(i+1).padStart(2,'0')}${S}.webp`);
 
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv,.g').forEach(el=>rio.observe(el));

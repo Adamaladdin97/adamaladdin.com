@@ -70,12 +70,14 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .photos{padding:60px 12px 40px;max-width:1220px;margin:0 auto}
 .photos h2{padding:0 10px;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-flow:dense}
-.grid .g{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2);clip-path:inset(6% 6% 6% 6% round 26px);opacity:.3;transition:clip-path 1.2s cubic-bezier(.16,1,.3,1),opacity 1s}
+.grid{--ar:4/5}
+.grid .g{position:relative;aspect-ratio:var(--ar);border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2);clip-path:inset(6% 6% 6% 6% round 26px);opacity:.3;transition:clip-path 1.2s cubic-bezier(.16,1,.3,1),opacity 1s}
 .grid .g.in{clip-path:inset(0 round 14px);opacity:1}
-.grid .g.b{grid-column:span 2;aspect-ratio:4/5}
+.grid .g.b{grid-column:span 2;aspect-ratio:var(--ar)}
+.grid .g.w{grid-column:1/-1;aspect-ratio:3/2}
 .grid img{transition:scale 1s cubic-bezier(.16,1,.3,1)}
 .grid .g:hover img{scale:1.04}
-@media(min-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .g.b{grid-row:span 2;aspect-ratio:auto}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .g.b{grid-row:span 2}.grid .g.b.r{grid-column:2/span 2}.grid .g.b.e{grid-column:auto;grid-row:auto}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(20,23,27,.97);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
@@ -170,9 +172,9 @@ ral.onclick=()=>reels.scrollBy({left:-reels.clientWidth*.8,behavior:'smooth'});
 rar.onclick=()=>reels.scrollBy({left:reels.clientWidth*.8,behavior:'smooth'});
 
 // photos: small, small, big ...
-const N=18,M=N-1,isBig=i=>i%3==2||(i==M-1&&i%3==0);
+const N=18,W=new Set([]),B=new Set([2, 5, 8, 11, 14, 17, 18]),R=new Set([5, 11, 17]),E=new Set([18]),isBig=i=>B.has(i+2);
 const grid=document.getElementById('grid');
-grid.innerHTML=Array.from({length:N-1},(_,i)=>i+2).map((n,i)=>`<div class="g${isBig(i)?' b':''}" data-i="${n}"><img src="img/${String(n).padStart(2,'0')}.webp" alt="Volvo, photo ${n}" loading="lazy"></div>`).join('');
+grid.innerHTML=Array.from({length:N-1},(_,i)=>i+2).map((n,i)=>`<div class="g${W.has(n)?' w':isBig(i)?(R.has(n)?' b r':E.has(n)?' b e':' b'):''}" data-i="${n}"><img src="img/${String(n).padStart(2,'0')}.webp" alt="Volvo, photo ${n}" loading="lazy"></div>`).join('');
 const list=Array.from({length:N},(_,i)=>`img/${String(i+1).padStart(2,'0')}.webp`);
 
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.1});

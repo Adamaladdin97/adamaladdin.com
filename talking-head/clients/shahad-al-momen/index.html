@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahad Al Momen — Talking head · Adam Aladdin</title>
+<meta name="description" content="Shahad Al Momen: talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta name="theme-color" content="#15110e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* palette taken from this client's footage */
+:root{--bg:#15110e;--bg2:#2a221c;--light:#f3ebe2;--mute:#a89a8b;--bgr:21,17,14;--lr:243,235,226;--r:18px}
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--light);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover;border:0}
+h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,56px);line-height:1.05;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--light);color:var(--bg);font-weight:500;font-size:15px;padding:12px 14px 12px 20px;border-radius:99px}
+.pill i{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--light);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .35s}
+.pill:hover i{transform:rotate(-45deg)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.sec{padding:80px 0 20px}
+.sec .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.sec .hd span{font-size:14px;color:var(--mute)}
+
+.nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center;transition:transform .5s}
+.nav.hide{transform:translateY(-90px)}
+.back{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(var(--bgr),.4);border:1px solid rgba(var(--lr),.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{background:var(--light);color:var(--bg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+
+/* cover — phone: the reel fills the screen; laptop: text left, reel card right */
+.cover{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.cover .vid{position:absolute;inset:0;background:var(--bg2);animation:settle 2.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes settle{from{scale:1.12}to{scale:1}}
+.cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--bgr),.45),rgba(var(--bgr),0) 26%,rgba(var(--bgr),.5) 50%,rgba(var(--bgr),.92) 72%,var(--bg))}
+.cover .in{width:100%;max-width:1200px;margin:0 auto;padding:0 22px 8svh}
+.cover .txt{position:relative;z-index:1}
+.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,104px);line-height:.98;letter-spacing:-.03em}
+.cover .by{font-size:clamp(17px,4.4vw,21px);margin-top:10px}
+.cover .line{font-size:clamp(16px,4vw,19px);color:rgba(var(--lr),.82);margin-top:10px;max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts>*{font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid rgba(var(--lr),.25);background:rgba(var(--bgr),.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.facts a:hover{border-color:rgba(var(--lr),.6)}
+@media(min-width:900px){
+  .cover{align-items:center;background:radial-gradient(60vmax 50vmax at 75% 40%,var(--bg2),var(--bg) 70%)}
+  .cover:after{display:none}
+  .cover .in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:60px;padding:110px 40px 60px}
+  .cover .vid{position:relative;inset:auto;height:min(76svh,720px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(var(--lr),.12);box-shadow:0 40px 120px rgba(0,0,0,.5);order:2}
+}
+.up{animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.up2{animation-delay:.15s}.up3{animation-delay:.3s}.up4{animation-delay:.45s}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+
+/* sideways rows: edge fades show there is more; arrow buttons on laptops */
+.sc{position:relative;max-width:1244px;margin:0 auto}
+.sc:before,.sc:after{content:"";position:absolute;top:0;bottom:10px;width:64px;z-index:2;pointer-events:none;transition:opacity .3s}
+.sc:before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.sc:after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.sc.at-start:before,.sc.at-end:after,.sc.fits:before,.sc.fits:after{opacity:0}
+.sc .ar{position:absolute;top:calc(50% - 27px);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(var(--lr),.3);background:rgba(var(--bgr),.6);color:var(--light);font-size:18px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;transition:opacity .3s}
+.sc .ar.l{left:10px}.sc .ar.r{right:10px}
+.sc.at-start .ar.l,.sc.at-end .ar.r{opacity:0;pointer-events:none}
+@media(hover:hover) and (min-width:900px){.sc:not(.fits) .ar{display:grid;place-items:center}}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 10px;scrollbar-width:none;max-width:1244px;margin:0 auto}
+.row::-webkit-scrollbar{display:none}
+.reel,.post{position:relative;flex:none;width:min(62vw,300px);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--bg2);scroll-snap-align:center}
+.reel{cursor:pointer}
+.reel .pb{position:absolute;inset:0;display:grid;place-items:center;background:rgba(var(--bgr),.15);transition:opacity .35s;border:0;color:#fff;cursor:pointer}
+.reel .pb span{width:58px;height:58px;border-radius:50%;background:rgba(var(--lr),.18);border:1px solid rgba(var(--lr),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center}
+.reel .pb span:after{content:"";border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.reel.on .pb{opacity:0}
+.reel .bar{position:absolute;left:12px;right:12px;bottom:12px;height:2px;background:rgba(255,255,255,.25);border-radius:2px;opacity:0;transition:opacity .3s}
+.reel.on .bar{opacity:1}
+.reel .bar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.reel .n{position:absolute;top:12px;left:12px;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(var(--bgr),.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.post img{transition:scale 1s cubic-bezier(.16,1,.3,1)}
+.post:hover img{scale:1.04}
+.post:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(var(--bgr),.8))}
+.post span{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;font-size:13px;display:flex;justify-content:space-between}
+.post span i{font-style:normal;transition:transform .35s}
+.post:hover span i{transform:rotate(-45deg)}
+.igl{display:inline-block;margin-top:18px;font-size:14px;color:var(--mute);border-bottom:1px solid rgba(var(--lr),.25);padding-bottom:2px}
+.igl:hover{color:var(--light)}
+
+.end{text-align:center;padding:100px 22px 70px}
+.end h2{margin-bottom:26px}
+.end .nx{display:block;margin-top:34px;font-size:15px}
+.end .all{display:block;margin-top:14px;font-size:14px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.up,.cover .vid{opacity:1;transform:none;animation:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="back" href="../../">← Talking head</a>
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="cover">
+  <div class="in">
+    <div class="vid"><img src="ig/cover.webp" alt="Shahad Al Momen"></div>
+    <div class="txt">
+      <h1 class="up">Shahad Al Momen</h1>
+      <p class="by up up2">Naqsh Jewellery</p>
+      <p class="line up up3">Founder of a lab-grown diamond jewellery brand.</p>
+      <div class="facts up up4"><a href="https://www.instagram.com/shahadalmomen/" target="_blank" rel="noopener">@shahadalmomen ↗</a><a href="https://www.instagram.com/reel/DFfsajlM0vi/" target="_blank" rel="noopener">64.2K views on the top reel ↗</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap hd"><h2 class="rv">On Instagram</h2><span class="rv">Opens Instagram</span></div>
+  <div class="sc">
+    <div class="row"><a class="post" href="https://www.instagram.com/p/DFfsajlM0vi/" target="_blank" rel="noopener"><img src="ig/DFfsajlM0vi.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DHbbrQCMPl_/" target="_blank" rel="noopener"><img src="ig/DHbbrQCMPl_.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DF25WuSMm-m/" target="_blank" rel="noopener"><img src="ig/DF25WuSMm-m.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DGfkcJiSaH_/" target="_blank" rel="noopener"><img src="ig/DGfkcJiSaH_.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DHHK1HYswsE/" target="_blank" rel="noopener"><img src="ig/DHHK1HYswsE.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DKPfG61szt3/" target="_blank" rel="noopener"><img src="ig/DKPfG61szt3.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DHRCTOqsP1i/" target="_blank" rel="noopener"><img src="ig/DHRCTOqsP1i.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DKe-ZbYsBy0/" target="_blank" rel="noopener"><img src="ig/DKe-ZbYsBy0.webp" alt="Shahad Al Momen reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a></div>
+    <button class="ar l" type="button" aria-label="Scroll left">←</button><button class="ar r" type="button" aria-label="Scroll right">→</button>
+  </div>
+  <div class="wrap"><a class="igl" href="https://www.instagram.com/shahadalmomen/" target="_blank" rel="noopener">See the full account: @shahadalmomen ↗</a></div>
+</section>
+
+<section class="sec">
+  <div class="wrap hd"><h2 class="rv">On set</h2><span class="rv">Tap to play</span></div>
+  <div class="sc">
+    <div class="row" id="reels"></div>
+    <button class="ar l" type="button" aria-label="Scroll left">←</button><button class="ar r" type="button" aria-label="Scroll right">→</button>
+  </div>
+</section>
+
+<section class="end">
+  <h2 class="rv">Want to be on camera?</h2>
+  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  <a class="nx" href="../oru/">Next: Oru Roasters →</a>
+  <a class="all" href="../../">← All clients</a>
+</section>
+<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+
+<script>
+{
+const WA="96566534771", MSG="Hi, I saw Shahad Al Momen on your site and I'd like to talk about content.";
+document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:899px)').matches;
+
+// cover loop (muted)
+const cv=document.getElementById('cv');
+if(cv){cv.poster=cv.dataset.p+(small?'-m.webp':'.webp');
+if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
+
+// reels: phones get the 540px file, laptops the 720px one; tap to play with sound
+const reels=document.getElementById('reels');
+if(reels){
+reels.innerHTML=["set1", "set2"].map((f,i)=>`<div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}${small?'-m':''}.mp4"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
+const all=[...reels.querySelectorAll('.reel')];
+all.forEach(r=>{
+  const v=r.querySelector('video'),bar=r.querySelector('.bar i');
+  r.addEventListener('click',()=>{if(v.paused){all.forEach(o=>{if(o!==r)o.querySelector('video').pause()});v.muted=false;v.play().catch(()=>{})}else v.pause()});
+  v.addEventListener('play',()=>r.classList.add('on'));
+  v.addEventListener('pause',()=>r.classList.remove('on'));
+  v.addEventListener('ended',()=>{r.classList.remove('on');v.currentTime=0});
+  v.addEventListener('timeupdate',()=>bar.style.width=(v.currentTime/(v.duration||1)*100)+'%');
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()},{threshold:.3}).observe(r);
+});}
+
+// sideways rows: edge fades + arrows
+document.querySelectorAll('.sc').forEach(sc=>{const row=sc.querySelector('.row');
+  const upd=()=>{const m=row.scrollWidth-row.clientWidth;sc.classList.toggle('fits',m<4);sc.classList.toggle('at-start',row.scrollLeft<4);sc.classList.toggle('at-end',row.scrollLeft>m-4);row.style.justifyContent=m<4?'center':''};
+  row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  sc.querySelectorAll('.ar').forEach(b=>b.addEventListener('click',()=>row.scrollBy({left:(b.classList.contains('l')?-1:1)*row.clientWidth*.8,behavior:'smooth'})));});
+
+const rio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+const nav=document.getElementById('nav');let lastY=scrollY;
+function tick(){const y=scrollY,h=innerHeight;
+  nav.classList.toggle('hide',y>h*.6&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  requestAnimationFrame(tick)}
+tick();
+}
+</script>
+</body>
+</html>

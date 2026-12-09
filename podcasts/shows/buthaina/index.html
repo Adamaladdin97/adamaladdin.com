@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buthaina — Podcast · Adam Aladdin</title>
-<meta name="theme-color" content="#0e1014">
+<meta name="theme-color" content="#0b1410">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* This show's palette, taken from its identity: placeholder until identity files arrive */
-:root{--bg:#0e1014;--bg2:#161920;--light:#f4f4f6;--accent:#f4f4f6;--mute:#8d9099;--bgr:14,16,20;--lr:244,244,246;--r:18px}
+/* This show's palette, taken from its identity: studio green, cream sofa, warm lamp */
+:root{--bg:#0b1410;--bg2:#13211a;--light:#f1f3ec;--accent:#3d9a6a;--mute:#93a397;--bgr:11,20,16;--lr:241,243,236;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--light);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -71,7 +71,21 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .did .note{font-size:15px;color:var(--mute)}
 .ep .play{position:absolute;inset:0;margin:auto;z-index:1;width:72px;height:72px;border-radius:50%;background:rgba(var(--lr),.18);border:1px solid rgba(var(--lr),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;pointer-events:none}
 .ep .play:after{content:"";border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
-.ep[data-yt] .ph{cursor:pointer}
+.ep[data-yt]{cursor:pointer}
+.eps{display:grid;gap:34px}
+@media(min-width:760px){.eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}}
+.eps:has(>.epi:only-child){grid-template-columns:minmax(0,860px)}
+.epi .et{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:12px}
+.epi .et span{flex:none;font-size:13px;color:var(--mute)}
+.epi .et p{font-size:17px;line-height:1.45;text-align:right}
+.epi .ytl{margin-top:8px}
+.info{padding-top:56px}
+.info .nums{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:16px}
+.info .nums li{padding-left:14px;position:relative}.info .nums li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.info .acc{display:flex;gap:18px;margin-top:14px;font-size:14px}
+.info .acc a{color:var(--mute);border-bottom:1px solid rgba(var(--lr),.25);padding-bottom:2px}.info .acc a:hover{color:var(--light)}
+.cover .mark.arn{width:auto;font-size:clamp(28px,6vw,44px);font-weight:500;color:var(--accent);margin-bottom:10px}
+.cover .facts{font-size:15px}
 
 /* reels */
 /* sideways rows: edge fades show there is more; arrow buttons on laptops */
@@ -132,20 +146,37 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </nav>
 
 <header class="cover">
-  <div class="ph" id="cph"><div class="ar" lang="ar">بثينة</div></div>
+  <div class="ph" id="cph"><picture><source media="(max-width:899px)" srcset="img/01-m.webp"><img src="img/01.webp" alt="Buthaina"></picture></div>
   <div class="in">
-    
+    <div class="mark up arn" lang="ar">بثينة</div>
     <h1 class="up up2">Buthaina</h1>
-    <div class="facts up up3">
-      <span>Host <b>Host name</b></span>
-    </div>
+    <p class="facts up up3">Hosted by Buthaina Majarbi</p>
   </div>
 </header>
 
-
+<section class="info wrap rv" aria-label="About the show"><ul class="nums"><li>Instagram grew from 16K to 160K during the show</li><li>12 episodes</li></ul><div class="acc"><a href="https://www.instagram.com/buthaina.podcast" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@ButhainaPodcast" target="_blank" rel="noopener">YouTube ↗</a></div></section>
 <!-- Identity section removed (2026-12-08, Adam: just the content). -->
 
-
+<section class="sec wrap">
+  <div class="hd"><h2 class="rv">Episodes</h2></div>
+  <div class="eps">
+    <article class="epi rv">
+      <div class="ep" data-yt="4oOIMl8SzHA"><div class="ph"><img src="https://img.youtube.com/vi/4oOIMl8SzHA/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div></div>
+      <div class="et"><span>Episode 16</span><p lang="ar" dir="rtl">أقوالكم..أقداركم — زيزي بوشهري</p></div>
+      <a class="ytl" href="https://www.youtube.com/watch?v=4oOIMl8SzHA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </article>
+    <article class="epi rv">
+      <div class="ep" data-yt="nh67YWvk3QQ"><div class="ph"><img src="https://img.youtube.com/vi/nh67YWvk3QQ/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div></div>
+      <div class="et"><span>Episode 10</span><p lang="ar" dir="rtl">كيف تصبح ثرياً في 40 يوم؟ — مريم الدخيل</p></div>
+      <a class="ytl" href="https://www.youtube.com/watch?v=nh67YWvk3QQ" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </article>
+    <article class="epi rv">
+      <div class="ep" data-yt="D7rVuF1QPfw"><div class="ph"><img src="https://img.youtube.com/vi/D7rVuF1QPfw/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div></div>
+      <div class="et"><span>Episode 19</span><p lang="ar" dir="rtl">طاقة الإنسان حقيقية!؟ — هبة المسلم</p></div>
+      <a class="ytl" href="https://www.youtube.com/watch?v=D7rVuF1QPfw" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </article>
+  </div>
+</section>
 
 
 
@@ -174,8 +205,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // episode: click poster to load the YouTube player
-const ep=document.getElementById('ep'),yt=ep&&ep.dataset.yt;
-if(yt)ep.querySelector('.ph').addEventListener('click',()=>{ep.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Buthaina episode"></iframe>`});
+document.querySelectorAll('.ep[data-yt]').forEach(ep=>ep.addEventListener('click',()=>{ep.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ep.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Buthaina episode"></iframe>`},{once:true}));
 
 // clips
 const reels=document.getElementById('reels')||document.createElement('div');

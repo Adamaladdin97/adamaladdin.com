@@ -66,7 +66,7 @@ a.door:hover .go{transform:rotate(-45deg)}
 .clients{max-width:1000px;margin:0 auto;padding:90px 22px 30px;text-align:center}
 .clients .eyebrow{margin-bottom:26px}
 .clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(22px,5vw,48px)}
-.clients li{font-family:var(--font-serif);font-weight:300;font-size:clamp(19px,4.6vw,28px);letter-spacing:-.01em;color:#5d6068;white-space:nowrap;transition:color .3s}
+.clients li{font-family:var(--font-serif);font-weight:300;font-size:clamp(18px,4.2vw,25px);letter-spacing:-.01em;color:#5d6068;white-space:nowrap;transition:color .3s}
 .clients li:hover{color:var(--ink)}
 
 /* about */
@@ -85,7 +85,9 @@ a.door:hover .go{transform:rotate(-45deg)}
 .contact h2,.contact .row{position:relative;z-index:1}
 .contact h2{margin-bottom:28px}
 .contact .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;padding:22px 24px 30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{color:var(--ink)}
+.contact .mail{position:relative;z-index:1;margin-top:22px;font-size:15px;color:var(--muted)}.contact .mail a{border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .3s}.contact .mail a:hover{color:var(--ink)}
 
 @media(prefers-reduced-motion:reduce){.fade,.w>span{opacity:1;transform:none;transition:none;animation:none}}
 </style>
@@ -113,16 +115,14 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
     <div class="glow blue"></div><div class="glow violet"></div>
     <h2 class="rv">Work</h2>
     <div class="doors">
-      <div class="door rv" aria-label="Talking head, coming soon">
-        <span class="tag">Coming soon</span>
-        <span class="mark">Talk</span>
-        <div class="cap"><div><h3>Talking head</h3><p>Personal brands, founders, doctors, lawyers</p></div></div>
-      </div>
-      <div class="door rv" aria-label="Lo-fi content, coming soon">
-        <span class="tag">Coming soon</span>
-        <span class="mark">Lo-fi</span>
-        <div class="cap"><div><h3>Lo-fi content</h3><p>Shot on phone. Real, quick, clear sound.</p></div></div>
-      </div>
+      <a class="door rv" href="talking-head/">
+        <picture><source media="(min-width: 760px)" srcset="assets/door-talking-head-d.webp"><img src="assets/door-talking-head-m.webp" alt="Oru Roasters owner on camera at the coffee bar" loading="lazy"></picture>
+        <div class="cap"><div><h3>Talking head</h3><p>Personal brands, founders, doctors, lawyers</p></div><span class="go">→</span></div>
+      </a>
+      <a class="door rv" href="lo-fi/">
+        <picture><source media="(min-width: 760px)" srcset="assets/door-lofi-d.webp"><img src="assets/door-lofi-m.webp" alt="Bulochka chef with a salad bowl" loading="lazy"></picture>
+        <div class="cap"><div><h3>Lo-fi content</h3><p>Shot on phone. Real, quick, clear sound.</p></div><span class="go">→</span></div>
+      </a>
       <a class="door rv" href="designers/">
         <picture><source media="(min-width: 760px)" srcset="assets/door-interiors-d.webp"><img src="assets/door-interiors-m.webp" alt="Al Adan House living room" loading="lazy"></picture>
         <div class="cap"><div><h3>Interiors</h3><p>Photo &amp; video for interior designers</p></div><span class="go">→</span></div>
@@ -137,7 +137,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <section class="clients" aria-label="Clients">
     <p class="eyebrow rv">Worked with</p>
     <ul class="rv">
-      <li>Aston Martin</li><li>Volvo</li><li>Piaggio</li><li>House of X</li><li>Maki</li><li>Mila’s</li><li>Apex</li><li>Décaar</li><li>Anuba</li><li>Lulu Gifts</li><li>Aline Design</li>
+      <li>Aston Martin</li><li>Volvo</li><li>Piaggio</li><li>The Gate Mall</li><li>Aline Design</li><li>MAD Recovery Center</li><li>Oru Roasters</li><li>Bulochka</li><li>Qissa w Qanoon</li><li>Buthaina Podcast</li><li>Jadwa Podcast</li><li>House of X</li><li>Maki</li><li>Mila’s</li><li>Apex</li><li>Décaar</li><li>Anuba</li><li>Lulu Gifts</li>
     </ul>
   </section>
 </main>
@@ -147,7 +147,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <div class="portrait card rv"><img srcset="assets/adam-portrait-500.webp 500w, assets/adam-portrait-900.webp 900w" sizes="(min-width: 760px) 420px, 92vw" src="assets/adam-portrait-900.webp" alt="Adam Aladdin" loading="lazy"></div>
   <div class="rv">
     <h2>About</h2>
-    <p>I’m Adam, a photographer and videographer based in Kuwait. I work with interior designers, brands and people who need their work shown properly.</p>
+    <p>Adam Aladdin is a photographer and videographer based in Kuwait. He works with interior designers, brands, doctors, lawyers and podcast hosts — planning each shoot, lighting it, filming it and editing it through to delivery. Clients include Aston Martin, Volvo, Piaggio and Aline Design.</p>
   </div>
 </section>
 
@@ -156,17 +156,16 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <h2 class="rv">Let’s work together.</h2>
   <div class="row rv">
     <a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
-    <a class="ghost" id="ig" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+    <a class="ghost" href="https://www.instagram.com/adam.aladdin/" target="_blank" rel="noopener">Instagram</a>
   </div>
+  <p class="mail rv"><a href="mailto:adamaladdin97@gmail.com">adamaladdin97@gmail.com</a></p>
 </section>
-<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+<footer><span>© <span id="yr"></span> Adam Aladdin · Kuwait</span><span class="fl"><a href="https://www.instagram.com/adam.aladdin/" target="_blank" rel="noopener">Instagram</a><a href="mailto:adamaladdin97@gmail.com">Email</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span></footer>
 
 <script>
 {
 const WA="96566534771", MSG="Hi, I saw your work and I'd like to talk about a project.";
-const IG=""; // Instagram handle — add when Adam sends it
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
-if(IG){const ig=document.getElementById('ig');ig.href="https://instagram.com/"+IG;ig.hidden=false}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 

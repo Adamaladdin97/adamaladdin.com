@@ -40,7 +40,7 @@ section{scroll-margin-top:70px;position:relative}
 @keyframes fadeUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 
 /* work */
-.work{padding:90px 16px 40px;overflow:hidden}
+.work{position:relative;padding:90px 16px 40px;overflow-x:clip}
 .work h2{text-align:center;margin-bottom:38px;position:relative}
 .work .glow.blue{width:620px;height:620px;left:-220px;top:80px}
 .work .glow.violet{width:560px;height:560px;right:-200px;top:40%}
@@ -50,24 +50,25 @@ section{scroll-margin-top:70px;position:relative}
 @media(min-width:760px){.doors{grid-template-columns:1fr 1fr;gap:18px}.doors .door{aspect-ratio:5/4}}
 .door{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;color:var(--ink);background:var(--charcoal);border:1px solid var(--line);transition:opacity .9s var(--ease),transform 1s var(--ease),border-color .3s}
 a.door:hover{border-color:var(--line-2)}
-.door img{position:absolute;inset:0;transition:scale 1.2s var(--ease)}
-a.door:hover img{scale:1.04}
+.door img,.door video{position:absolute;inset:0;transition:scale 1.2s var(--ease),opacity .6s}
+a.door:hover img,a.door:hover video{scale:1.04}
+.door video{opacity:0}.door video.on{opacity:1}
 .door::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(255,255,255,.035),transparent 70%)}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,9,0) 40%,rgba(6,7,9,.85))}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,9,0) 38%,rgba(6,7,9,.86))}
 .door .cap{position:absolute;left:22px;right:22px;bottom:22px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .door h3{font-family:var(--font-serif);font-weight:300;font-size:clamp(30px,7vw,46px);letter-spacing:-.02em;line-height:1.02}
 .door p{font-size:14.5px;color:var(--muted);margin-top:6px}
 .door .go{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#060709;display:grid;place-items:center;font-size:18px;transition:transform .35s}
 a.door:hover .go{transform:rotate(-45deg)}
-.door .tag{position:absolute;top:18px;left:18px;z-index:1;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted);background:rgba(6,7,9,.4)}
-.door .mark{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-serif);font-style:italic;font-weight:300;font-size:clamp(84px,20vw,170px);color:rgba(244,244,246,.045);letter-spacing:-.04em}
 
 /* clients */
 .clients{max-width:1000px;margin:0 auto;padding:90px 22px 30px;text-align:center}
 .clients .eyebrow{margin-bottom:26px}
-.clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(22px,5vw,48px)}
-.clients li{font-family:var(--font-serif);font-weight:300;font-size:clamp(18px,4.2vw,25px);letter-spacing:-.01em;color:#5d6068;white-space:nowrap;transition:color .3s}
-.clients li:hover{color:var(--ink)}
+.clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px clamp(26px,5vw,52px)}
+.clients li{opacity:.5;transition:opacity .3s;line-height:0}
+.clients li img{width:auto;max-width:44vw;object-fit:contain;display:block}
+.clients li.t{line-height:1.2;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.clients li:hover{opacity:1}
 
 /* about */
 .about{display:grid;gap:34px;align-items:center;max-width:1000px;margin:0 auto;padding:110px 22px 40px}
@@ -80,14 +81,14 @@ a.door:hover .go{transform:rotate(-45deg)}
 .about p{font-size:clamp(17px,4.2vw,19px);color:var(--muted);max-width:30em}
 
 /* contact */
-.contact{text-align:center;padding:110px 22px 90px;overflow:hidden}
-.contact .glow.violet{width:640px;height:420px;left:50%;top:50%;translate:-50% -50%}
+.contact{position:relative;text-align:center;padding:110px 22px 90px;overflow-x:clip}
+.contact .glow.violet{width:min(900px,140vw);left:50%;top:-240px;bottom:0;translate:-50% 0;filter:blur(80px)}
 .contact h2,.contact .row{position:relative;z-index:1}
 .contact h2{margin-bottom:28px}
 .contact .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;padding:22px 24px 30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{color:var(--ink)}
-.contact .mail{position:relative;z-index:1;margin-top:22px;font-size:15px;color:var(--muted)}.contact .mail a{border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .3s}.contact .mail a:hover{color:var(--ink)}
+footer{position:relative;z-index:1}
 
 @media(prefers-reduced-motion:reduce){.fade,.w>span{opacity:1;transform:none;transition:none;animation:none}}
 </style>
@@ -101,7 +102,7 @@ footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{co
 </header>
 
 <div class="hero" id="top">
-  <div class="media" id="heroMedia"><video autoplay muted loop playsinline preload="auto" data-hero="designers/assets/hero" poster="designers/assets/hero-m.jpg"><source media="(min-aspect-ratio: 1/1)" src="designers/assets/hero-d.mp4" type="video/mp4"><source src="designers/assets/hero-m.mp4" type="video/mp4"></video><script>siteHeroVideo(document.currentScript.previousElementSibling)</script></div>
+  <div class="media" id="heroMedia"><video autoplay muted loop playsinline preload="auto" data-hero="assets/hero/hero" poster="assets/hero/hero-m.jpg"><source media="(min-aspect-ratio: 1/1)" src="assets/hero/hero-d.mp4" type="video/mp4"><source src="assets/hero/hero-m.mp4" type="video/mp4"></video><script>siteHeroVideo(document.currentScript.previousElementSibling)</script></div>
   <div class="vignette"></div>
   <div class="in">
     <h1 id="h1">Adam <em>Aladdin</em></h1>
@@ -116,20 +117,24 @@ footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{co
     <h2 class="rv">Work</h2>
     <div class="doors">
       <a class="door rv" href="talking-head/">
-        <picture><source media="(min-width: 760px)" srcset="assets/door-talking-head-d.webp"><img src="assets/door-talking-head-m.webp" alt="Oru Roasters owner on camera at the coffee bar" loading="lazy"></picture>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/talking-head-d.webp"><img src="assets/doors/talking-head-m.webp" alt="Lit set with cameras and lights for a talking head shoot" loading="lazy"></picture>
+        <video class="loop" muted loop playsinline preload="none" data-src="assets/doors/talking-head-loop.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Talking head</h3><p>Personal brands, founders, doctors, lawyers</p></div><span class="go">→</span></div>
       </a>
       <a class="door rv" href="lo-fi/">
-        <picture><source media="(min-width: 760px)" srcset="assets/door-lofi-d.webp"><img src="assets/door-lofi-m.webp" alt="Bulochka chef with a salad bowl" loading="lazy"></picture>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/lo-fi-d.webp"><img src="assets/doors/lo-fi-m.webp" alt="Phone in hand inside The Gate Mall" loading="lazy"></picture>
+        <video class="loop" muted loop playsinline preload="none" data-src="assets/doors/lo-fi-loop.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Lo-fi content</h3><p>Shot on phone. Real, quick, clear sound.</p></div><span class="go">→</span></div>
       </a>
       <a class="door rv" href="designers/">
-        <picture><source media="(min-width: 760px)" srcset="assets/door-interiors-d.webp"><img src="assets/door-interiors-m.webp" alt="Al Adan House living room" loading="lazy"></picture>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/interiors-d.webp"><img src="assets/doors/interiors-m.webp" alt="Al Adan House living room" loading="lazy"></picture>
+        <video class="loop" muted loop playsinline preload="none" data-src="assets/doors/interiors-loop.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Interiors</h3><p>Photo &amp; video for interior designers</p></div><span class="go">→</span></div>
       </a>
       <a class="door rv" href="podcasts/">
-        <span class="mark">Pod</span>
-        <div class="cap"><div><h3>Podcasts</h3></div><span class="go">→</span></div>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/podcasts-d.webp"><img src="assets/doors/podcasts-m.webp" alt="Podcast set with microphones, monitors and lights" loading="lazy"></picture>
+        <video class="loop" muted loop playsinline preload="none" data-src="assets/doors/podcasts-loop.mp4" aria-hidden="true"></video>
+        <div class="cap"><div><h3>Podcasts</h3><p>Multi-camera set-up, filming and edit</p></div><span class="go">→</span></div>
       </a>
     </div>
   </section>
@@ -137,7 +142,38 @@ footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{co
   <section class="clients" aria-label="Clients">
     <p class="eyebrow rv">Worked with</p>
     <ul class="rv">
-      <li>Aston Martin</li><li>Volvo</li><li>Piaggio</li><li>The Gate Mall</li><li>Aline Design</li><li>MAD Recovery Center</li><li>Oru Roasters</li><li>Bulochka</li><li>Qissa w Qanoon</li><li>Buthaina Podcast</li><li>Jadwa Podcast</li><li>House of X</li><li>Maki</li><li>Mila’s</li><li>Apex</li><li>Décaar</li><li>Anuba</li><li>Lulu Gifts</li>
+      <li><img src="assets/logos/aston-martin.svg" alt="Aston Martin" style="height:18px" loading="lazy"></li>
+      <li><img src="assets/logos/maybach.svg" alt="Mercedes-Benz Maybach" style="height:44px" loading="lazy"></li>
+      <li><img src="assets/logos/volvo.svg" alt="Volvo" style="height:19px" loading="lazy"></li>
+      <li><img src="assets/logos/piaggio.svg" alt="Piaggio" style="height:44px" loading="lazy"></li>
+      <li><img src="assets/logos/haval.svg" alt="Haval" style="height:18px" loading="lazy"></li>
+      <li><img src="assets/logos/kpmg.svg" alt="KPMG" style="height:33px" loading="lazy"></li>
+      <li><img src="assets/logos/gulf-bank.svg" alt="Gulf Bank" style="height:22px" loading="lazy"></li>
+      <li><img src="assets/logos/avenues.svg" alt="The Avenues" style="height:33px" loading="lazy"></li>
+      <li><img src="assets/logos/the-gate-mall.png" alt="The Gate Mall" style="height:38px" loading="lazy"></li>
+      <li><img src="assets/logos/horeca-kuwait.png" alt="Horeca Kuwait" style="height:30px" loading="lazy"></li>
+      <li><img src="assets/logos/gulf-cryo.svg" alt="Gulf Cryo" style="height:36px" loading="lazy"></li>
+      <li><img src="assets/logos/trolley.png" alt="Trolley" style="height:42px" loading="lazy"></li>
+      <li><img src="assets/logos/oru.png" alt="Oru Roasters" style="height:28px" loading="lazy"></li>
+      <li><img src="assets/logos/decaar.png" alt="Décaar" style="height:24px" loading="lazy"></li>
+      <li><img src="assets/logos/qissa-w-qanoon.png" alt="Qissa w Qanoon" style="height:38px" loading="lazy"></li>
+      <li><img src="assets/logos/buthaina.png" alt="Buthaina Podcast" style="height:35px" loading="lazy"></li>
+      <li class="t">Aline Design</li>
+      <li class="t">MAD Recovery Center</li>
+      <li class="t">Naqsh Jewellery</li>
+      <li class="t">Bulochka</li>
+      <li class="t">Jadwa Podcast</li>
+      <li class="t">Fazaa</li>
+      <li class="t">Insan</li>
+      <li class="t">Nest</li>
+      <li class="t">Sportap</li>
+      <li class="t">Wajhat Al Seif</li>
+      <li class="t">House of X</li>
+      <li class="t">Maki</li>
+      <li class="t">Mila's</li>
+      <li class="t">Apex</li>
+      <li class="t">Anuba</li>
+      <li class="t">Lulu Gifts</li>
     </ul>
   </section>
 </main>
@@ -147,7 +183,8 @@ footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{co
   <div class="portrait card rv"><img srcset="assets/adam-portrait-500.webp 500w, assets/adam-portrait-900.webp 900w" sizes="(min-width: 760px) 420px, 92vw" src="assets/adam-portrait-900.webp" alt="Adam Aladdin" loading="lazy"></div>
   <div class="rv">
     <h2>About</h2>
-    <p>Adam Aladdin is a photographer and videographer based in Kuwait. He works with interior designers, brands, doctors, lawyers and podcast hosts — planning each shoot, lighting it, filming it and editing it through to delivery. Clients include Aston Martin, Volvo, Piaggio and Aline Design.</p>
+    <!-- About text: the certification wording is still being confirmed with Adam; edit this one paragraph -->
+    <p>Photographer and videographer based in Kuwait, with a certification in TV directing. I work with brands, clinics, interior designers and podcast hosts to plan, shoot and edit their content — from the idea and the set to multi-camera filming, post-production and final delivery.</p>
   </div>
 </section>
 
@@ -158,9 +195,8 @@ footer .fl{display:flex;gap:18px}footer a{transition:color .3s}footer a:hover{co
     <a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
     <a class="ghost" href="https://www.instagram.com/adam.aladdin/" target="_blank" rel="noopener">Instagram</a>
   </div>
-  <p class="mail rv"><a href="mailto:adamaladdin97@gmail.com">adamaladdin97@gmail.com</a></p>
 </section>
-<footer><span>© <span id="yr"></span> Adam Aladdin · Kuwait</span><span class="fl"><a href="https://www.instagram.com/adam.aladdin/" target="_blank" rel="noopener">Instagram</a><a href="mailto:adamaladdin97@gmail.com">Email</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span></footer>
+<footer><span>© <span id="yr"></span> Adam Aladdin · Kuwait</span><span class="fl"><a href="https://www.instagram.com/adam.aladdin/" target="_blank" rel="noopener">Instagram</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span></footer>
 
 <script>
 {
@@ -175,6 +211,12 @@ h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.15+i*.12
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
 
 siteReveal('.rv');
+// door loops: laptop size, play while on screen; phones keep the still
+if(matchMedia('(min-width:760px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const dio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('on'),{once:true})}v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+  document.querySelectorAll('.door video').forEach(v=>dio.observe(v));
+}
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 

@@ -1,0 +1,226 @@
+[
+ {
+  "slug": "aston-martin",
+  "name": "Aston Martin",
+  "file": "aston-martin.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Aston_Martin_wordmark.svg",
+  "note": "Wordmark, recoloured white"
+ },
+ {
+  "slug": "volvo",
+  "name": "Volvo",
+  "file": "volvo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Volvo_logo.svg",
+  "note": "Wordmark, recoloured white"
+ },
+ {
+  "slug": "piaggio",
+  "name": "Piaggio",
+  "file": "piaggio.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Piaggio-logo.svg",
+  "note": "Badge as white shape with P and PIAGGIO knocked out (SVG mask)"
+ },
+ {
+  "slug": "maybach",
+  "name": "Mercedes-Benz Maybach",
+  "file": "maybach.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Maybach-Logo.svg",
+  "note": "Maybach triangle emblem; cream fill dropped, red lines -> white"
+ },
+ {
+  "slug": "the-gate-mall",
+  "name": "The Gate Mall",
+  "file": "the-gate-mall.png",
+  "source": "build/src/old-portfolio/assets/images/logos/the-gate-mall.png",
+  "note": "Existing white logo, trimmed"
+ },
+ {
+  "slug": "avenues",
+  "name": "The Avenues",
+  "file": "avenues.svg",
+  "source": "https://www.the-avenues.com/assets_web/images/white-loader-logo.svg",
+  "note": "Official site white logo; red text knocked out of white blocks (SVG mask)"
+ },
+ {
+  "slug": "sportap",
+  "name": "Sportap",
+  "file": null,
+  "source": "https://www.sportap.com",
+  "note": "Site is a parked/JS lander; no official logo found"
+ },
+ {
+  "slug": "horeca-kuwait",
+  "name": "Horeca Kuwait",
+  "file": "horeca-kuwait.png",
+  "source": "https://www.horecakuwait.com/storage/images/logo.png",
+  "note": "Cropped logo block from site image; includes '14th Edition' tab (text knocked out)"
+ },
+ {
+  "slug": "gulf-bank",
+  "name": "Gulf Bank",
+  "file": "gulf-bank.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gulf_Bank_Logo.svg",
+  "note": "Bilingual logo with ship mark, recoloured white"
+ },
+ {
+  "slug": "fazaa",
+  "name": "Fazaa",
+  "file": null,
+  "source": null,
+  "note": "No official site/logo found"
+ },
+ {
+  "slug": "trolley",
+  "name": "Trolley",
+  "file": "trolley.png",
+  "source": "https://trolley.com.kw/assets/img/logo.png",
+  "note": "Official site logo (Kuwait convenience store), orange -> white; source only 140px tall"
+ },
+ {
+  "slug": "insan",
+  "name": "Insan",
+  "file": null,
+  "source": "https://www.insan.org.kw/Themes/Default/Aldar/image/footer/logo.png",
+  "note": "Candidate = Insan Charity Society logo, but could not confirm it is the client of the '#أنا_إنسان' campaign; candidate kept in scratch only"
+ },
+ {
+  "slug": "nest",
+  "name": "Nest",
+  "file": null,
+  "source": null,
+  "note": "Brand not identifiable online"
+ },
+ {
+  "slug": "kpmg",
+  "name": "KPMG",
+  "file": "kpmg.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:KPMG_blue_logo.svg",
+  "note": "Recoloured white"
+ },
+ {
+  "slug": "gulf-cryo",
+  "name": "Gulf Cryo",
+  "file": "gulf-cryo.svg",
+  "source": "https://www.gulfcryo.com/assetsmn/img/logo.svg",
+  "note": "Official site SVG, recoloured white"
+ },
+ {
+  "slug": "haval",
+  "name": "Haval",
+  "file": "haval.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Haval_2023_logo.svg",
+  "note": "2023 wordmark, recoloured white"
+ },
+ {
+  "slug": "oru",
+  "name": "Oru Roasters",
+  "file": "oru.png",
+  "source": "build/src/old-portfolio/assets/images/logos/oru.png",
+  "note": "Existing white logo, trimmed"
+ },
+ {
+  "slug": "naqsh",
+  "name": "Shahad Al Momen / Naqsh Jewellery",
+  "file": null,
+  "source": "https://naqsh.com.kw",
+  "note": "Site behind bot check; no clean logo found"
+ },
+ {
+  "slug": "mad",
+  "name": "MAD Recovery Center",
+  "file": null,
+  "source": "talking-head/clients/mad/ig/avatar.webp",
+  "note": "Only source is 150px IG avatar on busy background - too small/not clean"
+ },
+ {
+  "slug": "wajhat-al-seif",
+  "name": "Wajhat Al Seif",
+  "file": null,
+  "source": null,
+  "note": "No site found; Instagram not fetchable"
+ },
+ {
+  "slug": "aline-design",
+  "name": "Aline Design",
+  "file": null,
+  "source": null,
+  "note": "No official site (alinedesign.com is parked)"
+ },
+ {
+  "slug": "house-of-x",
+  "name": "House of X",
+  "file": null,
+  "source": null,
+  "note": "Not found"
+ },
+ {
+  "slug": "maki",
+  "name": "Maki",
+  "file": null,
+  "source": null,
+  "note": "Not found"
+ },
+ {
+  "slug": "milas",
+  "name": "Mila's",
+  "file": null,
+  "source": null,
+  "note": "Not found"
+ },
+ {
+  "slug": "apex",
+  "name": "Apex",
+  "file": null,
+  "source": null,
+  "note": "Not found (generic name, can't confirm the Kuwait dental clinic)"
+ },
+ {
+  "slug": "decaar",
+  "name": "Décaar",
+  "file": "decaar.png",
+  "source": "https://decaar.com/wp-content/themes/darwin_evo/custom/images/decaar-logo-bg-transparent-small.png",
+  "note": "Matches the shop signage in the project photos; black -> white"
+ },
+ {
+  "slug": "anuba",
+  "name": "Anuba",
+  "file": null,
+  "source": null,
+  "note": "Not found"
+ },
+ {
+  "slug": "lulu-gifts",
+  "name": "Lulu Gifts",
+  "file": null,
+  "source": null,
+  "note": "Not found (lulugifts.com is parked)"
+ },
+ {
+  "slug": "bulochka",
+  "name": "Bulochka",
+  "file": null,
+  "source": null,
+  "note": "Not found"
+ },
+ {
+  "slug": "buthaina",
+  "name": "Buthaina Podcast",
+  "file": "buthaina.png",
+  "source": "build/src/old-portfolio/assets/images/logos/buthaina.png",
+  "note": "Existing white logo"
+ },
+ {
+  "slug": "jadwa",
+  "name": "Jadwa Podcast",
+  "file": null,
+  "source": null,
+  "note": "No logo file found locally or online"
+ },
+ {
+  "slug": "qissa-w-qanoon",
+  "name": "Qissa w Qanoon",
+  "file": "qissa-w-qanoon.png",
+  "source": "podcasts/shows/qissa-w-qanoon/img/logo.png",
+  "note": "Local yellow logo -> white, white text in orange badges knocked out"
+ }
+]

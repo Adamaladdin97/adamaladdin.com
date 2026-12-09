@@ -84,6 +84,39 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .igl{display:inline-block;margin-top:18px;font-size:14px;color:var(--mute);border-bottom:1px solid rgba(var(--lr),.25);padding-bottom:2px}
 .igl:hover{color:var(--light)}
 
+/* reel + caption (view count, link to the post) */
+.ri{flex:none;scroll-snap-align:center}.ri .reel{scroll-snap-align:none}
+.cap{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:0 4px;font-size:14px;color:var(--mute)}
+.cap i{font-style:normal;transition:transform .35s}.cap:hover{color:var(--light)}.cap:hover i{transform:rotate(-45deg)}
+
+/* Instagram-profile block, as quoted from their page */
+.pf{padding-top:56px}
+.prof{max-width:540px;margin:0 auto;padding:18px;border-radius:22px;background:var(--bg2);border:1px solid rgba(var(--lr),.1)}
+.ptop{display:flex;align-items:center;gap:14px}
+.av{flex:none;width:64px;height:64px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.av img{border-radius:50%;border:2px solid var(--bg2)}
+.pid{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.pid b{font-weight:500;font-size:16px}.pid span{font-size:14px;color:var(--mute)}
+.fl{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--mute);line-height:1.2}
+.fl b{font-size:20px;font-weight:500;color:var(--light)}
+.bio{font-size:14px;color:var(--mute);margin:12px 2px 14px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:12px;overflow:hidden}
+.pgrid a{aspect-ratio:3/4;overflow:hidden;background:var(--bg)}
+.pgrid img{transition:scale .8s cubic-bezier(.16,1,.3,1)}.pgrid a:hover img{scale:1.05}
+.prof .igl{margin-top:14px}
+
+/* talking-head pages: text left, playing reel right — on phones too */
+@media(max-width:899px){
+  .split .cover{min-height:auto;align-items:center;padding:92px 0 8px;background:radial-gradient(80vmax 60vmax at 80% 30%,var(--bg2),var(--bg) 70%)}
+  .split .cover:after{display:none}
+  .split .cover .in{display:grid;grid-template-columns:minmax(0,1fr) 44vw;gap:16px;align-items:center;padding:0 16px}
+  .split .cover .vid{position:relative;inset:auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid rgba(var(--lr),.12);box-shadow:0 24px 60px rgba(0,0,0,.35);order:2}
+  .split .cover h1{font-size:clamp(30px,9.4vw,46px);line-height:1.02}
+  .split .cover .by{font-size:15px}
+  .split .cover .line{font-size:15px;margin-top:12px}
+  .split .pf{padding-top:36px}
+}
+
 .end{text-align:center;padding:100px 22px 70px}
 .end h2{margin-bottom:26px}
 .end .nx{display:block;margin-top:34px;font-size:15px}
@@ -94,7 +127,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 @media(prefers-reduced-motion:reduce){.rv,.up,.cover .vid{opacity:1;transform:none;animation:none;transition:none}}
 </style>
 </head>
-<body>
+<body class="split">
 
 <nav class="nav" id="nav">
   <a class="back" href="../../">← Talking head</a>
@@ -103,15 +136,28 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 <header class="cover">
   <div class="in">
-    <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/reel1" data-src="film/reel1-loop.mp4" aria-hidden="true"></video></div>
+    <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/DRkcqAPjX_h" data-src="film/DRkcqAPjX_h-loop.mp4" aria-hidden="true"></video></div>
     <div class="txt">
       <h1 class="up">Oru Roasters</h1>
       
       <p class="line up up3">A specialty coffee shop. The owner tells the stories.</p>
-      <div class="facts up up4"><a href="https://www.instagram.com/oruroasters/" target="_blank" rel="noopener">@oruroasters ↗</a><a href="https://www.instagram.com/reel/DRkcqAPjX_h/" target="_blank" rel="noopener">111K views on the top reel ↗</a></div>
+      
     </div>
   </div>
 </header>
+
+<section class="sec wrap pf">
+  <div class="prof rv">
+    <a class="ptop" href="https://www.instagram.com/oruroasters/" target="_blank" rel="noopener">
+      <span class="av"><img src="ig/avatar.webp" alt="Oru Roasters on Instagram"></span>
+      <span class="pid"><b>@oruroasters</b><span>مصنع القهوة المختصة</span></span>
+      <span class="fl"><b>32.8K</b>followers</span>
+    </a>
+    <p class="bio">Farms to cup · Est 2018</p>
+    <div class="pgrid"><a href="https://www.instagram.com/p/DRkcqAPjX_h/" target="_blank" rel="noopener"><img src="ig/DRkcqAPjX_h.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DSU1x47DTQF/" target="_blank" rel="noopener"><img src="ig/DSU1x47DTQF.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DQw3DuYja9G/" target="_blank" rel="noopener"><img src="ig/DQw3DuYja9G.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DRulTXpjWoX/" target="_blank" rel="noopener"><img src="ig/DRulTXpjWoX.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DRcXrUtiKxg/" target="_blank" rel="noopener"><img src="ig/DRcXrUtiKxg.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DTKcLhbDQZs/" target="_blank" rel="noopener"><img src="ig/DTKcLhbDQZs.webp" alt="" loading="lazy"></a></div>
+    <a class="igl" href="https://www.instagram.com/oruroasters/" target="_blank" rel="noopener">View on Instagram ↗</a>
+  </div>
+</section>
 
 <section class="sec">
   <div class="wrap hd"><h2 class="rv">Reels</h2><span class="rv">Tap to play</span></div>
@@ -121,14 +167,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap hd"><h2 class="rv">On Instagram</h2><span class="rv">Opens Instagram</span></div>
-  <div class="sc">
-    <div class="row"><a class="post" href="https://www.instagram.com/p/DRkcqAPjX_h/" target="_blank" rel="noopener"><img src="ig/DRkcqAPjX_h.webp" alt="Oru Roasters reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DSU1x47DTQF/" target="_blank" rel="noopener"><img src="ig/DSU1x47DTQF.webp" alt="Oru Roasters reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DQw3DuYja9G/" target="_blank" rel="noopener"><img src="ig/DQw3DuYja9G.webp" alt="Oru Roasters reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DRulTXpjWoX/" target="_blank" rel="noopener"><img src="ig/DRulTXpjWoX.webp" alt="Oru Roasters reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DRcXrUtiKxg/" target="_blank" rel="noopener"><img src="ig/DRcXrUtiKxg.webp" alt="Oru Roasters reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a><a class="post" href="https://www.instagram.com/p/DTKcLhbDQZs/" target="_blank" rel="noopener"><img src="ig/DTKcLhbDQZs.webp" alt="Oru Roasters reel on Instagram" loading="lazy"><span>Instagram <i>↗</i></span></a></div>
-    <button class="ar l" type="button" aria-label="Scroll left">←</button><button class="ar r" type="button" aria-label="Scroll right">→</button>
-  </div>
-  <div class="wrap"><a class="igl" href="https://www.instagram.com/oruroasters/" target="_blank" rel="noopener">See the full account: @oruroasters ↗</a></div>
-</section>
+
 
 <section class="end">
   <h2 class="rv">Want to be on camera?</h2>
@@ -153,7 +192,7 @@ if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
 // reels: phones get the 540px file, laptops the 720px one; tap to play with sound
 const reels=document.getElementById('reels');
 if(reels){
-reels.innerHTML=["reel1", "reel2"].map((f,i)=>`<div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}${small?'-m':''}.mp4"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
+reels.innerHTML=[{"f": "DRkcqAPjX_h", "views": "111K"}, {"f": "DQw3DuYja9G", "views": "35.6K"}, {"f": "DR-PBDcDTIm", "views": "7,954"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}${small?'-m':''}.mp4"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
 const all=[...reels.querySelectorAll('.reel')];
 all.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');

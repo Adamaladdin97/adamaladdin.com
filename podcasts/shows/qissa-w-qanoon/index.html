@@ -21,7 +21,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .pill i{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--light);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .35s}
 .pill:hover i{transform:rotate(-45deg)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
-.sec{padding:80px 0 20px}
+.sec{padding:80px 0 20px}.sec.wrap{padding:80px 22px 20px}
 .sec .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
 .sec .hd span{font-size:14px;color:var(--mute)}
 
@@ -37,7 +37,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bgr),.35),rgba(var(--bgr),0) 35%,rgba(var(--bgr),.94))}
 .cover .in{position:relative;z-index:1;padding:0 22px 9svh;width:100%;max-width:1200px;margin:0 auto}
 .cover .mark{width:min(46vw,220px);margin-bottom:22px}
-.cover .mark img{height:auto;object-fit:contain}
+.cover .mark{width:auto}.cover .mark img{width:auto;height:auto;max-width:min(46vw,220px);max-height:clamp(56px,9vw,96px);object-fit:contain}
 .cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,110px);line-height:.98;letter-spacing:-.03em}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--mute)}
 .facts b{color:var(--light);font-weight:500}
@@ -74,7 +74,9 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .ep[data-yt]{cursor:pointer}
 .eps{display:grid;gap:34px}
 @media(min-width:760px){.eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}}
-.eps:has(>.epi:only-child){grid-template-columns:minmax(0,860px)}
+.sec:has(.epi:only-child) .hd{justify-content:center}
+.eps:has(>.epi:only-child){grid-template-columns:minmax(0,860px);justify-content:center}
+.eps:has(>.epi:only-child) .epi{text-align:center}.eps:has(>.epi:only-child) .et{justify-content:center;flex-direction:column;align-items:center;gap:4px}.eps:has(>.epi:only-child) .et p{text-align:center}
 .epi .et{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:12px}
 .epi .et span{flex:none;font-size:13px;color:var(--mute)}
 .epi .et p{font-size:17px;line-height:1.45;text-align:right}
@@ -86,6 +88,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .info .acc a{color:var(--mute);border-bottom:1px solid rgba(var(--lr),.25);padding-bottom:2px}.info .acc a:hover{color:var(--light)}
 .cover .mark.arn{width:auto;font-size:clamp(28px,6vw,44px);font-weight:500;color:var(--accent);margin-bottom:10px}
 .cover .facts{font-size:15px}
+.cover .facts.about{max-width:560px;font-size:16px;line-height:1.55;margin-top:14px}
+.rw{flex:none;width:min(62vw,300px);margin:0;scroll-snap-align:center}.rw .reel{width:100%}.rw .ytl{margin-top:10px;font-size:13px}
 
 /* reels */
 /* sideways rows: edge fades show there is more; arrow buttons on laptops */
@@ -148,7 +152,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 <header class="cover">
   <div class="ph" id="cph"><picture><source media="(max-width:899px)" srcset="img/01-m.webp"><img src="img/01.webp" alt="Qissa w Qanoon"></picture></div>
   <div class="in">
-    <div class="mark up"><img src="img/logo.png" alt="Qissa w Qanoon logo"></div>
+    <div class="mark up"><img src="img/logo-w.webp" alt="Qissa w Qanoon logo"></div>
     <h1 class="up up2">Qissa w Qanoon</h1>
     <p class="facts up up3">With lawyer Mohamed Hamza Abbas</p>
   </div>
@@ -161,14 +165,14 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <div class="hd"><h2 class="rv">Episodes</h2></div>
   <div class="eps">
     <article class="epi rv">
-      <div class="ep" data-yt="cBNyLpUnK0o"><div class="ph"><img src="https://img.youtube.com/vi/cBNyLpUnK0o/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div></div>
-      <div class="et"><span>Episode 1</span><p lang="ar" dir="rtl">جرائم الحب والخيانة</p></div>
-      <a class="ytl" href="https://www.youtube.com/watch?v=cBNyLpUnK0o" target="_blank" rel="noopener">Watch on YouTube ↗</a>
-    </article>
-    <article class="epi rv">
-      <div class="ep" data-yt="Wd7QJ7ZzWP8"><div class="ph"><img src="https://img.youtube.com/vi/Wd7QJ7ZzWP8/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div></div>
+      <div class="ep" data-yt="Wd7QJ7ZzWP8"><div class="ph"><img src="img/ep-Wd7QJ7ZzWP8.webp" alt="" loading="lazy"><span class="play"></span></div></div>
       <div class="et"><span>Episode 2</span><p lang="ar" dir="rtl">طلاق ناجح / زواج فاشل</p></div>
       <a class="ytl" href="https://www.youtube.com/watch?v=Wd7QJ7ZzWP8" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </article>
+    <article class="epi rv">
+      <div class="ep" data-yt="cBNyLpUnK0o"><div class="ph"><img src="img/ep-cBNyLpUnK0o.webp" alt="" loading="lazy"><span class="play"></span></div></div>
+      <div class="et"><span>Episode 1</span><p lang="ar" dir="rtl">جرائم الحب والخيانة</p></div>
+      <a class="ytl" href="https://www.youtube.com/watch?v=cBNyLpUnK0o" target="_blank" rel="noopener">Watch on YouTube ↗</a>
     </article>
   </div>
 </section>
@@ -176,7 +180,13 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 <section class="sec">
   <div class="wrap hd"><h2 class="rv">Clips</h2><span class="rv">Tap to play</span></div>
   <div class="sc" id="sc">
-    <div class="reels" id="reels"></div>
+    <div class="reels" id="reels">
+      <figure class="rw"><div class="reel"><video playsinline preload="none" poster="film/reel1.jpg" src="film/reel1.mp4"></video><span class="n">01</span><button class="pb" aria-label="Play clip 1"><span></span></button><div class="bar"><i></i></div></div></figure>
+      <figure class="rw"><div class="reel"><video playsinline preload="none" poster="film/reel2.jpg" src="film/reel2.mp4"></video><span class="n">02</span><button class="pb" aria-label="Play clip 2"><span></span></button><div class="bar"><i></i></div></div></figure>
+      <figure class="rw"><div class="reel"><video playsinline preload="none" poster="film/reel3.jpg" src="film/reel3.mp4"></video><span class="n">03</span><button class="pb" aria-label="Play clip 3"><span></span></button><div class="bar"><i></i></div></div></figure>
+      <figure class="rw"><div class="reel"><video playsinline preload="none" poster="film/reel4.jpg" src="film/reel4.mp4"></video><span class="n">04</span><button class="pb" aria-label="Play clip 4"><span></span></button><div class="bar"><i></i></div></div></figure>
+      <figure class="rw"><div class="reel"><video playsinline preload="none" poster="film/reel5.jpg" src="film/reel5.mp4"></video><span class="n">05</span><button class="pb" aria-label="Play clip 5"><span></span></button><div class="bar"><i></i></div></div></figure>
+    </div>
     <button class="ar l" type="button" aria-label="Scroll left">←</button><button class="ar r" type="button" aria-label="Scroll right">→</button>
   </div>
 </section>
@@ -210,7 +220,6 @@ document.querySelectorAll('.ep[data-yt]').forEach(ep=>ep.addEventListener('click
 
 // clips
 const reels=document.getElementById('reels')||document.createElement('div');
-reels.innerHTML=Array.from({length:5},(_,i)=>i+1).map(n=>`<div class="reel"><video playsinline preload="none" poster="film/reel${n}.jpg" src="film/reel${n}.mp4"></video><span class="n">0${n}</span><button class="pb" aria-label="Play clip ${n}"><span></span></button><div class="bar"><i></i></div></div>`).join('');
 const sc=document.getElementById('sc');
 if(sc){const upd=()=>{const m=reels.scrollWidth-reels.clientWidth;sc.classList.toggle('fits',m<4);sc.classList.toggle('at-start',reels.scrollLeft<4);sc.classList.toggle('at-end',reels.scrollLeft>m-4);if(m<4)reels.style.justifyContent='center'};
   reels.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mila’s — Aline Design · Adam Aladdin</title>
 <meta name="theme-color" content="#190d0d">
+<meta name="description" content="Mila’s: restaurant interior by Aline Design. 20 photos, 1 vertical film by Adam Aladdin.">
+<link rel="canonical" href="https://adamaladdin.com/designers/projects/milas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Mila’s · Interiors · Adam Aladdin">
+<meta property="og:description" content="Mila’s: restaurant interior by Aline Design. 20 photos, 1 vertical film by Adam Aladdin.">
+<meta property="og:url" content="https://adamaladdin.com/designers/projects/milas/">
+<meta property="og:image" content="https://adamaladdin.com/designers/projects/milas/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -21,8 +34,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 
 .nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center;transition:transform .5s}
 .nav.hide{transform:translateY(-90px)}
-.back{font-family:Fraunces,serif;font-size:16px;color:var(--ink);padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.45);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.wa{background:var(--ink);color:#060709;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-family:Fraunces,serif;font-size:16px;color:var(--ink);padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.45);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#060709;font-size:13.5px;font-weight:500;padding:0 16px;border-radius:99px}
 
 /* cover */
 .cover{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
@@ -113,6 +126,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
     <div class="facts up up2">
       <span>Interior design <b>Aline Design</b></span>
       <span>Photo &amp; film <b>Adam Aladdin</b></span>
+      <span>20 photos, 1 vertical film</span>
     </div>
   </div>
 </header>
@@ -129,9 +143,16 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 <section class="end">
   <h2 class="rv">Let’s work together.</h2>
-  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">→</i></a>
   <a class="all" href="../../index.html">← All projects</a>
 </section>
+<nav class="site-xlinks" aria-label="More work">
+  <a href="/talking-head/">Talking head</a>
+  <a href="/lo-fi/">Lo-fi content</a>
+  <a href="/designers/" aria-current="page">Interiors</a>
+  <a href="/podcasts/">Podcasts</a>
+  <a class="x-wa" href="https://wa.me/96566534771?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A2%D8%AF%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
 <footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer">
@@ -144,7 +165,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 <script>
 {
-const WA="96566534771", MSG="Hi, I saw the Mila’s project and I'd like to talk about a project.";
+const WA="96566534771", MSG="مرحبا آدم، شفت مشروع Mila’s في موقعك وحابب أتكلم معاك عن تصوير.";
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -199,10 +220,11 @@ lb.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=
 
 // cover drift + nav hide
 const nav=document.getElementById('nav'),cph=document.getElementById('cph');let lastY=scrollY;
-function tick(){const y=scrollY,h=innerHeight;
+let tq=false;
+function tick(){tq=false;const y=scrollY,h=innerHeight;
   nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
-  if(!reduce&&y<h)cph.style.transform=`translate3d(0,${y*.3}px,0)`;
-  requestAnimationFrame(tick)}
+  if(!reduce&&y<h*1.2)cph.style.transform=`translate3d(0,${Math.min(y,h)*.3}px,0)`}
+addEventListener('scroll',()=>{if(!tq){tq=true;requestAnimationFrame(tick)}},{passive:true});
 tick();
 }
 </script>

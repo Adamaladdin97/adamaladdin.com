@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Podcasts · Adam Aladdin</title>
 <meta name="theme-color" content="#060709">
+<meta name="description" content="Podcasts by Adam Aladdin in Kuwait: Qissa w Qanoon, Buthaina, Jadwa and Atheer. Logo, set-up, multi-camera filming, edit and clips.">
+<link rel="canonical" href="https://adamaladdin.com/podcasts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Podcasts · Adam Aladdin">
+<meta property="og:description" content="Podcasts by Adam Aladdin in Kuwait: Qissa w Qanoon, Buthaina, Jadwa and Atheer. Logo, set-up, multi-camera filming, edit and clips.">
+<meta property="og:url" content="https://adamaladdin.com/podcasts/">
+<meta property="og:image" content="https://adamaladdin.com/podcasts/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +62,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .clip{flex:none;width:min(72vw,380px);padding-right:12px;text-align:left}
 @media(min-width:900px){.clip{width:clamp(520px,42vw,640px);padding-right:16px}.clip .nm{font-size:15px;left:16px;right:16px;bottom:14px}}
 .clip a{display:block}
+@media(max-width:899px){.hero{min-height:0;justify-content:flex-start;padding:112px 0 8px}.hero .sub{margin-bottom:26px}.clips{margin-bottom:0}.clips .clip{width:min(60vw,300px)}.clips .clip .v{aspect-ratio:4/5}.clips .clip video{object-position:var(--x,50%) 50%}}
 .clip .v{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .clip .v:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,7,9,.7))}
 .clip .nm{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;font-size:13px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
@@ -84,6 +99,9 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 /* contact */
 .cta{text-align:center;padding:110px 22px 90px}
 .cta h2{margin-bottom:28px}
+.cta .me{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cta .me img{width:150%;height:auto;max-width:none;margin:-6% 0 0 -14%}
+.cta .hint{color:var(--mute);font-size:15px;margin:-12px 0 24px}
 footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
@@ -96,7 +114,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 <nav class="nav" id="nav">
   <a class="logo" href="../">Adam Aladdin</a>
-  <a class="wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Message Adam on WhatsApp">WhatsApp</a>
 </nav>
 
 <header class="hero" id="top">
@@ -104,16 +122,16 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <p class="sub fade">From the name to the final episode.</p>
   <!-- Hero clips: h1/h5 Qissa w Qanoon EP2 (local), h2 Buthaina ep16, h3 Jadwa #7, h4 Atheer (short YouTube sections) -->
   <div class="clips" id="clips"><ul class="track">
-    <li class="clip"><a href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h1" data-m="assets/h1-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
-    <li class="clip"><a href="shows/buthaina/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h2" data-m="assets/h2-m"></video><span class="nm">Buthaina <i>→</i></span></div></a></li>
-    <li class="clip"><a href="shows/jadwa/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h3" data-m="assets/h3-m"></video><span class="nm">Jadwa <i>→</i></span></div></a></li>
-    <li class="clip"><a href="shows/atheer/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h4" data-m="assets/h4-m"></video><span class="nm">Atheer <i>→</i></span></div></a></li>
-    <li class="clip"><a href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h5" data-m="assets/h5-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
-    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h1" data-m="assets/h1-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
-    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/buthaina/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h2" data-m="assets/h2-m"></video><span class="nm">Buthaina <i>→</i></span></div></a></li>
-    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/jadwa/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h3" data-m="assets/h3-m"></video><span class="nm">Jadwa <i>→</i></span></div></a></li>
-    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/atheer/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h4" data-m="assets/h4-m"></video><span class="nm">Atheer <i>→</i></span></div></a></li>
-    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/qissa-w-qanoon/index.html"><div class="v"><video muted loop playsinline preload="none" data-d="assets/h5" data-m="assets/h5-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
+    <li class="clip"><a href="shows/qissa-w-qanoon/index.html"><div class="v" style="--x:40%"><video muted loop playsinline preload="none" data-d="assets/h1" data-m="assets/h1-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
+    <li class="clip"><a href="shows/buthaina/index.html"><div class="v" style="--x:68%"><video muted loop playsinline preload="none" data-d="assets/h2" data-m="assets/h2-m"></video><span class="nm">Buthaina <i>→</i></span></div></a></li>
+    <li class="clip"><a href="shows/jadwa/index.html"><div class="v" style="--x:32%"><video muted loop playsinline preload="none" data-d="assets/h3" data-m="assets/h3-m"></video><span class="nm">Jadwa <i>→</i></span></div></a></li>
+    <li class="clip"><a href="shows/atheer/index.html"><div class="v" style="--x:100%"><video muted loop playsinline preload="none" data-d="assets/h4" data-m="assets/h4-m"></video><span class="nm">Atheer <i>→</i></span></div></a></li>
+    <li class="clip"><a href="shows/qissa-w-qanoon/index.html"><div class="v" style="--x:32%"><video muted loop playsinline preload="none" data-d="assets/h5" data-m="assets/h5-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
+    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/qissa-w-qanoon/index.html"><div class="v" style="--x:40%"><video muted loop playsinline preload="none" data-d="assets/h1" data-m="assets/h1-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
+    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/buthaina/index.html"><div class="v" style="--x:68%"><video muted loop playsinline preload="none" data-d="assets/h2" data-m="assets/h2-m"></video><span class="nm">Buthaina <i>→</i></span></div></a></li>
+    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/jadwa/index.html"><div class="v" style="--x:32%"><video muted loop playsinline preload="none" data-d="assets/h3" data-m="assets/h3-m"></video><span class="nm">Jadwa <i>→</i></span></div></a></li>
+    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/atheer/index.html"><div class="v" style="--x:100%"><video muted loop playsinline preload="none" data-d="assets/h4" data-m="assets/h4-m"></video><span class="nm">Atheer <i>→</i></span></div></a></li>
+    <li class="clip" aria-hidden="true"><a tabindex="-1" href="shows/qissa-w-qanoon/index.html"><div class="v" style="--x:32%"><video muted loop playsinline preload="none" data-d="assets/h5" data-m="assets/h5-m"></video><span class="nm">Qissa w Qanoon <i>→</i></span></div></a></li>
   </ul></div>
 </header>
 
@@ -145,7 +163,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <a class="show" href="shows/atheer/index.html">
     <div class="ph has" style="background:#120e0a"><picture><img src="shows/atheer/img/card.webp" alt="" loading="lazy"></picture><div class="art"><img src="shows/atheer/img/logo-w.webp" alt="Atheer" loading="lazy"></div></div>
     <div class="meta">
-      <div><h3>Atheer</h3><p class="by">Filming and production in Kuwait</p></div>
+      <div><h3>Atheer</h3><p class="by">Ala Matmah, on the Atheer platform</p></div>
       <span class="go">→</span>
     </div>
   </a>
@@ -154,14 +172,23 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </section>
 
 <section class="cta">
+  <div class="me rv"><img src="../assets/about/adam-cutout-sm.webp" alt="Adam Aladdin" width="539" height="800" loading="lazy"></div>
   <h2 class="rv">Starting a podcast?</h2>
-  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  <p class="hint rv">Tell me what you need, where and when.</p>
+  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener" aria-label="Message Adam on WhatsApp">WhatsApp <i>→</i></a>
 </section>
+<nav class="site-xlinks" aria-label="More work">
+  <a href="/talking-head/">Talking head</a>
+  <a href="/lo-fi/">Lo-fi content</a>
+  <a href="/designers/">Interiors</a>
+  <a href="/podcasts/" aria-current="page">Podcasts</a>
+  <a class="x-wa" data-wa href="https://wa.me/96566534771" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
 <footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
 
 <script>
 {
-const WA="96566534771", MSG="Hi, I saw your podcast work and I'd like to talk about a podcast.";
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك في البودكاست وحابب أتكلم معاك عن بودكاست.";
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shahad Al Momen — Talking head · Adam Aladdin</title>
-<meta name="description" content="Shahad Al Momen: talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta name="description" content="Shahad Al Momen: Founder of a lab-grown diamond jewellery brand. Talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<link rel="canonical" href="https://adamaladdin.com/talking-head/clients/shahad-al-momen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Shahad Al Momen — Talking head · Adam Aladdin">
+<meta property="og:description" content="Shahad Al Momen: Founder of a lab-grown diamond jewellery brand. Talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta property="og:url" content="https://adamaladdin.com/talking-head/clients/shahad-al-momen/">
+<meta property="og:image" content="https://adamaladdin.com/talking-head/clients/shahad-al-momen/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shahad Al Momen — Talking head · Adam Aladdin">
+<meta name="twitter:description" content="Shahad Al Momen: Founder of a lab-grown diamond jewellery brand. Talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta name="twitter:image" content="https://adamaladdin.com/talking-head/clients/shahad-al-momen/og.jpg">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 <meta name="theme-color" content="#15110e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
@@ -38,7 +55,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--bgr),.45),rgba(var(--bgr),0) 26%,rgba(var(--bgr),.5) 50%,rgba(var(--bgr),.92) 72%,var(--bg))}
 .cover .in{width:100%;max-width:1200px;margin:0 auto;padding:0 22px 8svh}
 .cover .txt{position:relative;z-index:1}
-.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,104px);line-height:.98;letter-spacing:-.03em}
+.nw{white-space:nowrap}
+.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,104px);line-height:.98;letter-spacing:-.03em;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
 .cover .by{font-size:clamp(17px,4.4vw,21px);margin-top:10px}
 .cover .line{font-size:clamp(16px,4vw,19px);color:rgba(var(--lr),.82);margin-top:10px;max-width:34ch}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -117,8 +135,18 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
   .split .cover .line{font-size:15px;margin-top:12px}
   .split .pf{padding-top:36px}
 }
+/* phones: reel (40%) beside the name, the line full-width underneath */
+@media(max-width:599px){
+  .split .cover .in{grid-template-columns:minmax(0,1fr) 40%;gap:0 16px;align-items:center}
+  .split .cover .txt{display:contents}
+  .split .cover .nm{grid-column:1;grid-row:1}
+  .split .cover .vid{grid-column:2;grid-row:1}
+  .split .cover h1{font-size:clamp(28px,8.6vw,40px)}
+  .split .cover .line{grid-column:1 / -1;grid-row:2;max-width:none;margin-top:22px}
+  .split .cover .facts{grid-column:1 / -1;grid-row:3}
+}
 
-.end{text-align:center;padding:100px 22px 70px}
+.end{text-align:center;padding:100px 22px 60px}
 .end h2{margin-bottom:26px}
 .end .nx{display:block;margin-top:34px;font-size:15px}
 .end .all{display:block;margin-top:14px;font-size:14px;color:var(--mute)}
@@ -126,6 +154,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv,.up,.cover .vid{opacity:1;transform:none;animation:none;transition:none}}
+
+.note{font-size:15px;color:var(--mute);margin:-12px 0 26px}
+.pill.me{padding:6px 14px 6px 6px}
+.pill.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--bg2,#1a1c22);flex:none}
 </style>
 </head>
 <body class="split">
@@ -139,8 +171,8 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <div class="in">
     <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/DFfsajlM0vi" data-src="film/DFfsajlM0vi-loop.mp4" aria-hidden="true"></video></div>
     <div class="txt">
-      <h1 class="up">Shahad Al Momen</h1>
-      <p class="by up up2">Naqsh Jewellery</p>
+      <div class="nm"><h1 class="up">Shahad Al Momen</h1>
+      <p class="by up up2">Naqsh Jewellery</p></div>
       <p class="line up up3">Founder of a lab-grown diamond jewellery brand.</p>
       
     </div>
@@ -155,7 +187,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
       <span class="fl"><b>79.9K</b>followers</span>
     </a>
     <p class="bio">Jewelry history · Jewelry designer</p>
-    <div class="pgrid"><a href="https://www.instagram.com/p/DFfsajlM0vi/" target="_blank" rel="noopener"><img src="ig/DFfsajlM0vi.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DHbbrQCMPl_/" target="_blank" rel="noopener"><img src="ig/DHbbrQCMPl_.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DF25WuSMm-m/" target="_blank" rel="noopener"><img src="ig/DF25WuSMm-m.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DGfkcJiSaH_/" target="_blank" rel="noopener"><img src="ig/DGfkcJiSaH_.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DHHK1HYswsE/" target="_blank" rel="noopener"><img src="ig/DHHK1HYswsE.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DKPfG61szt3/" target="_blank" rel="noopener"><img src="ig/DKPfG61szt3.webp" alt="" loading="lazy"></a></div>
+    <div class="pgrid"><a href="https://www.instagram.com/p/DFfsajlM0vi/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DFfsajlM0vi-m.webp" alt="A frame from a Shahad Al Momen reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DF25WuSMm-m/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DF25WuSMm-m-m.webp" alt="A frame from a Shahad Al Momen reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DKe-ZbYsBy0/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DKe-ZbYsBy0-m.webp" alt="A frame from a Shahad Al Momen reel by Adam" loading="lazy"></a></div>
     <a class="igl" href="https://www.instagram.com/shahadalmomen/" target="_blank" rel="noopener">View on Instagram ↗</a>
   </div>
 </section>
@@ -168,19 +200,18 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   </div>
 </section>
 
-
-
-<section class="end">
+<section class="end cta">
   <h2 class="rv">Want to be on camera?</h2>
-  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
-  <a class="nx" href="../al-raees/">Next: Mohamed Al-Raees →</a>
-  <a class="all" href="../../">← All clients</a>
+  <p class="note rv">Tell me what you need, where and when.</p>
+  <a class="pill me rv" data-wa href="#" target="_blank" rel="noopener"><img src="/assets/about/adam-cutout-sm.webp" alt="Adam Aladdin" width="40" height="40">Adam Aladdin · WhatsApp <i>→</i></a>
+  <a class="nx" href="../al-raees/">Next: Mohamed Al-Raees →</a><a class="all" href="../../">← All clients</a>
 </section>
+<nav class="site-xlinks" aria-label="More work"><a href="/talking-head/" aria-current="page">Talking head</a><a href="/lo-fi/">Lo-fi content</a><a href="/designers/">Interiors</a><a href="/podcasts/">Podcasts</a><a class="x-wa" data-wa href="https://wa.me/96566534771" target="_blank" rel="noopener">WhatsApp</a></nav>
 <footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
 
 <script>
 {
-const WA="96566534771", MSG="Hi, I saw Shahad Al Momen on your site and I'd like to talk about content.";
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك مع Shahad Al Momen في موقعك وحابب أتكلم معاك عن محتوى.";
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:899px)').matches;
@@ -190,10 +221,10 @@ const cv=document.getElementById('cv');
 if(cv){cv.poster=cv.dataset.p+(small?'-m.webp':'.webp');
 if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
 
-// reels: phones get the 540px file, laptops the 720px one; tap to play with sound
+// reels: one 720p file for every screen (phones get the lighter poster); tap to play with sound
 const reels=document.getElementById('reels');
 if(reels){
-reels.innerHTML=[{"f": "DFfsajlM0vi", "views": "64.2K"}, {"f": "DF25WuSMm-m", "views": "27.5K"}, {"f": "DKe-ZbYsBy0", "views": "21K"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}${small?'-m':''}.mp4"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
+reels.innerHTML=[{"f": "DFfsajlM0vi", "views": "64.2K"}, {"f": "DF25WuSMm-m", "views": "27.5K"}, {"f": "DKe-ZbYsBy0", "views": "21K"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}.mp4" aria-label="Shahad Al Momen reel ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
 const all=[...reels.querySelectorAll('.reel')];
 all.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');

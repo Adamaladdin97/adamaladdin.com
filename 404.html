@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Adam Aladdin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060709">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;max-width:1160px;margin:0 auto}
+.nav .brand{font-family:var(--font-serif);font-size:20px;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+main{position:relative;max-width:1000px;margin:0 auto;padding:70px 22px 60px}
+.wrap{overflow:hidden}
+.glow.violet{width:600px;height:600px;right:-260px;top:-120px}
+.glow.amber{width:480px;height:480px;left:-240px;top:40%}
+h1{position:relative;z-index:1;font-family:var(--font-serif);font-weight:300;font-size:clamp(44px,11vw,84px);line-height:1;letter-spacing:-.03em}
+.lead{position:relative;z-index:1;color:var(--muted);font-size:17px;margin:16px 0 36px;max-width:28em}
+.doors{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.door{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:var(--charcoal)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,9,0) 40%,rgba(6,7,9,.85))}
+.door img{position:absolute;inset:0;transition:scale 1.2s var(--ease)}
+.door:hover img{scale:1.04}
+.door span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-family:var(--font-serif);font-weight:300;font-size:clamp(22px,5.6vw,30px);line-height:1;letter-spacing:-.02em}
+@media(min-width:760px){.doors{grid-template-columns:repeat(4,1fr);gap:16px}}
+.cta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#060709;font-weight:500}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2)}
+</style>
+</head>
+<body class="site">
+<div class="site-grain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="nav"><a class="brand" href="/">Adam Aladdin</a></header>
+<main>
+  <div class="glow violet"></div><div class="glow amber"></div>
+  <h1>This page isn’t here.</h1>
+  <p class="lead">The link may be old. Here is the work instead.</p>
+  <nav class="doors" aria-label="Work">
+    <a class="door" href="/talking-head/"><img src="/assets/doors/talking-head-tall.webp" alt=""><span>Talking head</span></a>
+    <a class="door" href="/lo-fi/"><img src="/assets/doors/lo-fi-tall.webp" alt=""><span>Lo-fi content</span></a>
+    <a class="door" href="/designers/"><img src="/assets/doors/interiors-tall.webp" alt=""><span>Interiors</span></a>
+    <a class="door" href="/podcasts/"><img src="/assets/doors/podcasts-tall.webp" alt=""><span>Podcasts</span></a>
+  </nav>
+  <div class="cta">
+    <a class="pill" href="https://wa.me/96566534771?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A2%D8%AF%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">→</span></a>
+    <a class="ghost" href="/">Home</a>
+  </div>
+</main>
+</div>
+</body>
+</html>

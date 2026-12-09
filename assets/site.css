@@ -66,3 +66,14 @@ body.site{background:var(--obsidian);color:var(--ink);font:16px/1.55 var(--font-
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---- cross-link row above the footer (works on any palette: colours follow currentColor) ----
+   Markup (paste before <footer>, see shared notes "footer-xlinks"):
+   <nav class="site-xlinks" aria-label="More work"> four category links + WhatsApp </nav> */
+.site-xlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:26px 18px;
+  border-top:1px solid rgba(255,255,255,.08);border-top-color:color-mix(in srgb,currentColor 12%,transparent);
+  font:14px/1.2 var(--font-sans)}
+.site-xlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;opacity:.72;color:inherit;text-decoration:none;transition:opacity .3s,background-color .3s}
+.site-xlinks a:hover,.site-xlinks a:focus-visible{opacity:1;background:color-mix(in srgb,currentColor 8%,transparent)}
+.site-xlinks a[aria-current="page"]{opacity:1}
+.site-xlinks .x-wa{opacity:1;border:1px solid color-mix(in srgb,currentColor 28%,transparent)}

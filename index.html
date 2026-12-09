@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adam Aladdin — Photography & Video, Kuwait</title>
-<meta name="description" content="Adam Aladdin — photographer and videographer in Kuwait.">
+<meta name="description" content="Adam Aladdin is a photographer and videographer in Kuwait. Photo and video for brands, clinics, interior designers and podcasts.">
+<link rel="canonical" href="https://adamaladdin.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Adam Aladdin — Photography &amp; Video, Kuwait">
+<meta property="og:description" content="Adam Aladdin is a photographer and videographer in Kuwait. Photo and video for brands, clinics, interior designers and podcasts.">
+<meta property="og:url" content="https://adamaladdin.com/">
+<meta property="og:image" content="https://adamaladdin.com/assets/og/home.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://adamaladdin.com/#adam", "name": "Adam Aladdin", "jobTitle": "Photographer and videographer", "url": "https://adamaladdin.com/", "image": "https://adamaladdin.com/assets/about/adam-cutout-lg.webp", "sameAs": ["https://www.instagram.com/adam.aladdin/"], "worksFor": {"@id": "https://adamaladdin.com/#business"}}, {"@type": "ProfessionalService", "@id": "https://adamaladdin.com/#business", "name": "Adam Aladdin — Photography & Video", "url": "https://adamaladdin.com/", "image": "https://adamaladdin.com/assets/og/home.jpg", "telephone": "+96566534771", "areaServed": "Kuwait", "address": {"@type": "PostalAddress", "addressCountry": "KW"}, "founder": {"@id": "https://adamaladdin.com/#adam"}, "sameAs": ["https://www.instagram.com/adam.aladdin/", "https://wa.me/96566534771"], "knowsAbout": ["Photography", "Videography", "Talking-head video", "Interior photography", "Podcast production"]}]}</script>
 <meta name="theme-color" content="#060709">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
@@ -19,12 +32,12 @@ h2{font-family:var(--font-serif);font-weight:300;font-size:clamp(34px,8.6vw,64px
 section{scroll-margin-top:70px;position:relative}
 
 /* header */
-.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,36px);border-bottom:1px solid transparent;transition:transform .5s,background .4s,border-color .4s}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px clamp(8px,3vw,28px);border-bottom:1px solid transparent;transition:transform .5s,background .4s,border-color .4s}
 .nav.hide{transform:translateY(-100%)}
 .nav.solid{background:rgba(6,7,9,.72);border-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.logo{font-family:var(--font-serif);font-size:clamp(16px,4.3vw,19px);white-space:nowrap}
-.links{display:flex;gap:clamp(14px,3.4vw,30px);font-size:clamp(13px,3.5vw,14.5px);color:var(--muted)}
-.links a{transition:color .2s}.links a:hover{color:var(--ink)}
+.logo{font-family:var(--font-serif);font-size:clamp(16px,4.3vw,19px);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.links{display:flex;gap:clamp(0px,1.4vw,14px);font-size:clamp(13px,3.5vw,14.5px);color:var(--muted)}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(7px,2vw,10px);transition:color .2s}.links a:hover{color:var(--ink)}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
@@ -32,7 +45,7 @@ section{scroll-margin-top:70px;position:relative}
 .hero .in{position:relative;padding:0 20px}
 .hero h1{font-family:var(--font-serif);font-weight:300;font-size:clamp(46px,12vw,112px);line-height:1;letter-spacing:-.03em;margin-bottom:18px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
 .hero h1 em{font-style:italic}
-.hero .sub{font-size:15px;letter-spacing:.06em;color:rgba(244,244,246,.82);margin-bottom:30px}
+.hero .sub{font-size:15px;letter-spacing:.02em;line-height:1.45;color:rgba(244,244,246,.82);margin:0 auto 30px;max-width:30em;text-wrap:balance}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .22em;margin-bottom:-.22em}
 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
 .ready .w>span{transform:none}
@@ -65,7 +78,6 @@ a.door:hover .go{transform:rotate(-45deg)}
 .clients ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px clamp(26px,5vw,52px)}
 .clients li{opacity:.5;transition:opacity .3s;line-height:0}
 .clients li img{width:auto;max-width:44vw;object-fit:contain;display:block}
-.clients li.t{line-height:1.2;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .clients li:hover{opacity:1}
 
 /* about: cutout with "ADAM" behind, scroll-driven (built in home/about-compare.html) */
@@ -119,7 +131,7 @@ footer{position:relative;z-index:1}
   <div class="vignette"></div>
   <div class="in">
     <h1 id="h1">Adam <em>Aladdin</em></h1>
-    <p class="sub fade">Photography &amp; video · Kuwait</p>
+    <p class="sub fade">Photo &amp; video for brands, clinics, interior designers and podcasts · Kuwait</p>
     <a class="pill fade fade2" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
   </div>
 </div>
@@ -156,27 +168,18 @@ footer{position:relative;z-index:1}
     <p class="eyebrow rv">Worked with</p>
     <ul class="rv">
       <li><img src="assets/logos/maybach.svg" alt="Mercedes-Benz Maybach" style="height:44px" loading="lazy"></li>
-      <li><img src="assets/logos/haval.svg" alt="Haval" style="height:18px" loading="lazy"></li>
       <li><img src="assets/logos/kpmg.svg" alt="KPMG" style="height:33px" loading="lazy"></li>
       <li><img src="assets/logos/gulf-bank.svg" alt="Gulf Bank" style="height:22px" loading="lazy"></li>
       <li><img src="assets/logos/avenues.svg" alt="The Avenues" style="height:33px" loading="lazy"></li>
+      <li><img src="assets/logos/haval.svg" alt="Haval" style="height:18px" loading="lazy"></li>
       <li><img src="assets/logos/the-gate-mall.png" alt="The Gate Mall" style="height:38px" loading="lazy"></li>
+      <li><img src="assets/logos/buthaina.png" alt="Buthaina Podcast" style="height:35px" loading="lazy"></li>
+      <li><img src="assets/logos/jadwa.webp" alt="Jadwa Podcast" style="height:38px" loading="lazy"></li>
+      <li><img src="assets/logos/qissa-w-qanoon.png" alt="Qissa w Qanoon" style="height:38px" loading="lazy"></li>
+      <li><img src="assets/logos/oru.png" alt="Oru Roasters" style="height:28px" loading="lazy"></li>
       <li><img src="assets/logos/horeca-kuwait.png" alt="Horeca Kuwait" style="height:27px" loading="lazy"></li>
       <li><img src="assets/logos/gulf-cryo.svg" alt="Gulf Cryo" style="height:36px" loading="lazy"></li>
       <li><img src="assets/logos/trolley.png" alt="Trolley" style="height:42px" loading="lazy"></li>
-      <li><img src="assets/logos/oru.png" alt="Oru Roasters" style="height:28px" loading="lazy"></li>
-      <li><img src="assets/logos/qissa-w-qanoon.png" alt="Qissa w Qanoon" style="height:38px" loading="lazy"></li>
-      <li><img src="assets/logos/buthaina.png" alt="Buthaina Podcast" style="height:35px" loading="lazy"></li>
-      <li class="t">Aline Design</li>
-      <li class="t">MAD Recovery Center</li>
-      <li class="t">Naqsh Jewellery</li>
-      <li class="t">Bulochka</li>
-      <li class="t">Jadwa Podcast</li>
-      <li class="t">Fazaa</li>
-      <li class="t">Insan</li>
-      <li class="t">Nest</li>
-      <li class="t">Sportap</li>
-      <li class="t">Wajhat Al Seif</li>
     </ul>
   </section>
 </main>
@@ -190,8 +193,8 @@ footer{position:relative;z-index:1}
     </div>
     <div class="txt">
       <h2>About</h2>
-      <!-- About text: the certification wording is still being confirmed with Adam; edit this one paragraph -->
-      <p>Photographer and videographer based in Kuwait, with a certification in TV directing. I work with brands, clinics, interior designers and podcast hosts to plan, shoot and edit their content — from the idea and the set to multi-camera filming, post-production and final delivery.</p>
+      <!-- About text: edit this one paragraph -->
+      <p>I’m a photographer and videographer in Kuwait, and I hold a certificate in TV directing. I plan each shoot, light it, film it and edit it. I work with brands, clinics, interior designers and podcast hosts.</p>
     </div>
   </div>
 </section>
@@ -208,7 +211,7 @@ footer{position:relative;z-index:1}
 
 <script>
 {
-const WA="96566534771", MSG="Hi, I saw your work and I'd like to talk about a project.";
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك في موقعك وحابب أتكلم معاك عن تصوير.";
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -229,14 +232,18 @@ if(matchMedia('(min-width:760px)').matches&&!matchMedia('(prefers-reduced-motion
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 
 let lastY=scrollY;
-const lz=document.getElementById('lightzone'),nav=document.getElementById('nav'),hm=document.getElementById('heroMedia');
+const nav=document.getElementById('nav'),hm=document.getElementById('heroMedia');
+// header state + hero parallax: runs only on scroll (one rAF per scroll burst), parallax only while the hero is on screen
+let tq=false,heroDone=false;
 function tick(){
-  const y=scrollY,h=innerHeight,r=lz.getBoundingClientRect();
-    nav.classList.toggle('solid',y>h*.85);
+  tq=false;const y=scrollY,h=innerHeight;
+  nav.classList.toggle('solid',y>h*.85);
   nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
-  if(!reduce&&y<h)hm.style.transform=`scale(${1.12-.12*Math.min(y/h,1)}) translateY(${y*.3}px)`;
-  requestAnimationFrame(tick);
+  if(reduce)return;
+  if(y<h){hm.style.transform=`scale(${1.12-.12*(y/h)}) translateY(${y*.3}px)`;heroDone=false}
+  else if(!heroDone){hm.style.transform=`scale(1) translateY(${h*.3}px)`;heroDone=true}
 }
+addEventListener('scroll',()=>{if(!tq){tq=true;requestAnimationFrame(tick)}},{passive:true});
 tick();
 }
 

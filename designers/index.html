@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adam Aladdin — Interior Photographer</title>
+<title>Interiors · Adam Aladdin</title>
 <meta name="theme-color" content="#060709">
+<meta name="description" content="Photos and vertical films of homes, restaurants, showrooms and clinics in Kuwait, made for interior designers. By Adam Aladdin.">
+<link rel="canonical" href="https://adamaladdin.com/designers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Interiors · Adam Aladdin">
+<meta property="og:description" content="Photos and vertical films of homes, restaurants, showrooms and clinics in Kuwait, made for interior designers. By Adam Aladdin.">
+<meta property="og:url" content="https://adamaladdin.com/designers/">
+<meta property="og:image" content="https://adamaladdin.com/designers/projects/al-adan/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
@@ -20,28 +33,24 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 /* nav */
 .nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center;transition:transform .5s}
 .nav.hide{transform:translateY(-90px)}
-.logo{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.45);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.wa{background:var(--ink);color:#060709;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:Fraunces,serif;font-size:16px;padding:0 16px;border-radius:99px;background:rgba(6,7,9,.45);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#060709;font-size:13.5px;font-weight:500;padding:0 16px;border-radius:99px}
 
-/* hero */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
-.hero .media{position:absolute;inset:0;will-change:transform}
-.scrollcue{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.32em;color:rgba(245,244,241,.6)}
-.hero .in{position:relative;padding:0 20px}
-.hero h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.4vw,72px);line-height:1.04;letter-spacing:-.025em;margin-bottom:30px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hero h1 em{font-style:italic}
+/* short hero (same as /talking-head, /lo-fi) */
+.hero{position:relative;padding:clamp(130px,22svh,210px) 22px 30px;text-align:center}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(48px,12vw,104px);line-height:1;letter-spacing:-.03em;margin-bottom:14px}
+.hero .sub{font-size:clamp(16px,4vw,19px);color:rgba(244,244,246,.78);margin-bottom:30px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .22em;margin-bottom:-.22em}
-.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
 .ready .w>span{transform:none}
-.fade{animation:fadeUp 1s .8s cubic-bezier(.16,1,.3,1) both}
+.fade{animation:fadeUp .8s .2s cubic-bezier(.16,1,.3,1) both}.fade2{animation-delay:.35s}
 @keyframes fadeUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 
-
 /* projects */
-.work{position:relative;overflow:hidden;padding:90px 16px 70px}
+.work{position:relative;overflow:hidden;padding:40px 16px 70px}
 .work .glow.blue{width:620px;height:620px;left:-240px;top:60px}.work .glow.violet{width:560px;height:560px;right:-220px;top:45%}
 .work h2,.plist{position:relative;z-index:1}
-.work h2{text-align:center;margin-bottom:34px}
+.work h2.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .plist{display:grid;gap:46px;max-width:1100px;margin:0 auto}
 @media(min-width:760px){.plist{grid-template-columns:1fr 1fr;gap:56px 22px}}
 @media(min-width:1100px){.plist{grid-template-columns:repeat(3,1fr);gap:48px 20px;max-width:1240px}.proj h3{font-size:clamp(26px,2.6vw,36px)}.proj .by{font-size:14px}.proj .go{width:42px;height:42px}}
@@ -52,6 +61,15 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .proj .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:0 4px}
 .proj h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(28px,7vw,46px);letter-spacing:-.02em;line-height:1.05}
 .proj .by{font-size:15px;color:var(--muted);margin-top:4px}
+.proj .dl{font-size:13.5px;color:rgba(244,244,246,.62);margin-top:4px}
+@media(max-width:759px){
+  .plist{grid-template-columns:1fr 1fr;gap:30px 12px}
+  .proj:first-child{grid-column:1/-1}
+  .proj:not(:first-child) .meta{margin-top:10px;padding:0 2px}
+  .proj:not(:first-child) h3{font-size:clamp(19px,5.4vw,24px)}
+  .proj:not(:first-child) .by,.proj:not(:first-child) .dl{font-size:12.5px;line-height:1.35}
+  .proj:not(:first-child) .go{display:none}
+}
 .proj .go{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#060709;display:grid;place-items:center;font-size:18px;transition:transform .35s}
 .proj:hover .go{transform:rotate(-45deg)}
 
@@ -59,6 +77,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw
 .cta{position:relative;overflow:hidden;text-align:center;padding:110px 22px 90px}
 .cta .glow.violet{width:640px;height:420px;left:50%;top:50%;translate:-50% -50%}
 .cta h2,.cta .pill{position:relative;z-index:1}
+.cta .pill i{font-style:normal}
 .cta h2{margin-bottom:28px}
 footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--grey);border-top:1px solid var(--line)}
 
@@ -74,95 +93,91 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 </nav>
 
 <header class="hero" id="top">
-  <div class="media" id="heroMedia"><video autoplay muted loop playsinline preload="auto" data-hero="assets/hero" poster="assets/hero-m.jpg"><source media="(min-aspect-ratio: 1/1)" src="assets/hero-d.mp4" type="video/mp4"><source src="assets/hero-m.mp4" type="video/mp4"></video><script>siteHeroVideo(document.currentScript.previousElementSibling)</script></div>
-  <div class="vignette"></div>
-  <div class="in">
-    <h1 id="h1">You design it.<br><em>I show it.</em></h1>
-    <a class="pill fade" href="#work">See projects <i>↓</i></a>
-  </div>
-  <span class="scrollcue fade">SCROLL</span>
+  <h1 id="h1">Interiors</h1>
+  <p class="sub fade">Photo &amp; video for interior designers</p>
+  <a class="pill fade fade2" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">→</i></a>
 </header>
 
 <section class="work" id="work">
   <div class="glow blue"></div><div class="glow violet"></div>
-  <h2 class="rv">Projects</h2>
+  <h2 class="sr">Projects</h2>
   <div class="plist">
 <!--PROJECTS-->
   <a class="proj rv" href="projects/al-adan/index.html">
     <div class="ph"><img src="projects/al-adan/img/01-m.webp" alt="Al Adan House" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Al Adan House</h3><p class="by">Residential · Interior design by Afrah Hussein</p></div>
-      <span class="go">→</span>
+      <div><h3>Al Adan House</h3><p class="by">Residential · Interior design by Afrah Hussein</p><p class="dl">20 photos, 5 vertical films · Al Adan, Kuwait</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/house-of-x/index.html">
     <div class="ph"><img src="projects/house-of-x/img/01.webp" alt="House of X" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>House of X</h3><p class="by">Entertainment · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>House of X</h3><p class="by">Entertainment · Interior design by Aline Design</p><p class="dl">17 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/maki/index.html">
     <div class="ph"><img src="projects/maki/img/01.webp" alt="Maki" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Maki</h3><p class="by">Restaurant · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Maki</h3><p class="by">Restaurant · Interior design by Aline Design</p><p class="dl">20 photos, 2 vertical films</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/milas/index.html">
     <div class="ph"><img src="projects/milas/img/01.webp" alt="Mila’s" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Mila’s</h3><p class="by">Restaurant · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Mila’s</h3><p class="by">Restaurant · Interior design by Aline Design</p><p class="dl">20 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/anuba/index.html">
     <div class="ph"><img src="projects/anuba/img/01.webp" alt="Anuba" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Anuba</h3><p class="by">Beauty salon · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Anuba</h3><p class="by">Beauty salon · Interior design by Aline Design</p><p class="dl">12 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/lulu-gifts/index.html">
     <div class="ph"><img src="projects/lulu-gifts/img/01.webp" alt="Lulu Gifts" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Lulu Gifts</h3><p class="by">Retail · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Lulu Gifts</h3><p class="by">Retail · Interior design by Aline Design</p><p class="dl">14 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/aston-martin/index.html">
     <div class="ph"><img src="projects/aston-martin/img/01.webp" alt="Aston Martin" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Aston Martin</h3><p class="by">Showroom · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Aston Martin</h3><p class="by">Showroom · Interior design by Aline Design</p><p class="dl">16 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/volvo/index.html">
     <div class="ph"><img src="projects/volvo/img/01.webp" alt="Volvo" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Volvo</h3><p class="by">Showroom · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Volvo</h3><p class="by">Showroom · Interior design by Aline Design</p><p class="dl">18 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/piaggio/index.html">
     <div class="ph"><img src="projects/piaggio/img/01.webp" alt="Piaggio" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Piaggio</h3><p class="by">Showroom · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Piaggio</h3><p class="by">Showroom · Interior design by Aline Design</p><p class="dl">16 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/apex/index.html">
     <div class="ph"><img src="projects/apex/img/01.webp" alt="Apex" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Apex</h3><p class="by">Dental clinic · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Apex</h3><p class="by">Dental clinic · Interior design by Aline Design</p><p class="dl">16 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
   <a class="proj rv" href="projects/decaar/index.html">
     <div class="ph"><img src="projects/decaar/img/01.webp" alt="Décaar" loading="lazy" data-par></div>
     <div class="meta">
-      <div><h3>Décaar</h3><p class="by">Skin clinic · Interior design by Aline Design</p></div>
-      <span class="go">→</span>
+      <div><h3>Décaar</h3><p class="by">Skin clinic · Interior design by Aline Design</p><p class="dl">15 photos, 1 vertical film</p></div>
+      <span class="go" aria-hidden="true">→</span>
     </div>
   </a>
 <!--/PROJECTS-->
@@ -172,13 +187,20 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 <section class="cta">
   <div class="glow violet"></div>
   <h2 class="rv">Let’s work together.</h2>
-  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
+  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">→</i></a>
 </section>
+<nav class="site-xlinks" aria-label="More work">
+  <a href="/talking-head/">Talking head</a>
+  <a href="/lo-fi/">Lo-fi content</a>
+  <a href="/designers/" aria-current="page">Interiors</a>
+  <a href="/podcasts/">Podcasts</a>
+  <a class="x-wa" href="https://wa.me/96566534771?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A2%D8%AF%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%83%D9%84%D9%85%20%D9%85%D8%B9%D8%A7%D9%83%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
 <footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
 
 <script>
 {
-const WA="96566534771", MSG="Hi, I saw your work and I'd like to talk about a project.";
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك في موقعك وحابب أتكلم معاك عن تصوير.";
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -190,17 +212,16 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add(
 
 siteReveal('.rv');
 
-let lastY=scrollY;
-const work=document.getElementById('work'),nav=document.getElementById('nav'),hm=document.getElementById('heroMedia');
+let lastY=scrollY,tq=false;
+const nav=document.getElementById('nav'),pars=[...document.querySelectorAll('[data-par]')];
 function tick(){
-  const y=scrollY,h=innerHeight;
-    nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
-  if(!reduce){
-    if(y<h)hm.style.transform=`scale(${1.12-.12*Math.min(y/h,1)}) translateY(${y*.3}px)`;
-    document.querySelectorAll('[data-par]').forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<h){const p=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/((h+r.height)/2)));img.style.transform=`translate3d(0,${(-7.6-p*7.6).toFixed(2)}%,0)`}});
-  }
-  requestAnimationFrame(tick);
+  tq=false;const y=scrollY,h=innerHeight;
+  nav.classList.toggle('hide',y>h&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  if(reduce)return;
+  pars.forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<h){const p=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/((h+r.height)/2)));img.style.transform=`translate3d(0,${(-7.6-p*7.6).toFixed(2)}%,0)`}});
 }
+addEventListener('scroll',()=>{if(!tq){tq=true;requestAnimationFrame(tick)}},{passive:true});
+addEventListener('resize',tick);
 tick();
 }
 </script>

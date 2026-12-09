@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAD Recovery Center — Talking head · Adam Aladdin</title>
-<meta name="description" content="MAD Recovery Center: talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta name="description" content="MAD Recovery Center: A recovery centre. Its founder explains the science. Talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<link rel="canonical" href="https://adamaladdin.com/talking-head/clients/mad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="MAD Recovery Center — Talking head · Adam Aladdin">
+<meta property="og:description" content="MAD Recovery Center: A recovery centre. Its founder explains the science. Talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta property="og:url" content="https://adamaladdin.com/talking-head/clients/mad/">
+<meta property="og:image" content="https://adamaladdin.com/talking-head/clients/mad/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MAD Recovery Center — Talking head · Adam Aladdin">
+<meta name="twitter:description" content="MAD Recovery Center: A recovery centre. Its founder explains the science. Talking head by Adam Aladdin, photographer and videographer in Kuwait.">
+<meta name="twitter:image" content="https://adamaladdin.com/talking-head/clients/mad/og.jpg">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 <meta name="theme-color" content="#0b1324">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
@@ -38,7 +55,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
 .cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--bgr),.45),rgba(var(--bgr),0) 26%,rgba(var(--bgr),.5) 50%,rgba(var(--bgr),.92) 72%,var(--bg))}
 .cover .in{width:100%;max-width:1200px;margin:0 auto;padding:0 22px 8svh}
 .cover .txt{position:relative;z-index:1}
-.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,104px);line-height:.98;letter-spacing:-.03em}
+.nw{white-space:nowrap}
+.cover h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(44px,12vw,104px);line-height:.98;letter-spacing:-.03em;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
 .cover .by{font-size:clamp(17px,4.4vw,21px);margin-top:10px}
 .cover .line{font-size:clamp(16px,4vw,19px);color:rgba(var(--lr),.82);margin-top:10px;max-width:34ch}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -117,8 +135,18 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
   .split .cover .line{font-size:15px;margin-top:12px}
   .split .pf{padding-top:36px}
 }
+/* phones: reel (40%) beside the name, the line full-width underneath */
+@media(max-width:599px){
+  .split .cover .in{grid-template-columns:minmax(0,1fr) 40%;gap:0 16px;align-items:center}
+  .split .cover .txt{display:contents}
+  .split .cover .nm{grid-column:1;grid-row:1}
+  .split .cover .vid{grid-column:2;grid-row:1}
+  .split .cover h1{font-size:clamp(28px,8.6vw,40px)}
+  .split .cover .line{grid-column:1 / -1;grid-row:2;max-width:none;margin-top:22px}
+  .split .cover .facts{grid-column:1 / -1;grid-row:3}
+}
 
-.end{text-align:center;padding:100px 22px 70px}
+.end{text-align:center;padding:100px 22px 60px}
 .end h2{margin-bottom:26px}
 .end .nx{display:block;margin-top:34px;font-size:15px}
 .end .all{display:block;margin-top:14px;font-size:14px;color:var(--mute)}
@@ -126,6 +154,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv,.up,.cover .vid{opacity:1;transform:none;animation:none;transition:none}}
+
+.note{font-size:15px;color:var(--mute);margin:-12px 0 26px}
+.pill.me{padding:6px 14px 6px 6px}
+.pill.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--bg2,#1a1c22);flex:none}
 </style>
 </head>
 <body class="split">
@@ -137,10 +169,10 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 <header class="cover">
   <div class="in">
-    <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/DbN8-X8DjBR" data-src="film/DbN8-X8DjBR-loop.mp4" aria-hidden="true"></video></div>
+    <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/DdY_-45lGM9" data-src="film/DdY_-45lGM9-loop.mp4" aria-hidden="true"></video></div>
     <div class="txt">
-      <h1 class="up">MAD Recovery Center</h1>
-      
+      <div class="nm"><h1 class="up">MAD Recovery Center</h1>
+      </div>
       <p class="line up up3">A recovery centre. Its founder explains the science.</p>
       
     </div>
@@ -155,7 +187,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
       <span class="fl"><b>33.8K</b>followers</span>
     </a>
     <p class="bio">Making a difference</p>
-    <div class="pgrid"><a href="https://www.instagram.com/p/DdY_-45lGM9/" target="_blank" rel="noopener"><img src="ig/DdY_-45lGM9.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DePErneChRl/" target="_blank" rel="noopener"><img src="ig/DePErneChRl.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DdMIE7GCgIf/" target="_blank" rel="noopener"><img src="ig/DdMIE7GCgIf.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DbN8-X8DjBR/" target="_blank" rel="noopener"><img src="ig/DbN8-X8DjBR.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/Dba0-_UDeV-/" target="_blank" rel="noopener"><img src="ig/Dba0-_UDeV-.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/p/DergSfxkSUG/" target="_blank" rel="noopener"><img src="ig/DergSfxkSUG.webp" alt="" loading="lazy"></a></div>
+    <div class="pgrid"><a href="https://www.instagram.com/p/DdY_-45lGM9/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdY_-45lGM9-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DePErneChRl/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DePErneChRl-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DdMIE7GCgIf/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdMIE7GCgIf-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a></div>
     <a class="igl" href="https://www.instagram.com/madrecoverycenter/" target="_blank" rel="noopener">View on Instagram ↗</a>
   </div>
 </section>
@@ -168,19 +200,18 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   </div>
 </section>
 
-
-
-<section class="end">
+<section class="end cta">
   <h2 class="rv">Want to be on camera?</h2>
-  <a class="pill rv" data-wa href="#" target="_blank" rel="noopener">WhatsApp <i>→</i></a>
-  <a class="nx" href="../shahad-al-momen/">Next: Shahad Al Momen →</a>
-  <a class="all" href="../../">← All clients</a>
+  <p class="note rv">Tell me what you need, where and when.</p>
+  <a class="pill me rv" data-wa href="#" target="_blank" rel="noopener"><img src="/assets/about/adam-cutout-sm.webp" alt="Adam Aladdin" width="40" height="40">Adam Aladdin · WhatsApp <i>→</i></a>
+  <a class="nx" href="../shahad-al-momen/">Next: Shahad Al Momen →</a><a class="all" href="../../">← All clients</a>
 </section>
+<nav class="site-xlinks" aria-label="More work"><a href="/talking-head/" aria-current="page">Talking head</a><a href="/lo-fi/">Lo-fi content</a><a href="/designers/">Interiors</a><a href="/podcasts/">Podcasts</a><a class="x-wa" data-wa href="https://wa.me/96566534771" target="_blank" rel="noopener">WhatsApp</a></nav>
 <footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
 
 <script>
 {
-const WA="96566534771", MSG="Hi, I saw MAD Recovery Center on your site and I'd like to talk about content.";
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك مع MAD Recovery Center في موقعك وحابب أتكلم معاك عن محتوى.";
 document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:899px)').matches;
@@ -190,10 +221,10 @@ const cv=document.getElementById('cv');
 if(cv){cv.poster=cv.dataset.p+(small?'-m.webp':'.webp');
 if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
 
-// reels: phones get the 540px file, laptops the 720px one; tap to play with sound
+// reels: one 720p file for every screen (phones get the lighter poster); tap to play with sound
 const reels=document.getElementById('reels');
 if(reels){
-reels.innerHTML=[{"f": "DbN8-X8DjBR", "views": "17.4K"}, {"f": "DdY_-45lGM9", "views": "132K"}, {"f": "DePErneChRl", "views": "83.6K"}, {"f": "DdMIE7GCgIf", "views": "52.8K"}, {"f": "Dba0-_UDeV-", "views": "8,593"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}${small?'-m':''}.mp4"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
+reels.innerHTML=[{"f": "DdY_-45lGM9", "views": "132K"}, {"f": "DePErneChRl", "views": "83.6K"}, {"f": "DdMIE7GCgIf", "views": "52.8K"}, {"f": "DbN8-X8DjBR", "views": "17.4K"}, {"f": "Dba0-_UDeV-", "views": "8,593"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}.mp4" aria-label="MAD Recovery Center reel ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
 const all=[...reels.querySelectorAll('.reel')];
 all.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');

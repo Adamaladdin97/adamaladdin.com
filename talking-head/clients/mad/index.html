@@ -21,6 +21,7 @@
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
 <meta name="theme-color" content="#0b1324">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +69,7 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,8vw,5
   .cover .in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:60px;padding:110px 40px 60px}
   .cover .vid{position:relative;inset:auto;height:min(76svh,720px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(var(--lr),.12);box-shadow:0 40px 120px rgba(0,0,0,.5);order:2}
 }
-.up{animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.up2{animation-delay:.15s}.up3{animation-delay:.3s}.up4{animation-delay:.45s}
+.up{animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.up2{animation-delay:.15s}.up3{animation-delay:.3s}.up4{animation-delay:.45s}.up5{animation-delay:.6s}
 @keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 
 /* sideways rows: edge fades show there is more; arrow buttons on laptops */
@@ -158,6 +159,23 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 .note{font-size:15px;color:var(--mute);margin:-12px 0 26px}
 .pill.me{padding:6px 14px 6px 6px}
 .pill.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--bg2,#1a1c22);flex:none}
+
+/* talking-head hero: name higher, Instagram profile under the line */
+.cover h1,.cover .line{text-wrap:balance}
+.cover .line{text-wrap:pretty}
+.cover .txt .prof{max-width:460px;margin:28px 0 0;padding:14px}
+.cover .txt .av{width:52px;height:52px}
+.cover .txt .bio{margin:10px 2px 10px}
+.cover .txt .pgrid a{aspect-ratio:4/5}
+@media(min-width:900px){
+  .cover .in{align-items:start;padding-top:120px;max-width:1100px;grid-template-columns:minmax(0,500px) auto;justify-content:center;gap:72px}
+  .cover .txt{padding-top:2svh}
+  .cover h1{font-size:clamp(44px,6vw,88px)}
+}
+@media(min-width:900px) and (max-height:860px){.cover .txt .pgrid a{aspect-ratio:1/1}}  /* laptop screens: keep the block level with the reel */
+@media(max-width:599px){
+  .split .cover .txt .prof{grid-column:1 / -1;grid-row:4;max-width:none;margin-top:20px}
+}
 </style>
 </head>
 <body class="split">
@@ -169,28 +187,25 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
 
 <header class="cover">
   <div class="in">
-    <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/DdY_-45lGM9" data-src="film/DdY_-45lGM9-loop.mp4" aria-hidden="true"></video></div>
+    <div class="vid"><video id="cv" muted loop playsinline preload="none" data-p="film/DbN8-X8DjBR" data-src="film/DbN8-X8DjBR-loop.mp4" aria-hidden="true"></video></div>
     <div class="txt">
       <div class="nm"><h1 class="up">MAD Recovery Center</h1>
       </div>
       <p class="line up up3">A recovery centre. Its founder explains the science.</p>
       
-    </div>
-  </div>
-</header>
-
-<section class="sec wrap pf">
-  <div class="prof rv">
+      <div class="prof up up4">
     <a class="ptop" href="https://www.instagram.com/madrecoverycenter/" target="_blank" rel="noopener">
       <span class="av"><img src="ig/avatar.webp" alt="MAD Recovery Center on Instagram"></span>
       <span class="pid"><b>@madrecoverycenter</b><span>MAD Recovery Center</span></span>
       <span class="fl"><b>33.8K</b>followers</span>
     </a>
     <p class="bio">Making a difference</p>
-    <div class="pgrid"><a href="https://www.instagram.com/p/DdY_-45lGM9/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdY_-45lGM9-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DePErneChRl/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DePErneChRl-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DdMIE7GCgIf/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdMIE7GCgIf-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a></div>
+    <div class="pgrid"><a href="https://www.instagram.com/p/DbN8-X8DjBR/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DbN8-X8DjBR-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/Dba0-_UDeV-/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/Dba0-_UDeV--m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DdY_-45lGM9/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdY_-45lGM9-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a></div>
     <a class="igl" href="https://www.instagram.com/madrecoverycenter/" target="_blank" rel="noopener">View on Instagram ↗</a>
   </div>
-</section>
+    </div>
+  </div>
+</header>
 
 <section class="sec">
   <div class="wrap hd"><h2 class="rv">Reels</h2><span class="rv">Tap to play</span></div>
@@ -224,7 +239,7 @@ if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
 // reels: one 720p file for every screen (phones get the lighter poster); tap to play with sound
 const reels=document.getElementById('reels');
 if(reels){
-reels.innerHTML=[{"f": "DdY_-45lGM9", "views": "132K"}, {"f": "DePErneChRl", "views": "83.6K"}, {"f": "DdMIE7GCgIf", "views": "52.8K"}, {"f": "DbN8-X8DjBR", "views": "17.4K"}, {"f": "Dba0-_UDeV-", "views": "8,593"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}.mp4" aria-label="MAD Recovery Center reel ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
+reels.innerHTML=[{"f": "DbN8-X8DjBR", "views": "17.4K", "pin": true}, {"f": "Dba0-_UDeV-", "views": "8,593", "pin": true}, {"f": "DdY_-45lGM9", "views": "132K"}, {"f": "DePErneChRl", "views": "83.6K"}, {"f": "DdMIE7GCgIf", "views": "52.8K"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}.mp4" aria-label="MAD Recovery Center reel ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
 const all=[...reels.querySelectorAll('.reel')];
 all.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');

@@ -14,9 +14,11 @@
 <meta property="og:image" content="https://adamaladdin.com/assets/og/home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adamaladdin.com/assets/og/home.jpg">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://adamaladdin.com/#adam", "name": "Adam Aladdin", "jobTitle": "Photographer and videographer", "url": "https://adamaladdin.com/", "image": "https://adamaladdin.com/assets/about/adam-cutout-lg.webp", "sameAs": ["https://www.instagram.com/adam.aladdin/"], "worksFor": {"@id": "https://adamaladdin.com/#business"}}, {"@type": "ProfessionalService", "@id": "https://adamaladdin.com/#business", "name": "Adam Aladdin — Photography & Video", "url": "https://adamaladdin.com/", "image": "https://adamaladdin.com/assets/og/home.jpg", "telephone": "+96566534771", "areaServed": "Kuwait", "address": {"@type": "PostalAddress", "addressCountry": "KW"}, "founder": {"@id": "https://adamaladdin.com/#adam"}, "sameAs": ["https://www.instagram.com/adam.aladdin/", "https://wa.me/96566534771"], "knowsAbout": ["Photography", "Videography", "Talking-head video", "Interior photography", "Podcast production"]}]}</script>
 <meta name="theme-color" content="#060709">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +66,8 @@ section{scroll-margin-top:70px;position:relative}
 .door img,.door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.4s var(--ease),opacity .6s}
 a.door:hover img,a.door:hover video{scale:1.035}
 .door video{opacity:0}.door video.on{opacity:1}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,7,9,0) 45%,rgba(6,7,9,.82))}
+/* overlay: light at the top, a dark rise from the bottom behind the words */
+.door::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,9,.14) 0%,rgba(6,7,9,0) 26%,rgba(6,7,9,.12) 44%,rgba(6,7,9,.55) 68%,rgba(6,7,9,.9) 100%)}
 .door .cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .door h3{font-family:var(--font-serif);font-weight:300;font-size:clamp(46px,12vw,78px);letter-spacing:-.035em;line-height:.92}
 .door p{font-size:14px;color:rgba(244,244,246,.72);margin-top:10px}
@@ -142,23 +145,23 @@ footer{position:relative;z-index:1}
     <h2 class="rv">Work</h2>
     <div class="doors">
       <a class="door rv" href="talking-head/">
-        <picture><source media="(min-width: 760px)" srcset="assets/doors/talking-head-wide.webp"><img src="assets/doors/talking-head-tall.webp" alt="MAD Recovery Center talking-head reel" loading="lazy"></picture>
-        <video muted loop playsinline preload="none" data-src="assets/doors/talking-head-loop.mp4" aria-hidden="true"></video>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/talking-head-wide.webp"><img src="assets/doors/talking-head-tall.webp" alt="Lawyer Mohamed Al-Raees talking to camera" loading="lazy"></picture>
+        <video muted loop playsinline autoplay preload="none" data-src="assets/doors/talking-head-loop.mp4" data-src-tall="assets/doors/talking-head-loop-tall.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Talking head</h3><p>Personal brands, founders, doctors, lawyers</p></div><span class="go">→</span></div>
       </a>
       <a class="door rv" href="lo-fi/">
-        <picture><source media="(min-width: 760px)" srcset="assets/doors/lo-fi-wide.webp"><img src="assets/doors/lo-fi-tall.webp" alt="Bulochka chef flambéing a pan" loading="lazy"></picture>
-        <video muted loop playsinline preload="none" data-src="assets/doors/lo-fi-loop.mp4" aria-hidden="true"></video>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/lo-fi-wide.webp"><img src="assets/doors/lo-fi-tall.webp" alt="Bulochka chef filleting a fish" loading="lazy"></picture>
+        <video muted loop playsinline autoplay preload="none" data-src="assets/doors/lo-fi-loop.mp4" data-src-tall="assets/doors/lo-fi-loop-tall.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Lo-fi content</h3><p>Shot on phone. Real, quick, clear sound.</p></div><span class="go">→</span></div>
       </a>
       <a class="door rv" href="designers/">
         <picture><source media="(min-width: 760px)" srcset="assets/doors/interiors-wide.webp"><img src="assets/doors/interiors-tall.webp" alt="Al Adan House living room at dusk" loading="lazy"></picture>
-        <video muted loop playsinline preload="none" data-src="assets/doors/interiors-loop.mp4" aria-hidden="true"></video>
+        <video muted loop playsinline autoplay preload="none" data-src="assets/doors/interiors-loop.mp4" data-src-tall="assets/doors/interiors-loop-tall.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Interiors</h3><p>Photo &amp; video for interior designers</p></div><span class="go">→</span></div>
       </a>
       <a class="door rv" href="podcasts/">
-        <picture><source media="(min-width: 760px)" srcset="assets/doors/podcasts-wide.webp"><img src="assets/doors/podcasts-tall.webp" alt="Jadwa podcast host Nawaf Al-Abdulqader" loading="lazy"></picture>
-        <video muted loop playsinline preload="none" data-src="assets/doors/podcasts-loop.mp4" aria-hidden="true"></video>
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/podcasts-wide.webp"><img src="assets/doors/podcasts-tall.webp" alt="Qissa wa Qanoon podcast guest at the microphone" loading="lazy"></picture>
+        <video muted loop playsinline autoplay preload="none" data-src="assets/doors/podcasts-loop.mp4" data-src-tall="assets/doors/podcasts-loop-tall.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Podcasts</h3><p>Multi-camera set-up, filming and edit</p></div><span class="go">→</span></div>
       </a>
     </div>
@@ -222,11 +225,15 @@ h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.15+i*.12
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
 
 siteReveal('.rv');
-// door loops: laptop size, play while on screen; phones keep the still
-if(matchMedia('(min-width:760px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+// door loops: every size. Phones get the vertical cut; a loop loads and plays only while it is on screen.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const wide=matchMedia('(min-width:760px)'),pick=v=>wide.matches?v.dataset.src:v.dataset.srcTall;
+  const load=v=>{const u=pick(v);if(v.dataset.cur===u)return;v.dataset.cur=u;v.classList.remove('on');v.src=u;v.addEventListener('playing',()=>v.classList.add('on'),{once:true})};
   const dio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
-    if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('on'),{once:true})}v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
-  document.querySelectorAll('.door video').forEach(v=>dio.observe(v));
+    if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.2});
+  const vids=[...document.querySelectorAll('.door video')];
+  vids.forEach(v=>{v.removeAttribute('autoplay');dio.observe(v)});
+  wide.addEventListener('change',()=>vids.forEach(v=>{if(v.dataset.cur){load(v);v.play().catch(()=>{})}}));
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));

@@ -301,5 +301,11 @@ tick();
   layout();if(document.fonts)document.fonts.ready.then(()=>{split();frame()});
 })();
 </script>
+<script>
+/* private: tap "© year" in the footer 3 times quickly → /work-archive/ (not a link, so nothing shows and crawlers find nothing) */
+(()=>{const el=document.getElementById('yr')?.parentNode;if(!el)return;
+el.style.cssText+=';-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation';
+let n=0,t=0;el.addEventListener('pointerup',()=>{const now=Date.now();n=now-t<600?n+1:1;t=now;if(n>=3){n=0;location.href='/work-archive/'}});})();
+</script>
 </body>
 </html>

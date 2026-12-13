@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Unlisted page: not in sitemap.xml, not in robots.txt, not linked from any page.
+     The only way in is the direct link or the hidden triple-tap on the homepage footer ("© year"). -->
+<meta name="robots" content="noindex,nofollow">
+<title>Work · Adam Aladdin</title>
+<meta name="theme-color" content="#060709">
+<meta name="description" content="Films, campaigns and events by Adam Aladdin in Kuwait.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Work · Adam Aladdin">
+<meta property="og:description" content="Films, campaigns and events by Adam Aladdin in Kuwait.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preconnect" href="https://adamaladdin97.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060709;--card:#0e1014;--text:#f4f4f6;--mute:#8d9099;--line:rgba(255,255,255,.08);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{background:var(--bg);color:var(--text);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+.atmo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40vmax 34vmax at 12% 8%,rgba(72,112,255,.20),transparent 70%),
+  radial-gradient(38vmax 32vmax at 92% 30%,rgba(140,92,255,.18),transparent 70%),
+  radial-gradient(42vmax 30vmax at 50% 105%,rgba(255,168,96,.12),transparent 70%),var(--bg)}
+.atmo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65))}
+.grain{position:fixed;inset:-50%;z-index:40;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+
+/* nav */
+.nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.5);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{background:var(--text);color:var(--bg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+
+/* header */
+.top{padding:128px 20px 40px;text-align:center}
+.top h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(48px,12vw,96px);line-height:1;letter-spacing:-.03em;margin-bottom:14px}
+.top p{font-size:clamp(16px,4vw,19px);color:rgba(244,244,246,.72)}
+.fade{animation:fadeUp .8s .1s cubic-bezier(.16,1,.3,1) both}
+.fade.d2{animation-delay:.25s}
+@keyframes fadeUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+
+/* grid */
+.grid{display:grid;gap:34px 18px;max-width:1240px;margin:0 auto;padding:10px 16px 80px;list-style:none}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.item{display:block;width:100%;text-align:left}
+.cv{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cv img{transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
+.item:hover .cv img,.item:focus-visible .cv img{scale:1.04}
+.cv.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000}
+.cv.one .bg{position:absolute;inset:0;filter:blur(24px) brightness(.55);scale:1.2}
+.cv.one .fg{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:9/16;translate:-50% 0}
+.cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,7,9,.55));pointer-events:none}
+.cv .ct{position:absolute;right:10px;bottom:10px;z-index:1;font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;background:rgba(6,7,9,.55);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:14px;padding:0 4px}
+.meta h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(24px,6vw,30px);letter-spacing:-.02em;line-height:1.1}
+.meta p{font-size:15px;color:var(--mute);margin-top:4px}
+.go{flex:none;width:40px;height:40px;margin-top:2px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:16px;transition:transform .35s}
+.item:hover .go{transform:rotate(-45deg)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* project sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(6,7,9,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet .in{max-width:1100px;margin:0 auto;padding:84px 16px 60px}
+.sheet h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(36px,9vw,64px);line-height:1.05;letter-spacing:-.02em}
+.sheet .ln{color:rgba(244,244,246,.72);margin:10px 0 0;max-width:620px}
+.sheet h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:36px 0 14px}
+.sheet .g{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.sheet .g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sheet .g.wide{grid-template-columns:1fr}
+@media(min-width:700px){.sheet .g.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sheet .g button{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.sheet .g.wide button{aspect-ratio:16/9}
+.sheet .g button:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,7,9,.6))}
+.sheet .g button span{position:absolute;left:12px;bottom:10px;z-index:1;font-size:13.5px;font-weight:500}
+.sheet .g button i{position:absolute;right:10px;bottom:10px;z-index:1;width:30px;height:30px;border-radius:50%;background:rgba(244,244,246,.92);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:11px}
+.x{position:fixed;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:rgba(6,7,9,.6);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px;line-height:1;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* player */
+.player{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 12px 24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.player.open{opacity:1;visibility:visible;transition:opacity .3s}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:#000;max-width:100%}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+.frame img{object-fit:contain}
+.frame.yt{width:min(1200px,calc(100vw - 24px),calc((100svh - 140px)*16/9));aspect-ratio:16/9}
+.frame.ig{width:min(400px,calc(100vw - 24px));height:min(760px,calc(100svh - 140px));background:#14171c}
+.frame.ph{width:min(1000px,calc(100vw - 24px));height:calc(100svh - 140px);background:none}
+.player .ext{font-size:14px;color:var(--mute);padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.14)}
+.player .ext:hover{color:var(--text)}
+.player .ext[hidden]{display:none}
+
+footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}.rv,.fade{opacity:1;transform:none;transition:none;animation:none}.sheet,.player{transition:none}}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="logo" href="/">Adam Aladdin</a>
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Message Adam on WhatsApp">WhatsApp</a>
+</nav>
+
+<header class="top">
+  <h1 class="fade">Work</h1>
+  <p class="fade d2">Films, campaigns and events.</p>
+</header>
+
+<main><ul class="grid" id="grid"></ul></main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <button class="x" id="sh-x" aria-label="Close">×</button>
+  <div class="in"><h2 id="sh-t"></h2><p class="ln" id="sh-l"></p><div id="sh-b"></div></div>
+</div>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Player">
+  <button class="x" id="pl-x" aria-label="Close">×</button>
+  <div class="frame" id="frame"></div>
+  <a class="ext" id="ext" target="_blank" rel="noopener" hidden>Open on Instagram ↗</a>
+</div>
+
+<nav class="site-xlinks" aria-label="More work">
+  <a href="/talking-head/">Talking head</a>
+  <a href="/lo-fi/">Lo-fi content</a>
+  <a href="/designers/">Interiors</a>
+  <a href="/podcasts/">Podcasts</a>
+  <a class="x-wa" data-wa href="https://wa.me/96566534771" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+
+<script src="/assets/site.js"></script>
+<script>
+{
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك وحابب أتكلم معاك عن تصوير.";
+document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Media stays where it already lives: films on YouTube, reels on Instagram,
+   covers + photos on the old portfolio (adamaladdin97.github.io/adam-portfolio). Nothing is copied into this repo.
+   Item: yt = YouTube id · ig = Instagram reel id · igp = Instagram post id · ph = photo path · t = cover · n = label · g = group */
+const OLD="https://adamaladdin97.github.io/adam-portfolio/assets/";
+const P=[
+ {s:"mercedes-maybach",n:"Mercedes-Benz Maybach",l:"Commercial film.",m:[{yt:"KDWBEMWzbmM",t:"images/mercedes-maybach.jpg"}]},
+ {s:"haval",n:"Haval",l:"Two car films: Jolion and Dargo.",m:[
+   {yt:"knLQV6GD3FY",t:"images/haval-jolion.jpg",n:"Jolion"},{yt:"Aq6wKQ3Kcd8",t:"images/haval-dargo.jpg",n:"Dargo"}]},
+ {s:"avenues",n:"Avenues",l:"Shopping Marathon campaign. Three films.",m:[
+   {yt:"50Hdcnb5XE4",t:"images/avenues-mother.jpg",n:"Mother"},{yt:"gOMBRIwsYnM",t:"images/avenues-kids.jpg",n:"Kids"},{yt:"MmeRNPk4WNM",t:"images/avenues-father.jpg",n:"Father"}]},
+ {s:"wajhat-al-seif",n:"Wajhat Al Seif",l:"Launch of an office tower in Kuwait City. Drone and interior films.",vc:"images/ig-dqzyydkjl4p.jpg",m:[
+   {ig:"DQzYYdkjL4P",t:"images/ig-dqzyydkjl4p.jpg"},{ig:"DPWucRLjCrK",t:"images/ig-dpwucrljcrk.jpg"},{ig:"DP9Xp-2jJ4g",t:"images/ig-dp9xp-2jj4g.jpg"},
+   {ig:"DU811VjjB4t",t:"images/ig-du811vjjb4t.jpg"},{ig:"DPrSjHwDAl-",t:"images/ig-dprsjhwdal-.jpg"}]},
+ {s:"sportap",n:"Sportap",l:"One film, also cut into a series of Shorts.",m:[{yt:"ncs-3tBcFeA",t:"images/sportap-main.jpg"}]},
+ {s:"insan",n:"Insan",l:"Awareness campaign. Five films.",m:[
+   {yt:"DVXQExE2_9k",t:"images/insan-violence.jpg",n:"Violence"},{yt:"gOIcFom97z8",t:"images/insan-racism.jpg",n:"Racism"},
+   {yt:"co_BG7taS6c",t:"images/insan-negativity.jpg",n:"Negativity"},{yt:"MVgnZdv0HTM",t:"images/insan-education.jpg",n:"Education"},
+   {yt:"itlH81j-O3U",t:"images/insan-rumours.jpg",n:"Rumours"}]},
+ {s:"gulf-bank",n:"Gulf Bank",l:"Corporate film.",m:[{yt:"nZwwRG5nm6Q",t:"images/gulf-bank-corporate.jpg"}]},
+ {s:"fazaa",n:"Fazaa",l:"Documentary film.",m:[{yt:"uLDdhBG9Og0",t:"images/fazaa-documentary.jpg"}]},
+ {s:"trolley",n:"Trolley",l:"Eid campaign film, 2022.",m:[{yt:"TL9NMtp_PdQ",t:"images/trolley-eid-2022.jpg"}]},
+ {s:"horeca-kuwait",n:"Horeca Kuwait",l:"A food and beverage trade event. Two years of testimonials, event reels and a podcast corner.",m:[
+   {g:"Before the event",ig:"DTS73ZwihQq",t:"images/ig-dts73zwihqq.jpg"},{g:"Before the event",ig:"DTLm9sMCnTC",t:"images/ig-dtlm9smcntc.jpg"},
+   {g:"Before the event",ig:"DRukenbirfY",t:"images/ig-drukenbirfy.jpg"},{g:"Before the event",ig:"DRxjXWCiuux",t:"images/ig-drxjxwciuux.jpg"},
+   {g:"Before the event",ig:"DQ4l8h9CmMT",t:"images/ig-dq4l8h9cmmt.jpg"},{g:"Before the event",ig:"DPjo3hCjXi7",t:"images/ig-dpjo3hcjxi7.jpg"},
+   {g:"Before the event",ig:"DQpIqIWiDdz",t:"images/ig-dqpiqiwiddz.jpg"},{g:"Before the event",ig:"DTN7adICi5C",t:"images/ig-dtn7adici5c.jpg"},
+   {g:"At the event",ig:"DTyOV-2CoP0",t:"images/ig-dtyov-2cop0.jpg"},{g:"At the event",ig:"DTvpwVKCrSw",t:"images/ig-dtvpwvkcrsw.jpg"},
+   {g:"At the event",ig:"DTtEtAWCsuB",t:"images/ig-dttetawcsub.jpg"},{g:"At the event",ig:"DTslWy9ipcE",t:"images/ig-dtslwy9ipce.jpg"},
+   {g:"Podcast corner",ig:"DHCDbSkKQyZ",t:"images/ig-dhcdbskkqyz.jpg"},{g:"Podcast corner",ig:"DI9aGyiqFiL",t:"images/ig-di9agyiqfil.jpg"},
+   {g:"Podcast corner",ig:"DJR6ZcHKcX7",t:"images/ig-djr6zchkcx7.jpg"},
+   {g:"Podcast corner",ph:"photos/drive-1getobg79mkk.jpg",t:"images/drive-1getobg79mkk.jpg"},{g:"Podcast corner",ph:"photos/drive-1fcokadqbwlg.jpg",t:"images/drive-1fcokadqbwlg.jpg"},
+   {g:"Podcast corner",ph:"photos/drive-1gs7jsr9crnh.jpg",t:"images/drive-1gs7jsr9crnh.jpg"},{g:"Podcast corner",ph:"photos/drive-1nvp9bkzcpxq.jpg",t:"images/drive-1nvp9bkzcpxq.jpg"}],
+   tri:["images/drive-1getobg79mkk.jpg","images/ig-dts73zwihqq.jpg","images/ig-dtyov-2cop0.jpg"]},
+ {s:"gulf-cryo",n:"Gulf Cryo",l:"Partnership event. Live multi-camera on the venue screens, a promo and an interview.",m:[{ig:"DO57rFhj_F6",t:"images/event-do57rfhj-f6.jpg"}]},
+ {s:"nest",n:"Nest",l:"Sales showroom film.",m:[{yt:"rp9A9EjE1zo",t:"images/nest-sales.jpg"}]},
+ {s:"kpmg",n:"KPMG",l:"Seminar film.",m:[{yt:"raH10Q6le2I",t:"images/kmpg-seminar.jpg"}]},
+ {s:"reels",n:"Reels",l:"One-off reels for brands, venues and creators.",m:[
+   {ig:"DM58AD8srXB",t:"images/personal-brand-dm58ad8srxb.jpg",n:"Nabila Al Anjari"},{ig:"DY9AsKOsRRC",t:"images/event-dy9askosrrc.jpg",n:"Fatma"},
+   {ig:"DPYXNadiKzU",t:"images/event-dpyxnadikzu.jpg",n:"Safat Home"},{igp:"DE_0oVrtFYj",t:"images/event-de-0ovrtfyj.jpg",n:"Farmland Kuwait"}],
+   tri:["images/personal-brand-dm58ad8srxb.jpg","images/event-dy9askosrrc.jpg","images/event-de-0ovrtfyj.jpg"]}
+];
+const vert=it=>!it.yt;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img=(src,cls="",lazy=true)=>`<img src="${OLD+src}" alt=""${cls?` class="${cls}"`:""}${lazy?' loading="lazy"':''} decoding="async">`;
+
+/* cards */
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(p=>{
+  const m=p.m,v=vert(m[0]);let cv;
+  if(!v)cv=`<div class="cv">${img(m[0].t)}`;
+  else if(m.length===1)cv=`<div class="cv one">${img(m[0].t,"bg")}${img(m[0].t,"fg")}`;
+  else cv=`<div class="cv tri">${(p.tri||[p.vc||m[0].t,...m.slice(1).map(x=>x.t)].slice(0,3)).map(t=>img(t)).join("")}`;
+  if(m.length>1)cv+=`<span class="ct">${m.length} ${m.every(vert)&&!m.some(x=>x.ph)?"reels":m.every(x=>x.yt)?"films":"items"}</span>`;
+  return `<li class="rv"><button class="item" data-s="${p.s}">${cv}</div><div class="meta"><div><h2>${esc(p.n)}</h2><p>${esc(p.l)}</p></div><span class="go" aria-hidden="true">↗</span></div></button></li>`;
+}).join("");
+siteReveal('.rv');
+
+/* project sheet (deep link: /work-archive/#haval opens that project) */
+const html=document.documentElement,sheet=document.getElementById('sheet'),player=document.getElementById('player'),frame=document.getElementById('frame'),ext=document.getElementById('ext');
+let cur=null,lastFocus=null,pushed=false;
+const lock=()=>html.classList.toggle('lock',sheet.classList.contains('open')||player.classList.contains('open'));
+function openSheet(p){
+  cur=p;
+  document.getElementById('sh-t').textContent=p.n;
+  document.getElementById('sh-l').textContent=p.l;
+  const groups=[];p.m.forEach((it,i)=>{const g=it.g||"";let G=groups.find(x=>x.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(i)});
+  document.getElementById('sh-b').innerHTML=groups.map(G=>{
+    const wide=G.items.every(i=>p.m[i].yt);
+    return (G.g?`<h3>${esc(G.g)}</h3>`:`<div style="height:30px"></div>`)+`<div class="g${wide?" wide":""}">`+G.items.map(i=>{const it=p.m[i];
+      return `<button data-i="${i}" aria-label="${esc(it.n||p.n)}${it.ph?" photo":""}">${img(it.t)}${it.n?`<span>${esc(it.n)}</span>`:""}<i aria-hidden="true">${it.ph?"⤢":"▶"}</i></button>`}).join("")+`</div>`;
+  }).join("");
+  sheet.scrollTop=0;sheet.classList.add('open');lock();
+  document.getElementById('sh-x').focus({preventScroll:true});
+}
+function closeSheet(){sheet.classList.remove('open');cur=null;lock();if(lastFocus)lastFocus.focus({preventScroll:true})}
+
+/* player */
+function play(it,p){
+  frame.className="frame";ext.hidden=true;
+  if(it.yt){frame.classList.add('yt');frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${it.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(it.n||p.n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
+  else if(it.ig||it.igp){const u=`https://www.instagram.com/${it.ig?"reel":"p"}/${it.ig||it.igp}/`;frame.classList.add('ig');
+    frame.innerHTML=`<iframe src="${u}embed/" title="${esc(it.n||p.n)}" allow="autoplay; encrypted-media; fullscreen" scrolling="no"></iframe>`;ext.href=u;ext.hidden=false}
+  else{frame.classList.add('ph');frame.innerHTML=img(it.ph,"",false)}
+  player.classList.add('open');lock();
+  document.getElementById('pl-x').focus({preventScroll:true});
+}
+function closePlayer(){player.classList.remove('open');frame.innerHTML="";lock();
+  const p=find(location.hash.slice(1));if(p&&p.m.length===1)history.replaceState(null,"",location.pathname+location.search)}
+
+const find=s=>P.find(p=>p.s===s);
+grid.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;lastFocus=b;const p=find(b.dataset.s);
+  if(p.m.length===1){play(p.m[0],p);return}
+  history.pushState(null,"","#"+p.s);pushed=true;openSheet(p)});
+document.getElementById('sh-b').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&cur)play(cur.m[+b.dataset.i],cur)});
+document.getElementById('sh-x').onclick=()=>{if(pushed){pushed=false;history.back()}else{history.replaceState(null,"",location.pathname+location.search);closeSheet()}};
+document.getElementById('pl-x').onclick=closePlayer;
+player.addEventListener('click',e=>{if(e.target===player)closePlayer()});
+addEventListener('keydown',e=>{if(e.key!=="Escape")return;if(player.classList.contains('open'))closePlayer();else if(sheet.classList.contains('open'))document.getElementById('sh-x').click()});
+function route(){const p=find(location.hash.slice(1));
+  if(p&&p.m.length>1){if(cur!==p)openSheet(p)}
+  else if(p){if(sheet.classList.contains('open'))closeSheet();play(p.m[0],p)}
+  else{if(player.classList.contains('open'))closePlayer();if(sheet.classList.contains('open'))closeSheet()}}
+addEventListener('popstate',()=>{pushed=false;route()});
+if(location.hash)route();
+}
+</script>
+</body>
+</html>

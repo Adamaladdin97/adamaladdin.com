@@ -73,6 +73,8 @@ a.door:hover img,a.door:hover video{scale:1.035}
 .door p{font-size:14px;color:rgba(244,244,246,.72);margin-top:10px}
 .door .go{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#060709;display:grid;place-items:center;font-size:18px;transition:transform .35s}
 a.door:hover .go{transform:rotate(-45deg)}
+/* fifth door: full width under the 2x2 on laptop, a wide cinematic band */
+@media(min-width:760px){.door.full{grid-column:1/-1;aspect-ratio:21/9}}
 @media(min-width:760px){.doors{grid-template-columns:1fr 1fr;gap:18px}.door{aspect-ratio:16/10}.door .cap{left:30px;right:28px;bottom:26px}.door h3{font-size:clamp(40px,4.8vw,60px)}}
 
 /* clients */
@@ -163,6 +165,11 @@ footer{position:relative;z-index:1}
         <picture><source media="(min-width: 760px)" srcset="assets/doors/podcasts-wide.webp"><img src="assets/doors/podcasts-tall.webp" alt="Qissa wa Qanoon podcast guest at the microphone" loading="lazy"></picture>
         <video muted loop playsinline autoplay preload="none" data-src="assets/doors/podcasts-loop.mp4" data-src-tall="assets/doors/podcasts-loop-tall.mp4" aria-hidden="true"></video>
         <div class="cap"><div><h3>Podcasts</h3><p>Multi-camera set-up, filming and edit</p></div><span class="go">→</span></div>
+      </a>
+      <a class="door full rv" href="food/">
+        <picture><source media="(min-width: 760px)" srcset="assets/doors/food-wide.webp"><img src="assets/doors/food-tall.webp" alt="A Burger Co chicken burger" loading="lazy"></picture>
+        <video muted loop playsinline autoplay preload="none" data-src="assets/doors/food-loop.mp4" data-src-tall="assets/doors/food-loop-tall.mp4" aria-hidden="true"></video>
+        <div class="cap"><div><h3>Food</h3><p>Restaurants and catering</p></div><span class="go">→</span></div>
       </a>
     </div>
   </section>

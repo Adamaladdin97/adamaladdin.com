@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food · Adam Aladdin</title>
+<meta name="description" content="Food by Adam Aladdin, photographer and videographer in Kuwait. Restaurants and catering, shot on camera.">
+<link rel="canonical" href="https://adamaladdin.com/food/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adam Aladdin">
+<meta property="og:title" content="Food · Adam Aladdin">
+<meta property="og:description" content="Food by Adam Aladdin, photographer and videographer in Kuwait. Restaurants and catering, shot on camera.">
+<meta property="og:url" content="https://adamaladdin.com/food/">
+<meta property="og:image" content="https://adamaladdin.com/food/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Food · Adam Aladdin">
+<meta name="twitter:description" content="Food by Adam Aladdin, photographer and videographer in Kuwait. Restaurants and catering, shot on camera.">
+<meta name="twitter:image" content="https://adamaladdin.com/food/og.jpg">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="theme-color" content="#060709">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060709;--card:#0e1014;--text:#f4f4f6;--mute:#8d9099;--line:rgba(255,255,255,.08);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--text);color:var(--bg);font-weight:500;font-size:15px;padding:12px 14px 12px 20px;border-radius:99px;transition:transform .3s}
+.pill i{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;font-style:normal;font-size:14px;transition:transform .35s}
+.pill:hover i{transform:rotate(-45deg)}.pill:active{transform:scale(.96)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(34px,8.6vw,60px);line-height:1.05;letter-spacing:-.02em}
+.atmo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40vmax 34vmax at 12% 8%,rgba(72,112,255,.20),transparent 70%),
+  radial-gradient(38vmax 32vmax at 92% 30%,rgba(140,92,255,.18),transparent 70%),
+  radial-gradient(42vmax 30vmax at 50% 105%,rgba(255,168,96,.12),transparent 70%),var(--bg)}
+.atmo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65))}
+.grain{position:fixed;inset:-50%;z-index:40;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+.nav{position:fixed;top:14px;left:14px;right:14px;z-index:30;display:flex;justify-content:space-between;align-items:center;transition:transform .5s}
+.nav.hide{transform:translateY(-90px)}
+.logo{font-family:Fraunces,serif;font-size:16px;padding:8px 16px;border-radius:99px;background:rgba(6,7,9,.5);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wa{background:var(--text);color:var(--bg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:99px}
+
+/* short hero */
+.hero{padding:clamp(130px,22svh,210px) 22px 40px;text-align:center}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(48px,12vw,104px);line-height:1;letter-spacing:-.03em;margin-bottom:14px}
+.hero .sub{font-size:clamp(16px,4vw,19px);color:rgba(244,244,246,.78);margin-bottom:30px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .22em;margin-bottom:-.22em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.ready .w>span{transform:none}
+.fade{animation:fadeUp .8s .2s cubic-bezier(.16,1,.3,1) both}.fade2{animation-delay:.35s}
+@keyframes fadeUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+
+/* client cards: vertical, 1 → 2 → 3/4 per row */
+.work{padding:40px 16px 40px}
+.plist{display:grid;gap:40px;max-width:1100px;margin:0 auto}
+@media(min-width:640px){.plist{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}}
+@media(min-width:1000px){.plist{grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:calc(var(--n) * 380px)}}
+.cl{display:block}
+.cl .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);opacity:0;transform:scale(.94);transition:opacity .9s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+@media(min-width:640px){.cl .ph{aspect-ratio:3/4}}
+.cl .ph video,.cl .ph img{object-position:50% 24%}
+.cl .ph.in{opacity:1;transform:none}
+.cl .ph video{transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
+.cl:hover .ph video{scale:1.04}
+.cl .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,7,9,.75))}
+.cl .stat{position:absolute;left:14px;bottom:13px;z-index:1;font-size:13px;color:rgba(244,244,246,.85)}
+.cl .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:0 4px}
+.cl h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(26px,6.5vw,34px);letter-spacing:-.02em;line-height:1.08}
+.cl .by{font-size:15px;color:var(--mute);margin-top:4px}
+.cl .go{flex:none;width:46px;height:46px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:18px;transition:transform .35s}
+.cl:hover .go{transform:rotate(-45deg)}
+@media(min-width:1000px){.cl h3{font-size:clamp(24px,2.2vw,30px)}.cl .by{font-size:14px}}
+
+.cta{text-align:center;padding:110px 22px 90px}
+.cta h2{margin-bottom:28px}
+footer{display:flex;justify-content:space-between;gap:12px;padding:18px 24px 30px;font-size:13px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}.rv,.fade,.w>span,.cl .ph{opacity:1;transform:none;transition:none;animation:none}}
+
+.note{font-size:15px;color:var(--mute);margin:-12px 0 26px}
+.pill.me{padding:6px 14px 6px 6px}
+.pill.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--bg2,#1a1c22);flex:none}
+
+.hero{padding-bottom:34px}
+.hero .sub{margin-bottom:26px}
+/* Professional | Lo-fi switch */
+.sw{display:inline-flex;padding:4px;border-radius:99px;border:1px solid var(--line);background:rgba(14,16,20,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sw a{font-size:15px;padding:9px 20px;border-radius:99px;color:var(--mute);transition:color .2s,background .2s}
+.sw a:hover{color:var(--text)}
+.sw a[aria-current]{background:var(--text);color:var(--bg);font-weight:500}
+
+/* film card: muted loop on screen, tap to play the full film with sound */
+.fm{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.fm .pb{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,244,246,.92);display:grid;place-items:center;cursor:pointer;transition:opacity .3s,transform .3s}
+.fm .pb span{width:0;height:0;border-left:12px solid #060709;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.fm:hover .pb{transform:scale(1.06)}
+.fm.on .pb{opacity:0;pointer-events:none}
+.fm .snd{position:absolute;left:12px;bottom:14px;font-size:12.5px;color:rgba(244,244,246,.85);transition:opacity .3s}
+.fm.on .snd{opacity:0}
+.fm .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s}
+.fm.on .bar,.fm.full .bar{opacity:1}
+.fm .bar i{display:block;height:100%;width:0;background:var(--text)}
+.fm:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,rgba(6,7,9,.55))}
+.fm.full:after{opacity:0}
+
+/* professional: film + stills per restaurant; one restaurant = film beside its stills, more = a grid */
+.jobs{max-width:1100px;margin:0 auto;padding:10px 16px 20px;display:grid;gap:70px}
+.job{display:grid;gap:20px}
+.job h2{font-size:clamp(32px,8vw,52px)}
+.job .ln{color:var(--mute);margin-top:6px}
+.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
+.stills figure{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+@media(min-width:900px){
+  .jobs.one .job{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center}
+  .jobs.one .stills{gap:10px;margin-top:28px}
+  .jobs.one .stills figure{aspect-ratio:1/1}
+  .jobs.many{grid-template-columns:repeat(2,minmax(0,1fr));gap:70px 22px}
+  .jobs.many .stills{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* lo-fi: every film in one grid, restaurant name under each */
+.reels{max-width:1100px;margin:0 auto;padding:10px 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}
+@media(min-width:900px){.reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 18px}}
+.reels .cap{margin-top:12px;padding:0 2px}
+.reels h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(20px,5.4vw,26px);letter-spacing:-.01em;line-height:1.1}
+.reels h3 a{border-bottom:1px solid rgba(244,244,246,.3)}
+.reels h3 a:hover{border-color:var(--text)}
+.reels .ln{font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="../">Adam Aladdin</a>
+  <a class="wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="hero">
+  <h1 id="h1">Food</h1>
+  <p class="sub fade">Restaurants and catering, shot on camera.</p>
+  <nav class="sw fade fade2" aria-label="Food work"><a href="/food/" aria-current="page">Professional</a><a href="/food/lo-fi/">Lo-fi</a></nav>
+</header>
+
+<section class="jobs one" aria-label="Work">
+  <article class="job">
+    <div class="fm rv"><video playsinline muted loop preload="none" data-f="/food/film/burgerco" aria-label="Burger Co film"></video><button class="pb" type="button" aria-label="Play Burger Co film with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div>
+    <div class="tx">
+      <h2 class="rv">Burger Co</h2>
+      <p class="ln rv">Catering set-up.</p>
+      <div class="stills"><figure class="rv"><picture><source media="(max-width:899px)" srcset="/food/img/burgerco-01-m.webp"><img src="/food/img/burgerco-01.webp" alt="Cheese melting on a slider patty" loading="lazy" style="object-position:40% 62%"></picture></figure><figure class="rv"><picture><source media="(max-width:899px)" srcset="/food/img/burgerco-02-m.webp"><img src="/food/img/burgerco-02.webp" alt="Mustard going on a hot dog" loading="lazy" style="object-position:50% 62%"></picture></figure><figure class="rv"><picture><source media="(max-width:899px)" srcset="/food/img/burgerco-03-m.webp"><img src="/food/img/burgerco-03.webp" alt="A Burger Co cap with the red logo" loading="lazy" style="object-position:50% 38%"></picture></figure><figure class="rv"><picture><source media="(max-width:899px)" srcset="/food/img/burgerco-04-m.webp"><img src="/food/img/burgerco-04.webp" alt="Fried chicken on the fryer rack" loading="lazy" style="object-position:50% 45%"></picture></figure></div>
+    </div>
+  </article>
+</section>
+
+<section class="end cta">
+  <h2 class="rv">Have a menu to film?</h2>
+  <p class="note rv">Tell me what you need, where and when.</p>
+  <a class="pill me rv" data-wa href="#" target="_blank" rel="noopener"><img src="/assets/about/adam-cutout-sm.webp" alt="Adam Aladdin" width="40" height="40">Adam Aladdin · WhatsApp <i>→</i></a>
+  
+</section>
+<nav class="site-xlinks" aria-label="More work"><a href="/talking-head/">Talking head</a><a href="/lo-fi/">Lo-fi content</a><a href="/designers/">Interiors</a><a href="/podcasts/">Podcasts</a><a href="/food/" aria-current="page">Food</a><a class="x-wa" data-wa href="https://wa.me/96566534771" target="_blank" rel="noopener">WhatsApp</a></nav>
+<footer><span>© <span id="yr"></span> Adam Aladdin</span><span>Kuwait</span></footer>
+
+<script>
+{
+const WA="96566534771", MSG="مرحبا آدم، شفت شغلك في تصوير الأكل في موقعك وحابب أتكلم معاك عن تصوير.";
+document.querySelectorAll('[data-wa]').forEach(a=>a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG));
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width:899px)').matches;
+const h1=document.getElementById('h1');
+h1.innerHTML=h1.innerHTML.replace(/([^\s<]+)/g,m=>`<span class="w"><span>${m}</span></span>`);
+h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.05+i*.06)+'s');
+requestAnimationFrame(()=>document.body.classList.add('ready'));
+// films: poster by screen size; muted loop only while on screen; tap = full film with sound, ends back on the loop
+const fms=[...document.querySelectorAll('.fm')];
+const toLoop=f=>{const v=f.v;f.classList.remove('full','on');v.loop=true;v.muted=true;v.src=v.dataset.f+'-loop.mp4';if(f.seen&&!reduce)v.play().catch(()=>{})};
+fms.forEach(f=>{
+  const v=f.v=f.querySelector('video'),bar=f.querySelector('.bar i');
+  v.poster=v.dataset.f+(small?'-m.webp':'.webp');
+  f.addEventListener('click',()=>{
+    if(!f.classList.contains('full')){fms.forEach(o=>{if(o!==f&&o.classList.contains('full'))toLoop(o)});
+      f.classList.add('full');v.loop=false;v.src=v.dataset.f+'.mp4';v.muted=false;v.play().catch(()=>{})}
+    else if(v.paused)v.play().catch(()=>{}); else v.pause()});
+  v.addEventListener('play',()=>{if(f.classList.contains('full'))f.classList.add('on')});
+  v.addEventListener('pause',()=>f.classList.remove('on'));
+  v.addEventListener('ended',()=>{if(f.classList.contains('full'))toLoop(f)});
+  v.addEventListener('timeupdate',()=>{if(f.classList.contains('full'))bar.style.width=(v.currentTime/(v.duration||1)*100)+'%'});
+});
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const f=en.target,v=f.v;f.seen=en.isIntersecting;
+  if(en.isIntersecting){if(!f.classList.contains('full')&&!reduce){if(!v.getAttribute('src'))v.src=v.dataset.f+'-loop.mp4';v.play().catch(()=>{})}}
+  else if(!v.paused)v.pause()}),{threshold:.25});
+fms.forEach(f=>vio.observe(f));
+const rio=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in',en.isIntersecting)),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+let lastY=scrollY;const nav=document.getElementById('nav');
+function tick(){const y=scrollY,h=innerHeight;
+  nav.classList.toggle('hide',y>h*.6&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  requestAnimationFrame(tick)}
+tick();
+}
+</script>
+</body>
+</html>

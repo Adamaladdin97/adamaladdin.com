@@ -16,11 +16,13 @@ function siteReveal(sel){
 /* Hero video: desktop (landscape) vs phone (portrait) file.
    Markup: <video data-hero="path/hero" …><source media="(min-aspect-ratio: 1/1)" src="path/hero-d.mp4"><source src="path/hero-m.mp4"></video>
    Browsers that honour <source media> already pick the right file; this sets the matching poster
-   and fixes the source on browsers that ignore the media attribute. */
+   and fixes the source on browsers that ignore the media attribute. When a tablet is turned the
+   other way the file is swapped too: the first one would stay, cropped to a blurry strip. */
 function siteHeroVideo(v){
   if(!v)return;
-  const base=v.dataset.hero,wide=matchMedia('(min-aspect-ratio: 1/1)').matches,want=base+(wide?'-d.mp4':'-m.mp4');
-  v.poster=base+(wide?'-d.jpg':'-m.jpg');
-  const fix=()=>{const f=want.split('/').pop();if(v.currentSrc&&!v.currentSrc.endsWith(f)){v.src=want;v.load();v.play().catch(()=>{})}};
-  if(v.currentSrc)fix();else v.addEventListener('loadstart',fix,{once:true});
+  const base=v.dataset.hero,mq=matchMedia('(min-aspect-ratio: 1/1)');
+  const fix=()=>{const k=mq.matches?'-d':'-m';v.poster=base+k+'.jpg';
+    if(v.currentSrc&&!v.currentSrc.endsWith(base.split('/').pop()+k+'.mp4')){v.src=base+k+'.mp4';v.load();v.play().catch(()=>{})}};
+  fix();if(!v.currentSrc)v.addEventListener('loadstart',fix,{once:true});
+  if(mq.addEventListener)mq.addEventListener('change',fix);else if(mq.addListener)mq.addListener(fix);
 }

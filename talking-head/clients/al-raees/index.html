@@ -200,7 +200,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
       <span class="fl"><b>10.1K</b>followers</span>
     </a>
     <p class="bio">Lawyer before all Kuwait courts · Explaining your rights simply</p>
-    <div class="pgrid"><a href="https://www.instagram.com/p/DgK19yrODil/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DgK19yrODil-m.webp" alt="A frame from a Mohamed Al-Raees reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/Dgc91G4sAID/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/Dgc91G4sAID-m.webp" alt="A frame from a Mohamed Al-Raees reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DgStpWexFpb/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DgStpWexFpb-m.webp" alt="A frame from a Mohamed Al-Raees reel by Adam" loading="lazy"></a></div>
+    <div class="pgrid"><a href="https://www.instagram.com/p/DgK19yrODil/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DgK19yrODil-m.webp" alt="A frame from a reel by Adam for Mohamed Al-Raees" loading="lazy"></a><a href="https://www.instagram.com/p/Dgc91G4sAID/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/Dgc91G4sAID-m.webp" alt="A frame from a reel by Adam for Mohamed Al-Raees" loading="lazy"></a><a href="https://www.instagram.com/p/DgStpWexFpb/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DgStpWexFpb-m.webp" alt="A frame from a reel by Adam for Mohamed Al-Raees" loading="lazy"></a></div>
     <a class="igl" href="https://www.instagram.com/lawyer.malraees/" target="_blank" rel="noopener">View on Instagram ↗</a>
   </div>
     </div>
@@ -237,11 +237,12 @@ if(cv){cv.poster=cv.dataset.p+(small?'-m.webp':'.webp');
 if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
 
 // reels: one 720p file for every screen (phones get the lighter poster); tap to play with sound
-const reels=document.getElementById('reels');
-if(reels){
-reels.innerHTML=[{"f": "DgK19yrODil", "views": "2.8K"}, {"f": "Dgc91G4sAID", "views": "2.4K"}, {"f": "DgStpWexFpb", "views": "2.2K"}, {"f": "reel1"}, {"f": "reel2"}, {"f": "reel3"}, {"f": "reel7"}, {"f": "reel8"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}.mp4" aria-label="Mohamed Al-Raees reel ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
-const all=[...reels.querySelectorAll('.reel')];
-all.forEach(r=>{
+const P=f=>f[0]==='/'?f:'film/'+f, all=[];
+[['reels',[{"f": "DgK19yrODil", "views": "2.8K"}, {"f": "Dgc91G4sAID", "views": "2.4K"}, {"f": "DgStpWexFpb", "views": "2.2K"}, {"f": "reel1"}, {"f": "reel2"}, {"f": "reel3"}, {"f": "reel7"}, {"f": "reel8"}]],['more',[]]].forEach(([id,list])=>{const reels=document.getElementById(id);
+if(!reels)return;
+reels.innerHTML=list.map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="${P(f)}${small?'-m':''}.webp" src="${P(f)}.mp4" aria-label="Mohamed Al-Raees ${id==='more'?'film':'reel'} ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
+const mine=[...reels.querySelectorAll('.reel')];all.push(...mine);
+mine.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');
   r.addEventListener('click',()=>{if(v.paused){all.forEach(o=>{if(o!==r)o.querySelector('video').pause()});v.muted=false;v.play().catch(()=>{})}else v.pause()});
   v.addEventListener('play',()=>r.classList.add('on'));
@@ -249,7 +250,7 @@ all.forEach(r=>{
   v.addEventListener('ended',()=>{r.classList.remove('on');v.currentTime=0});
   v.addEventListener('timeupdate',()=>bar.style.width=(v.currentTime/(v.duration||1)*100)+'%');
   new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()},{threshold:.3}).observe(r);
-});}
+});});
 
 // sideways rows: edge fades + arrows
 document.querySelectorAll('.sc').forEach(sc=>{const row=sc.querySelector('.row');
@@ -266,5 +267,7 @@ function tick(){const y=scrollY,h=innerHeight;
 tick();
 }
 </script>
+<script src="/assets/back.js" defer></script>
+<script src="/assets/fs.js" defer></script>
 </body>
 </html>

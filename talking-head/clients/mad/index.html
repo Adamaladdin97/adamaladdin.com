@@ -200,7 +200,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
       <span class="fl"><b>33.8K</b>followers</span>
     </a>
     <p class="bio">Making a difference</p>
-    <div class="pgrid"><a href="https://www.instagram.com/p/DbN8-X8DjBR/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DbN8-X8DjBR-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/Dba0-_UDeV-/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/Dba0-_UDeV--m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a><a href="https://www.instagram.com/p/DdY_-45lGM9/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdY_-45lGM9-m.webp" alt="A frame from a MAD Recovery Center reel by Adam" loading="lazy"></a></div>
+    <div class="pgrid"><a href="https://www.instagram.com/p/DbN8-X8DjBR/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DbN8-X8DjBR-m.webp" alt="A frame from a reel by Adam for MAD Recovery Center" loading="lazy"></a><a href="https://www.instagram.com/p/Dba0-_UDeV-/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/Dba0-_UDeV--m.webp" alt="A frame from a reel by Adam for MAD Recovery Center" loading="lazy"></a><a href="https://www.instagram.com/p/DdY_-45lGM9/" target="_blank" rel="noopener" aria-label="Open on Instagram"><img src="film/DdY_-45lGM9-m.webp" alt="A frame from a reel by Adam for MAD Recovery Center" loading="lazy"></a></div>
     <a class="igl" href="https://www.instagram.com/madrecoverycenter/" target="_blank" rel="noopener">View on Instagram ↗</a>
   </div>
     </div>
@@ -237,11 +237,12 @@ if(cv){cv.poster=cv.dataset.p+(small?'-m.webp':'.webp');
 if(!reduce){cv.src=cv.dataset.src;cv.play().catch(()=>{})}}
 
 // reels: one 720p file for every screen (phones get the lighter poster); tap to play with sound
-const reels=document.getElementById('reels');
-if(reels){
-reels.innerHTML=[{"f": "DbN8-X8DjBR", "views": "17.4K", "pin": true}, {"f": "Dba0-_UDeV-", "views": "8,593", "pin": true}, {"f": "DdY_-45lGM9", "views": "132K"}, {"f": "DePErneChRl", "views": "83.6K"}, {"f": "DdMIE7GCgIf", "views": "52.8K"}].map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="film/${f}${small?'-m':''}.webp" src="film/${f}.mp4" aria-label="MAD Recovery Center reel ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
-const all=[...reels.querySelectorAll('.reel')];
-all.forEach(r=>{
+const P=f=>f[0]==='/'?f:'film/'+f, all=[];
+[['reels',[{"f": "DbN8-X8DjBR", "views": "17.4K", "pin": true}, {"f": "Dba0-_UDeV-", "views": "8,593", "pin": true}, {"f": "DdY_-45lGM9", "views": "132K"}, {"f": "DePErneChRl", "views": "83.6K"}, {"f": "DdMIE7GCgIf", "views": "52.8K"}]],['more',[]]].forEach(([id,list])=>{const reels=document.getElementById(id);
+if(!reels)return;
+reels.innerHTML=list.map(({f,views},i)=>`<div class="ri"><div class="reel"><video playsinline preload="none" poster="${P(f)}${small?'-m':''}.webp" src="${P(f)}.mp4" aria-label="MAD Recovery Center ${id==='more'?'film':'reel'} ${i+1}"></video><span class="n">${String(i+1).padStart(2,'0')}</span><button class="pb" aria-label="Play reel ${i+1}"><span></span></button><div class="bar"><i></i></div></div>${views?`<a class="cap" href="https://www.instagram.com/p/${f}/" target="_blank" rel="noopener">${views} views on Instagram <i>↗</i></a>`:''}</div>`).join('');
+const mine=[...reels.querySelectorAll('.reel')];all.push(...mine);
+mine.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');
   r.addEventListener('click',()=>{if(v.paused){all.forEach(o=>{if(o!==r)o.querySelector('video').pause()});v.muted=false;v.play().catch(()=>{})}else v.pause()});
   v.addEventListener('play',()=>r.classList.add('on'));
@@ -249,7 +250,7 @@ all.forEach(r=>{
   v.addEventListener('ended',()=>{r.classList.remove('on');v.currentTime=0});
   v.addEventListener('timeupdate',()=>bar.style.width=(v.currentTime/(v.duration||1)*100)+'%');
   new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause()},{threshold:.3}).observe(r);
-});}
+});});
 
 // sideways rows: edge fades + arrows
 document.querySelectorAll('.sc').forEach(sc=>{const row=sc.querySelector('.row');
@@ -266,5 +267,7 @@ function tick(){const y=scrollY,h=innerHeight;
 tick();
 }
 </script>
+<script src="/assets/back.js" defer></script>
+<script src="/assets/fs.js" defer></script>
 </body>
 </html>

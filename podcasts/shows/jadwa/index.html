@@ -182,7 +182,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   </div>
 </header>
 
-<section class="info wrap rv" aria-label="About the show"><ul class="nums"><li>Instagram grew from 0 to 8K</li><li>Episode 7: 78K views on YouTube</li></ul><div class="acc"><a href="https://www.instagram.com/jadwapodcast" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@JadwaPodcast" target="_blank" rel="noopener">YouTube ↗</a></div></section>
+<section class="info wrap rv" aria-label="About the show"><ul class="nums"><li>Instagram grew from 0 to 8K</li><li>Episode 7: 79K views on YouTube</li></ul><div class="acc"><a href="https://www.instagram.com/jadwapodcast" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@JadwaPodcast" target="_blank" rel="noopener">YouTube ↗</a></div></section>
 <!-- Identity section removed (2026-12-08, Adam: just the content). -->
 
 <section class="sec wrap">
@@ -190,7 +190,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 30p
   <div class="eps">
     <article class="epi rv">
       <div class="ep" data-yt="tZxY7BtkDQs" role="button" tabindex="0" aria-label="Play Jadwa, Episode 7"><div class="ph"><picture><source media="(max-width:899px)" srcset="img/feat-m.webp"><img src="img/feat.webp" alt="Jadwa set, Episode 7" loading="lazy"></picture><span class="play"></span></div></div>
-      <div class="et"><span>Episode 7 · 78K views</span><p lang="ar" dir="rtl">من الأزمات إلى القمم: فن المخاطرة واغتنام الفرص — عادل الغانم</p></div>
+      <div class="et"><span>Episode 7 · 79K views</span><p lang="ar" dir="rtl">من الأزمات إلى القمم: فن المخاطرة واغتنام الفرص — عادل الغانم</p></div>
       <div class="more"><a class="ytl" href="https://www.youtube.com/watch?v=tZxY7BtkDQs" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="ytl" href="https://www.youtube.com/playlist?list=PLzVeBVP8hTpwIetl0w83UnBmS33lDqDzq" target="_blank" rel="noopener" aria-label="All Jadwa episodes on YouTube">All episodes ↗</a></div>
     </article>
   </div>
@@ -244,8 +244,14 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // episode: click poster to load the YouTube player
-document.querySelectorAll('.ep[data-yt]').forEach(ep=>{const go=()=>{if(ep.dataset.on)return;ep.dataset.on=1;ep.removeAttribute('role');ep.removeAttribute('tabindex');ep.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ep.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Jadwa episode"></iframe>`};
+// one sound at a time: starting the episode stops the clips, and starting a clip pauses the episode
+const yt=m=>document.querySelectorAll('.ep iframe').forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify(m),'*')}catch(e){}});
+const stopClips=()=>all.forEach(r=>r.querySelector('video').pause());
+document.querySelectorAll('.ep[data-yt]').forEach(ep=>{const go=()=>{if(ep.dataset.on)return;ep.dataset.on=1;ep.removeAttribute('role');ep.removeAttribute('tabindex');stopClips();ep.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ep.dataset.yt}?autoplay=1&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Jadwa episode"></iframe>`;
+    ep.firstChild.addEventListener('load',()=>yt({event:'listening',id:1,channel:'widget'}))};
   ep.addEventListener('click',go);ep.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+addEventListener('message',e=>{if(!/\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+  if(d&&d.event==='infoDelivery'&&d.info&&d.info.playerState===1)stopClips()}); // the episode was started from its own controls
 
 // clips
 const reels=document.getElementById('reels')||document.createElement('div');
@@ -256,7 +262,7 @@ if(sc){const upd=()=>{const m=reels.scrollWidth-reels.clientWidth;sc.classList.t
 const all=[...reels.querySelectorAll('.reel')];
 all.forEach(r=>{
   const v=r.querySelector('video'),bar=r.querySelector('.bar i');
-  r.addEventListener('click',()=>{if(v.paused){all.forEach(o=>{if(o!==r)o.querySelector('video').pause()});v.muted=false;v.play().catch(()=>{})}else v.pause()});
+  r.addEventListener('click',()=>{if(v.paused){all.forEach(o=>{if(o!==r)o.querySelector('video').pause()});yt({event:'command',func:'pauseVideo',args:[]});v.muted=false;v.play().catch(()=>{})}else v.pause()});
   v.addEventListener('play',()=>r.classList.add('on'));
   v.addEventListener('pause',()=>r.classList.remove('on'));
   v.addEventListener('ended',()=>{r.classList.remove('on');v.currentTime=0});
@@ -298,5 +304,7 @@ function tick(){const y=scrollY,h=innerHeight;
 tick();
 }
 </script>
+<script src="/assets/fs.js" defer></script>
+<script src="/assets/back.js" defer></script>
 </body>
 </html>

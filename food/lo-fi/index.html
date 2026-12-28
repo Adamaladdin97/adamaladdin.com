@@ -113,25 +113,29 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 24px 30p
 .fm:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,rgba(6,7,9,.55))}
 .fm.full:after{opacity:0}
 
-/* professional: film + stills per restaurant; one restaurant = film beside its stills, more = a grid */
-.jobs{max-width:1100px;margin:0 auto;padding:10px 16px 20px;display:grid;gap:70px}
-.job{display:grid;gap:20px}
-.job h2{font-size:clamp(32px,8vw,52px)}
-.job .ln{color:var(--mute);margin-top:6px}
-.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:22px}
-.stills figure{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-@media(min-width:900px){
-  .jobs.one .job{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center}
-  .jobs.one .stills{gap:10px;margin-top:28px}
-  .jobs.one .stills figure{aspect-ratio:1/1}
-  .jobs.many{grid-template-columns:repeat(2,minmax(0,1fr));gap:70px 22px}
-  .jobs.many .stills{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+/* photos under the films; tap opens the whole picture */
+.sec{max-width:1100px;margin:0 auto;padding:0 16px;font-size:clamp(28px,7vw,40px)}
+.photos{max-width:1100px;margin:0 auto;padding:22px 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photos .ph{display:block;border:0;padding:0;background:var(--card);cursor:zoom-in;overflow:hidden;border-radius:8px;aspect-ratio:4/5}
+.photos .ph.w{grid-column:1/-1;aspect-ratio:3/2}
+.photos img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.photos{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.photos .ph{grid-column:span 2}.photos .ph.w{grid-column:span 3}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,7,9,.96);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
+.lb p{position:absolute;left:20px;bottom:18px;font-size:14px;color:var(--text);text-shadow:0 1px 8px #000}
+.lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:0;background:rgba(14,16,20,.7);color:var(--text);font-size:20px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:12px;top:50%;margin-top:-23px}.lb .nx{right:12px;top:50%;margin-top:-23px}
 
 /* lo-fi: every film in one grid, restaurant name under each */
 .reels{max-width:1100px;margin:0 auto;padding:10px 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}
-@media(min-width:900px){.reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 18px}}
-.reels .cap{margin-top:12px;padding:0 2px}
+@media(min-width:900px){.reels{grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:40px 18px}}
+.reels.two{max-width:720px}
+.reels .cap{margin-top:12px;padding:0 2px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 10px}
+.pick{display:flex;gap:6px}
+.pick button{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,244,246,.25);background:none;color:var(--mute);font:500 13.5px "Inter Tight",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.pick button::after{content:"";position:absolute;inset:-8px -4px}
+.pick button[aria-pressed=true]{background:var(--text);color:#060709;border-color:var(--text)}
 .reels h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(20px,5.4vw,26px);letter-spacing:-.01em;line-height:1.1}
 .reels h3 a{border-bottom:1px solid rgba(244,244,246,.3)}
 .reels h3 a:hover{border-color:var(--text)}
@@ -152,15 +156,16 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:18px 24px 30p
   <nav class="sw fade fade2" aria-label="Food work"><a href="/food/">Professional</a><a href="/food/lo-fi/" aria-current="page">Lo-fi</a></nav>
 </header>
 
-<section class="reels" aria-label="Work">
-  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/food/film/sajco" aria-label="SajCo film"></video><button class="pb" type="button" aria-label="Play SajCo film with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><h3>SajCo</h3><p class="ln">Catering set-up.</p></div></div>
-  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/lo-fi/clients/bulochka/film/reel1" aria-label="Bulochka reel 1"></video><button class="pb" type="button" aria-label="Play Bulochka reel 1 with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><h3><a href="/lo-fi/clients/bulochka/">Bulochka</a></h3><p class="ln">One dish per video.</p></div></div>
-  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/lo-fi/clients/bulochka/film/reel2" aria-label="Bulochka reel 2"></video><button class="pb" type="button" aria-label="Play Bulochka reel 2 with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><h3><a href="/lo-fi/clients/bulochka/">Bulochka</a></h3><p class="ln">One dish per video.</p></div></div>
-  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/lo-fi/clients/bulochka/film/reel3" aria-label="Bulochka reel 3"></video><button class="pb" type="button" aria-label="Play Bulochka reel 3 with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><h3><a href="/lo-fi/clients/bulochka/">Bulochka</a></h3><p class="ln">One dish per video.</p></div></div>
+<section class="reels" style="--c:4" aria-label="Films">
+  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/food/film/sajco" aria-label="SajCo film"></video><button class="pb" type="button" aria-label="Play SajCo film with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><div><h3>SajCo</h3><p class="ln">Catering set-up.</p></div></div></div>
+  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/food/film/karam-boxes" aria-label="Karam Sweet film"></video><button class="pb" type="button" aria-label="Play Karam Sweet film with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><div><h3>Karam Sweet</h3><p class="ln">Desserts, one box at a time.</p></div></div></div>
+  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/lo-fi/clients/bulochka/film/reel1" aria-label="Bulochka film"></video><button class="pb" type="button" aria-label="Play Bulochka film with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><div><h3><a href="/lo-fi/clients/bulochka/">Bulochka</a></h3><p class="ln">One dish per video.</p></div><div class="pick" role="group" aria-label="Bulochka films"><button type="button" data-f="/lo-fi/clients/bulochka/film/reel1" data-line="One dish per video." aria-pressed="true" aria-label="Film 1: One dish per video.">1</button><button type="button" data-f="/lo-fi/clients/bulochka/film/reel2" data-line="One dish per video." aria-pressed="false" aria-label="Film 2: One dish per video.">2</button><button type="button" data-f="/lo-fi/clients/bulochka/film/reel3" data-line="One dish per video." aria-pressed="false" aria-label="Film 3: One dish per video.">3</button></div></div></div>
+  <div class="cell"><div class="fm rv"><video playsinline muted loop preload="none" data-f="/lo-fi/clients/seashell/film/DgC-FPsAdHu" aria-label="Seashell Hotel &amp; Resort film"></video><button class="pb" type="button" aria-label="Play Seashell Hotel &amp; Resort film with sound"><span></span></button><span class="snd">Tap for sound</span><div class="bar"><i></i></div></div><div class="cap"><div><h3><a href="/lo-fi/clients/seashell/">Seashell Hotel &amp; Resort</a></h3><p class="ln">Breakfast. Edited by another team.</p></div></div></div>
 </section>
 
+
 <section class="end cta">
-  <h2 class="rv">Have a menu to film?</h2>
+  <h2 class="rv">Have a menu to shoot?</h2>
   <p class="note rv">Tell me what you need, where and when.</p>
   <a class="pill me rv" data-wa href="#" target="_blank" rel="noopener"><img src="/assets/about/adam-cutout-sm.webp" alt="Adam Aladdin" width="40" height="40">Adam Aladdin · WhatsApp <i>→</i></a>
   
@@ -188,6 +193,10 @@ fms.forEach(f=>{
     if(!f.classList.contains('full')){fms.forEach(o=>{if(o!==f&&o.classList.contains('full'))toLoop(o)});
       f.classList.add('full');v.loop=false;v.src=v.dataset.f+'.mp4';v.muted=false;v.play().catch(()=>{})}
     else if(v.paused)v.play().catch(()=>{}); else v.pause()});
+  const ps=[...f.parentNode.querySelectorAll('.pick button')];
+  ps.forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true')return;
+    ps.forEach(o=>o.setAttribute('aria-pressed',o===b));f.parentNode.querySelector('.ln').textContent=b.dataset.line;
+    const snd=f.classList.contains('on');v.dataset.f=b.dataset.f;v.poster=v.dataset.f+(small?'-m.webp':'.webp');bar.style.width=0;toLoop(f);if(snd)f.click()}));
   v.addEventListener('play',()=>{if(f.classList.contains('full'))f.classList.add('on')});
   v.addEventListener('pause',()=>f.classList.remove('on'));
   v.addEventListener('ended',()=>{if(f.classList.contains('full'))toLoop(f)});
@@ -199,6 +208,16 @@ const vio=new IntersectionObserver(es=>es.forEach(en=>{const f=en.target,v=f.v;f
 fms.forEach(f=>vio.observe(f));
 const rio=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in',en.isIntersecting)),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+const lb=document.getElementById('lb');
+if(lb){const phs=[...document.querySelectorAll('.ph')],im=lb.querySelector('img'),cp=lb.querySelector('p');let k=0,back;
+  const show=i=>{k=(i+phs.length)%phs.length;im.src=phs[k].dataset.full;im.alt=phs[k].querySelector('img').alt;cp.textContent=phs[k].dataset.by};
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';back&&back.focus({preventScroll:true})};
+  phs.forEach((p,i)=>p.addEventListener('click',()=>{back=p;show(i);lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus({preventScroll:true})}));
+  lb.querySelector('.pv').onclick=()=>show(k-1);lb.querySelector('.nx').onclick=()=>show(k+1);lb.querySelector('.x').onclick=close;
+  lb.addEventListener('click',ev=>{if(ev.target===lb)close()});
+  addEventListener('keydown',ev=>{if(!lb.classList.contains('on'))return;if(ev.key==='Escape')close();if(ev.key==='ArrowLeft')show(k-1);if(ev.key==='ArrowRight')show(k+1)});
+  let x0=null;lb.addEventListener('touchstart',ev=>{x0=ev.touches.length===1?ev.touches[0].clientX:null},{passive:true});
+  lb.addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(k+(dx<0?1:-1));x0=null})}
 let lastY=scrollY;const nav=document.getElementById('nav');
 function tick(){const y=scrollY,h=innerHeight;
   nav.classList.toggle('hide',y>h*.6&&y>lastY+2&&!reduce);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
@@ -206,5 +225,7 @@ function tick(){const y=scrollY,h=innerHeight;
 tick();
 }
 </script>
+<script src="/assets/back.js" defer></script>
+<script src="/assets/fs.js" defer></script>
 </body>
 </html>
